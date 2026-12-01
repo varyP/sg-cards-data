@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-01: manual-source re-verify (data)
+- Re-checked the Maybank, American Express and HSBC application-form sources (the ones scripts cannot fetch) by hand.
+  73 facts across 8 card files had their exact quote confirmed on the source and `last_verified` moved to 2026-12-01.
+  No values, quotes or source URLs changed.
+- Not bumped: `maybank-family-friends` fees.spend_based_waiver (the S$12,000 yearly waiver note was not on the fetched page)
+  and three `maybank-horizon-visa-signature` earn facts whose quotes differ from the page only by footnote markers.
+
 ## 2026-11-02: DBS Vantage local earn change now in effect (data)
 - Applied the pending change that took effect 2026-11-02 and emptied `pending_changes` for dbs-vantage:
   local earn 1.5 -> 1.4 mpd (1.4% cashback). Fixes the red `validate` on main.
