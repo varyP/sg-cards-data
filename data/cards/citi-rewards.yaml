@@ -100,11 +100,11 @@ facts:
     fee_sgd:
       value: 27.25
       unit: sgd_incl_gst_per_transfer
-      note: Applies to Points Transfers of Citi Rewards Points to airline partners incl. KrisFlyer (charged per card account). Instant transfers to KrisPay via Kris+ carry no fee, at a different ratio; not recorded here.
+      note: Applies to Points Transfers of Citi Rewards Points to airline partners incl. KrisFlyer (charged per card account). Instant transfers to KrisPay via Kris+ carry no fee, at a different ratio; not recorded here. The page also says the fee is waived for all eligible Citi Cards for Instant Points Transfer.
       source_url: https://www.citibank.com.sg/credit-cards/privileges-programs/credit-card-rewards-redemption/points-transfer.html
-      quote: An administrative fee of SGD27.25 (inclusive of GST) will be charged for each Points Transfer. This Fee is waived for Points Transfer from a Citi ULTIMA Card.
+      quote: An administrative fee of SGD27.25 (inclusive of GST) is charged for each Points Transfer. This fee is waived for transfers from a Citi ULTIMA Card.
       source_type: issuer
-      last_verified: 2026-11-23
+      last_verified: 2026-12-02
 pending_changes: []
 notes:
 - The 10X T&C PDF linked from the page is titled '2020'; confirm it is still the governing version.
