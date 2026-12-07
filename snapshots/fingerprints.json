@@ -84,7 +84,7 @@
   "url": "https://www.citibank.com.sg/credit-cards/cashback/citi-cash-back-card/pdf/information-sheet.pdf"
  },
  "citi-premiermiles:facts.conversion.fee_sgd": {
-  "sha256": "ffd3cec85c6cb99e5a202638c4e2b59ebf220b63dc22f69663c4a0450d569162",
+  "sha256": "4e6fa7eb0eeecc26f4c7cb9bab4ffcb741398294c2af893eec8f7987043c61a0",
   "url": "https://www.citibank.com.sg/credit-cards/privileges-programs/credit-card-rewards-redemption/points-transfer.html"
  },
  "citi-premiermiles:facts.earn[agoda_portal_hotels].rate": {
@@ -128,7 +128,7 @@
   "url": "https://www.citibank.com.sg/credit-cards/travel/premiermiles-card"
  },
  "citi-rewards:facts.conversion.fee_sgd": {
-  "sha256": "ffd3cec85c6cb99e5a202638c4e2b59ebf220b63dc22f69663c4a0450d569162",
+  "sha256": "4e6fa7eb0eeecc26f4c7cb9bab4ffcb741398294c2af893eec8f7987043c61a0",
   "url": "https://www.citibank.com.sg/credit-cards/privileges-programs/credit-card-rewards-redemption/points-transfer.html"
  },
  "citi-rewards:facts.earn[online_and_selected_shopping].cap": {
@@ -660,7 +660,7 @@
   "url": "https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/tncs-governing-ocbc-90n-card-programme.pdf"
  },
  "ocbc-90n-visa:facts.earn[local].rate": {
-  "sha256": "cf4bca20cd8bc6d8d64ed3e6b878b524a051c9a0b72c6a9f6f479b9cf33efa10",
+  "sha256": "66197ebb02eab65e85b3389019d855cc72f8c350d777e99b93684dc6a4e40dab",
   "url": "https://www.ocbc.com/personal-banking/cards/90-degrees-travel-credit-card.page"
  },
  "ocbc-90n-visa:facts.earn[overseas_fcy].cap": {
@@ -668,7 +668,7 @@
   "url": "https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/tncs-governing-ocbc-90n-card-programme.pdf"
  },
  "ocbc-90n-visa:facts.earn[overseas_fcy].rate": {
-  "sha256": "31f4c5020b8979d2e50ffbbf712b4e7610189d031dd6a7e25e7906d2d37d5bff",
+  "sha256": "9a391990fddd9ad15a6c9e723d06685fb7f62a7309162e1404f5d70b1a7d2a99",
   "url": "https://www.ocbc.com/personal-banking/cards/90-degrees-travel-credit-card.page"
  },
  "ocbc-90n-visa:facts.exclusions[90\u00b0N Miles MCC exclusions]": {
@@ -688,7 +688,7 @@
   "url": "https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/cards-fee-charge.pdf"
  },
  "ocbc-90n-visa:facts.min_income_sgd": {
-  "sha256": "d0e2dd03cc3b73c40bbe7ce07cf91824196d26c4cc0bc00f5f35be3ee20e10f9",
+  "sha256": "4a11f76e65f25e54a7777cc2d92fb391341a62ac57d487c83023a42ab88baa1e",
   "url": "https://www.ocbc.com/personal-banking/cards/90-degrees-travel-credit-card.page"
  },
  "ocbc-rewards:facts.earn[promo_watsons_lazada_shopee_taobao_tiktok].rate": {
@@ -904,11 +904,11 @@
   "url": "https://www.uob.com.sg/assets/pdfs/terms-and-conditions-governing-uob-prvi-miles-card.pdf"
  },
  "uob-ladys-solitaire:facts.fees.annual_fee_sgd": {
-  "sha256": "871e40e6004b5a6e18c4cc17b043044e0b9e08ff75cf09da19532eabf270c74b",
+  "sha256": "2d3e883b7acf53c153d32b43e020c579a895efac4e8d0e91513e0304e499a871",
   "url": "https://www.uob.com.sg/personal/cards/rewards/ladys-card/index.page"
  },
  "uob-ladys-solitaire:facts.fees.first_year_waiver": {
-  "sha256": "871e40e6004b5a6e18c4cc17b043044e0b9e08ff75cf09da19532eabf270c74b",
+  "sha256": "2d3e883b7acf53c153d32b43e020c579a895efac4e8d0e91513e0304e499a871",
   "url": "https://www.uob.com.sg/personal/cards/rewards/ladys-card/index.page"
  },
  "uob-ladys-solitaire:facts.fees.fx_fee_pct": {
@@ -916,7 +916,7 @@
   "url": "https://www.uob.com.sg/web-resources/personal/pdf/personal/cards/common/cards/gen-info-cards.pdf"
  },
  "uob-ladys-solitaire:facts.min_income_sgd": {
-  "sha256": "27d0bb829ac8378820b2fd9cde9c1ebe6a5257b76bfd0554bb2f975123abfe52",
+  "sha256": "a077173595b0817c6a5b77fe9fcc67d265488ac76f46e6b26657a388e12ad3fc",
   "url": "https://www.uob.com.sg/personal/cards/rewards/ladys-card/index.page"
  },
  "uob-ladys-solitaire:facts.overseas_processed_sgd_fee_pct": {
@@ -1008,7 +1008,7 @@
   "url": "https://www.uob.com.sg/personal/cards/rewards/ladys-card/index.page"
  },
  "uob-one:facts.earn[headline_up_to].rate": {
-  "sha256": "f51a0529b2edf6b3889956ea05fd41f3f4554f765507b49cdd2b966f2eaaa6d5",
+  "sha256": "4cdc19591965f224da1b63a631084ca3d0b029c45d60f9f130501524320030ba",
   "url": "https://www.uob.com.sg/personal/cards/cashback/one-card.page"
  },
  "uob-one:facts.earn[quarterly_tier_1].min_spend": {
@@ -1040,7 +1040,7 @@
   "url": "https://www.uob.com.sg/web-resources/personal/pdf/personal/cards/common/cards/gen-info-cards.pdf"
  },
  "uob-one:facts.min_income_sgd": {
-  "sha256": "2cd0d6fb470dc4ac3c07bc3ef4bcbfd012f7d075ca9f9b761ea2b409658b3956",
+  "sha256": "7ee3520ee5f54d4791f6afded922b3469d02c1fd015f1effb7de0e4c46ea9ff1",
   "url": "https://www.uob.com.sg/personal/cards/cashback/one-card.page"
  },
  "uob-one:facts.overseas_processed_sgd_fee_pct": {
@@ -1092,7 +1092,7 @@
   "url": "https://www.uob.com.sg/web-resources/personal/pdf/personal/cards/common/cards/gen-info-cards.pdf"
  },
  "uob-preferred-visa:facts.min_income_sgd": {
-  "sha256": "df5f5b5b01d65228f3f7fb3eed0e277bedeee27298c47ec33c18464638174500",
+  "sha256": "7a86e4d671697958dab4aaa19c6d6617c2dd9fc5314a928149f4ec61ad8ca1c6",
   "url": "https://www.uob.com.sg/personal/cards/rewards/preferred-visa-card.page"
  },
  "uob-preferred-visa:facts.overseas_processed_sgd_fee_pct": {
@@ -1236,7 +1236,7 @@
   "url": "https://www.uob.com.sg/web-resources/personal/pdf/personal/cards/common/cards/gen-info-cards.pdf"
  },
  "uob-visa-signature:facts.min_income_sgd": {
-  "sha256": "8dc1f27f296bb4c456a0f7572bf0ce8bbb89aeeaa63db023befe8aa6b45e2df2",
+  "sha256": "a556f28d45fda3d8ceb1c6cefe15e1e38d6204f4f0dd7a0f1b4240f46fceae83",
   "url": "https://www.uob.com.sg/personal/cards/rewards/visa-signature-card.page"
  },
  "uob-visa-signature:facts.overseas_processed_sgd_fee_pct": {
