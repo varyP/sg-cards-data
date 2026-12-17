@@ -201,18 +201,18 @@ facts:
     - '5541'
     - '5542'
     source_url: https://www.citibank.com.sg/credit-cards/cashback/citi-cash-back-card/pdf/frequently-asked-questions.pdf
-    quote: MCC 5811 (Caterers) MCC 5812 (Eating Places, Restaurants) MCC 5814 (Fast Food Restaurants) Groceries • MCC 5411 (Grocery Stores, Supermarkets) Petrol • MCC 5541 (Service Stations) MCC 5542 (Automated Fuel Dispensers)
+    quote: MCC 5811 (Caterers) MCC 5812 (Eating Places, Restaurants) MCC 5814 (Fast Food Restaurants) MCC 5411 (Grocery Stores, Supermarkets) MCC 5541 (Service Stations) MCC 5542 (Automated Fuel Dispensers)
     source_type: issuer
-    last_verified: 2026-10-26
-    note: 'Not an exclusion: MCC whitelists for the bonus categories (FAQ dated 04/2024).'
+    last_verified: 2026-12-16
+    note: 'Not an exclusion: MCC whitelists for the bonus categories (FAQ 2, FAQ dated 11/2026; the table layout no longer keeps the category labels next to the MCCs in extracted text).'
   - category: category definitions are MCC-based (Private Commute)
     value: bonus_category_mcc_whitelist
     mccs:
     - '4121'
     source_url: https://www.citibank.com.sg/credit-cards/cashback/citi-cash-back-card/pdf/frequently-asked-questions.pdf
-    quote: Private Commute • Transaction Description# MCC 4121 (Taxicabs and Limousines)
+    quote: Transaction descriptions starting with abovementioned merchant names and with MCC 4121 are deemed as private commute transactions.
     source_type: issuer
-    last_verified: 2026-10-26
+    last_verified: 2026-12-16
     note: 'Not an exclusion: MCC 4121 with a listed merchant description (Grab, ComfortDelGro/CityCab, Gojek, Tada, Ryde and others in the FAQ).'
   conversion:
     ratio:

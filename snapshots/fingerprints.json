@@ -40,11 +40,11 @@
   "url": "https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf"
  },
  "citi-cash-back:facts.exclusions[category definitions are MCC-based (Dining, Groceries, Petrol)]": {
-  "sha256": "3ab223b32a65f7df14bb8fc5c62b62202e7a7183b706a8cce4673bb0254a90c5",
+  "sha256": "eeb0c87a763862f6203df15e816a26359276483b34cb33dee35eb953e702cbfc",
   "url": "https://www.citibank.com.sg/credit-cards/cashback/citi-cash-back-card/pdf/frequently-asked-questions.pdf"
  },
  "citi-cash-back:facts.exclusions[category definitions are MCC-based (Private Commute)]": {
-  "sha256": "6f7c0aed28537832bd23d3f7a0c167e0979ea8373646bb5d3a887ade8785d6a5",
+  "sha256": "eae206455b4cb2189ede6135b6555be289b150954076a7dccaa70d66543d8832",
   "url": "https://www.citibank.com.sg/credit-cards/cashback/citi-cash-back-card/pdf/frequently-asked-questions.pdf"
  },
  "citi-cash-back:facts.exclusions[direct-marketing insurance, education, charities, hospitals]": {
