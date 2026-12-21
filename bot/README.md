@@ -42,10 +42,12 @@ python scripts/sync_skill_refs.py --check
 
 The helper copies both source files byte-for-byte and updates the Rules version, card count and
 snapshot date in `skills/sg-cards-guide-rules/SKILL.md`. CI fails if those copies drift.
-`skills/sg-cards-getting-started/` explains install and refresh for maintainers.
+`skills/sg-cards-getting-started/` is the user-facing onboarding skill (skippable card-profile
+questions). It is not a maintainer install guide.
 
-Changes under `bot/` need owner review and merge. Do not edit `system_prompt.md` except in its own
-owner-merge PR.
+Changes under `bot/` need owner review and merge, including a snapshot-only refresh of
+`references/` after `data/index.json` or `system_prompt.md` changes. Do not edit
+`system_prompt.md` except in its own owner-merge PR.
 
 Versioning: the `Rules version: YYYY-MM-DD.N` line at the top of `system_prompt.md` is bumped on
 every change, with a matching `CHANGELOG.md` entry (enforced by `tests/test_pipeline.py`). The bot

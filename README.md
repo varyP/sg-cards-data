@@ -54,7 +54,9 @@ python scripts/sync_skill_refs.py --check
 
 CI (`validate`) fails if the copies or the Rules version in `SKILL.md` drift from the sources.
 Weekly re-verify PRs that only bump `last_verified` do not change `data/index.json`, so they do
-not need a snapshot refresh.
+not need a snapshot refresh. A card addition, rename or removal that regenerates `data/index.json`
+must refresh `references/index.json` in the same PR; that refresh touches `bot/` and needs owner
+review and merge.
 
 ## Source tiers
 1. **Issuer** pages, T&Cs and announcements, plus MAS / MoneySense / ABS: the only sole source for a number.

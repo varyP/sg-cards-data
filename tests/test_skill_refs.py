@@ -82,15 +82,21 @@ class TestSkillSnapshots(unittest.TestCase):
 
 
 class TestGettingStartedSkill(unittest.TestCase):
-    def test_frontmatter_and_refresh_notes(self):
+    """Canonical copy of the installed user-facing onboarding skill, not a maintainer guide."""
+
+    def test_is_user_facing_onboarding(self):
         path = ROOT / "bot" / "skills" / "sg-cards-getting-started" / "SKILL.md"
         text = path.read_text()
         self.assertTrue(text.startswith("---\nname: sg-cards-getting-started\n"))
-        low = text.lower()
-        self.assertIn("python scripts/sync_skill_refs.py", text)
-        self.assertIn("not", low)
-        self.assertIn("bundled", low)
-        self.assertIn("re-verified weekly", low)
+        self.assertIn("skippable card-profile onboarding", text)
+        self.assertIn("What do you want from a card?", text)
+        self.assertIn("sg-cards-guide-rules", text)
+        self.assertNotIn("sync_skill_refs.py", text)
+        self.assertNotIn("references/system_prompt.md", text)
+
+    def test_skills_dir_has_only_the_two_canonical_skills(self):
+        names = sorted(p.name for p in (ROOT / "bot" / "skills").iterdir() if p.is_dir())
+        self.assertEqual(names, ["sg-cards-getting-started", "sg-cards-guide-rules"])
 
 
 if __name__ == "__main__":

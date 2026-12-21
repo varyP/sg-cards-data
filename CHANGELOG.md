@@ -2,7 +2,8 @@
 
 ## 2026-12-21: Grok Bot skill files and bundled snapshots (bot skills)
 - Added canonical Grok Bot skills under `bot/skills/`: `sg-cards-guide-rules` (hard rules, live
-  load of the dataset, citation rules) and `sg-cards-getting-started` (install and snapshot refresh).
+  load of the dataset, citation rules) and `sg-cards-getting-started` (user-facing skippable
+  card-profile onboarding). Maintainer snapshot-refresh notes stay in `bot/README.md`.
 - `sg-cards-guide-rules` bundles `references/system_prompt.md` and `references/index.json`, exact
   copies of `bot/system_prompt.md` and `data/index.json`, so Grok Bot can read them without starting
   a computer when the live raw files cannot be loaded. Card YAML files are not bundled: they are
