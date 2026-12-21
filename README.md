@@ -18,8 +18,10 @@ Information only, not financial advice. Card terms change: always confirm on the
 | `scripts/health_report.py` | Weekly: freshness, stale facts, failing sources, pending changes, canary, review backlog over 7 days |
 | `scripts/canary.py` | Proves the change-detection path still works (fixtures in `tests/fixtures`) |
 | `scripts/scan_repo.py` | Secret / personal-data / tracking-link scan (runs in CI) |
+| `scripts/sync_skill_refs.py` | Copies `bot/system_prompt.md` and `data/index.json` into the Grok Bot skill `references/` snapshots (`--check` to verify only) |
 | `tests/eval_set.yaml` | Bot evaluation set (owner: second reviewer) |
 | `bot/system_prompt.md` | Behaviour contract for the chat bot |
+| `bot/skills/` | Canonical Grok Bot skills. `sg-cards-guide-rules` bundles snapshot copies of the rules file and `data/index.json` under `references/` so they can be read without starting a computer |
 | `REVIEW.md` | Two-reviewer handshake; the repo owner merges |
 
 ## Card list for bots and scripts
@@ -27,6 +29,34 @@ Fetch `data/index.json` as a raw file from the `main` branch:
 `https://raw.githubusercontent.com/<repo owner>/sg-cards-data/main/data/index.json` (the owner handle
 is kept out of tracked files by `scripts/scan_repo.py`). Each card's raw URL is the same base plus
 its `path`. Raw files are not subject to the GitHub API's unauthenticated rate limit.
+
+## Grok Bot skills and bundled snapshots
+`bot/skills/sg-cards-guide-rules/` is the canonical Grok Bot skill for Singapore credit card
+questions. Grok Bot Desktop 1.12.1+ can keep files with a skill and read them without starting a
+computer, so the skill bundles two snapshots under `references/`:
+
+- `references/system_prompt.md` — exact copy of `bot/system_prompt.md`
+- `references/index.json` — exact copy of `data/index.json`
+
+The skill still fetches those files live from `main` first. The snapshots are a fallback when the
+live raw files cannot be loaded, and must be described as snapshots, never as loaded from the repo.
+
+**Card YAML files are not bundled.** The dataset is re-verified weekly, and the freshness rules
+compare each fact's `last_verified` with today (Asia/Singapore). A bundled card file would go stale
+between installs. Always fetch `data/cards/*.yaml` live.
+
+When `bot/system_prompt.md` or `data/index.json` changes, refresh the snapshots and commit them:
+
+```bash
+python scripts/sync_skill_refs.py
+python scripts/sync_skill_refs.py --check
+```
+
+CI (`validate`) fails if the copies or the Rules version in `SKILL.md` drift from the sources.
+Weekly re-verify PRs that only bump `last_verified` do not change `data/index.json`, so they do
+not need a snapshot refresh. A card addition, rename or removal that regenerates `data/index.json`
+must refresh `references/index.json` in the same PR; that refresh touches `bot/` and needs owner
+review and merge.
 
 ## Source tiers
 1. **Issuer** pages, T&Cs and announcements, plus MAS / MoneySense / ABS: the only sole source for a number.
@@ -61,6 +91,7 @@ create and approve pull requests"*; without it the job pushes the branch and ope
 python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
 python scripts/build_index.py   # after adding, renaming or editing a card's id/issuer/name
 python scripts/validate.py
+python scripts/sync_skill_refs.py --check
 python -m unittest discover -s tests -v
 python scripts/scan_repo.py
 ```
@@ -69,7 +100,7 @@ python scripts/scan_repo.py
 | What | Licence | File |
 |---|---|---|
 | Data: `data/` (card files, `index.json`), `sources.yaml`, `tests/eval_set.yaml`, plus `snapshots/`, `reports/` and the docs (`README.md`, `REVIEW.md`, `CHANGELOG.md`, `bot/`) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | `LICENSE-DATA` |
-| Code: `scripts/`, `.github/workflows/`, `schema/`, test code (`tests/test_pipeline.py`, `tests/fixtures/`) | MIT | `LICENSE` |
+| Code: `scripts/`, `.github/workflows/`, `schema/`, test code (`tests/test_pipeline.py`, `tests/test_skill_refs.py`, `tests/fixtures/`) | MIT | `LICENSE` |
 
 Reuse the data freely, including commercially, with attribution: "sg-cards-data contributors,
 CC BY 4.0" plus a link to this repository and a note of any changes. The short `quote` excerpts are

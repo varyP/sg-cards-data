@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-21: Grok Bot skill files and bundled snapshots (bot skills)
+- Added canonical Grok Bot skills under `bot/skills/`: `sg-cards-guide-rules` (hard rules, live
+  load of the dataset, citation rules) and `sg-cards-getting-started` (user-facing skippable
+  card-profile onboarding). Maintainer snapshot-refresh notes stay in `bot/README.md`.
+- `sg-cards-guide-rules` bundles `references/system_prompt.md` and `references/index.json`, exact
+  copies of `bot/system_prompt.md` and `data/index.json`, so Grok Bot can read them without starting
+  a computer when the live raw files cannot be loaded. Card YAML files are not bundled: they are
+  re-verified weekly and must be fetched live.
+- New `scripts/sync_skill_refs.py` refreshes those snapshots and the Rules version / card count in
+  the skill. `tests/test_skill_refs.py` and `validate` fail if the copies drift.
+- Raw GitHub URLs in the skill use the `<repo owner>` placeholder, matching the rest of the repo.
+- `bot/system_prompt.md` is unchanged. Changes under `bot/` need owner review and merge.
+
 ## 2026-12-01: manual-source re-verify (data)
 - Re-checked the Maybank, American Express and HSBC application-form sources (the ones scripts cannot fetch) by hand.
   73 facts across 8 card files had their exact quote confirmed on the source and `last_verified` moved to 2026-12-01.

@@ -22,6 +22,8 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Validate card data
         run: python scripts/validate.py
+      - name: Grok Bot skill snapshot drift check
+        run: python scripts/sync_skill_refs.py --check
       - name: Unit tests and canary
         run: python -m unittest discover -s tests -v
       - name: Secret / personal-data / tracking-link scan
