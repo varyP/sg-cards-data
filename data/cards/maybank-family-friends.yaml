@@ -31,10 +31,10 @@ facts:
       value: 12000
       unit: sgd_spend_per_year
       source_url: https://www.maybank2u.com.sg/en/personal/cards/credit/maybank-family-and-friends-mastercard.page
-      quote: Subsequent annual fee will be automatically waived with a minimum spend of S$12,000 yearly
+      quote: '*Subsequent annual fee will be automatically waived with a minimum spend of S$12,000 yearly'
       source_type: issuer
-      last_verified: 2026-11-01
-      note: 'Re-read by agent via WebFetch on 2026-11-01 (earlier: manual read by reviewer on 2026-10-07); Maybank blocks scripted fetches.'
+      last_verified: 2026-12-24
+      note: 'Re-read by agent via WebFetch on 2026-12-24 (earlier: 2026-11-01); Maybank blocks scripted fetches.'
     fx_fee_pct:
       value: 3.25
       unit: pct_up_to

@@ -98,10 +98,10 @@ facts:
   conversion:
     ratio:
       value: 1 90°N Mile = 1 KrisFlyer mile
-      source_url: https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/ocbc-90degree-n-card-faqs.pdf
-      quote: you can convert your 90°N Miles to KrisFlyer miles at a rate of 1:1 with a conversion fee of $25.
+      source_url: https://www.ocbc.com/personal-banking/cards/90-degrees-travel-credit-card
+      quote: For reference, 1 90°N Mile = 1 KrisFlyer Mile.
       source_type: issuer
-      last_verified: 2026-10-26
+      last_verified: 2026-12-24
     fee_sgd:
       value: 25
       unit: sgd_per_conversion

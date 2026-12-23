@@ -82,11 +82,22 @@ facts:
       source_type: issuer
       last_verified: 2026-12-15
     cap:
-      value: null
-      null_reason: No cap statement extracted with a quote yet; do not assume uncapped.
+      value: 160
+      unit: sgd_cashback
+      period: calendar_month
+      note: Shared S$160 monthly cashback cap across all 6% categories (Clause 2A), no category sub-caps.
+      source_url: https://www.ocbc.com/personal-banking/cards/365-cashback-credit-card
+      quote: Get up to S$160 monthly cashback, no category caps
+      source_type: issuer
+      last_verified: 2026-12-24
     min_spend:
-      value: null
-      null_reason: No minimum-spend condition extracted with a quote; check T&C.
+      value: 800
+      unit: sgd_per_calendar_month
+      period: calendar_month
+      source_url: https://www.ocbc.com/personal-banking/cards/365-cashback-credit-card
+      quote: Spend a minimum of S$800 a month to earn 6% cashback on dining, groceries, land transport and petrol. Otherwise, 0.25% cashback applies.
+      source_type: issuer
+      last_verified: 2026-12-24
   - category: land_transport
     rate:
       value: 6
@@ -97,11 +108,22 @@ facts:
       source_type: issuer
       last_verified: 2026-12-15
     cap:
-      value: null
-      null_reason: No cap statement extracted with a quote yet; do not assume uncapped.
+      value: 160
+      unit: sgd_cashback
+      period: calendar_month
+      note: Shared S$160 monthly cashback cap across all 6% categories (Clause 2A), no category sub-caps.
+      source_url: https://www.ocbc.com/personal-banking/cards/365-cashback-credit-card
+      quote: Get up to S$160 monthly cashback, no category caps
+      source_type: issuer
+      last_verified: 2026-12-24
     min_spend:
-      value: null
-      null_reason: No minimum-spend condition extracted with a quote; check T&C.
+      value: 800
+      unit: sgd_per_calendar_month
+      period: calendar_month
+      source_url: https://www.ocbc.com/personal-banking/cards/365-cashback-credit-card
+      quote: Spend a minimum of S$800 a month to earn 6% cashback on dining, groceries, land transport and petrol. Otherwise, 0.25% cashback applies.
+      source_type: issuer
+      last_verified: 2026-12-24
   - category: utilities_streaming_ev_telco
     rate:
       value: 0.25
@@ -116,8 +138,12 @@ facts:
       value: null
       null_reason: No cap statement extracted with a quote yet; do not assume uncapped.
     min_spend:
-      value: null
-      null_reason: No minimum-spend condition extracted with a quote; check T&C.
+      value: none
+      note: 'Clause 3(a) of OCBC 365 Cashback Programme T&Cs (wef 1 Nov 2026): Base Cashback (0.25%) has no minimum spend.'
+      source_url: https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/tncs-governing-365-cc-cashback-programme-wef1nov26.pdf
+      quote: There is no minimum spend requirement to receive the Base Cashback.
+      source_type: issuer
+      last_verified: 2026-12-24
   - category: fuel
     rate:
       value: 6
@@ -127,11 +153,22 @@ facts:
       source_type: issuer
       last_verified: 2026-12-15
     cap:
-      value: null
-      null_reason: No cap statement extracted with a quote yet; do not assume uncapped.
+      value: 160
+      unit: sgd_cashback
+      period: calendar_month
+      note: Shared S$160 monthly cashback cap across all 6% categories (Clause 2A), no category sub-caps.
+      source_url: https://www.ocbc.com/personal-banking/cards/365-cashback-credit-card
+      quote: Get up to S$160 monthly cashback, no category caps
+      source_type: issuer
+      last_verified: 2026-12-24
     min_spend:
-      value: null
-      null_reason: No minimum-spend condition extracted with a quote; check T&C.
+      value: 800
+      unit: sgd_per_calendar_month
+      period: calendar_month
+      source_url: https://www.ocbc.com/personal-banking/cards/365-cashback-credit-card
+      quote: Spend a minimum of S$800 a month to earn 6% cashback on dining, groceries, land transport and petrol. Otherwise, 0.25% cashback applies.
+      source_type: issuer
+      last_verified: 2026-12-24
   exclusions:
   - category: OCBC general rewards exclusion MCCs (insurance 6300, utilities 4900, money transfer 4829, etc.)
     value: no_rewards

@@ -63,11 +63,11 @@ facts:
     rate:
       value: 2.8
       unit: mpd
-      note: Miles figures apply only if redeemed via the TREATS SG app. Manual read by reviewer on 2026-10-07; Maybank blocks automated fetches.
+      note: 'Re-read by agent via WebFetch on 2026-12-24 (earlier: 2026-11-01); Maybank blocks scripted fetches.'
       source_url: https://www.maybank2u.com.sg/en/personal/cards/credit/maybank-horizon-visa-signature-card.page
-      quote: 2.8 miles (7X TREATS Points) on all air ticket purchases and foreign spend – online and in-person with S$800 monthly spend
+      quote: 2.8 miles (7X TREATS Points)¹ on all air ticket purchases² and foreign spend – online and in-person with S$800³ monthly spend
       source_type: issuer
-      last_verified: 2026-11-01
+      last_verified: 2026-12-24
     cap:
       value: 40000
       unit: bonus_treats_points
@@ -91,20 +91,20 @@ facts:
       value: 1.2
       unit: mpd
       source_url: https://www.maybank2u.com.sg/en/personal/cards/credit/maybank-horizon-visa-signature-card.page
-      quote: 1.2 miles (3X TREATS Points) on all travel-related expenses, including travel & cruise packages, online travel bookings, retail purchases (both online and in-person), groceries, and more—no minimum spend required!
+      quote: 1.2 miles (3X TREATS Points)¹ on all travel-related expenses, including travel & cruise packages, online travel bookings, retail purchases (both online and in-person), groceries, and more—no minimum spend required!
       source_type: issuer
-      last_verified: 2026-11-01
-      note: 'Re-read by agent via WebFetch on 2026-11-01 (earlier: manual read by reviewer on 2026-10-07); Maybank blocks scripted fetches.'
+      last_verified: 2026-12-24
+      note: 'Re-read by agent via WebFetch on 2026-12-24 (earlier: 2026-11-01); Maybank blocks scripted fetches.'
     cap:
       value: null
       null_reason: No cap statement extracted with a quote yet; do not assume uncapped.
     min_spend:
       value: none
-      note: 'Re-read by agent via WebFetch on 2026-11-01 (earlier: manual read by reviewer on 2026-10-07); Maybank blocks scripted fetches.'
+      note: 'Re-read by agent via WebFetch on 2026-12-24 (earlier: 2026-11-01); Maybank blocks scripted fetches.'
       source_url: https://www.maybank2u.com.sg/en/personal/cards/credit/maybank-horizon-visa-signature-card.page
-      quote: 1.2 miles (3X TREATS Points) on all travel-related expenses, including travel & cruise packages, online travel bookings, retail purchases (both online and in-person), groceries, and more—no minimum spend required!
+      quote: 1.2 miles (3X TREATS Points)¹ on all travel-related expenses, including travel & cruise packages, online travel bookings, retail purchases (both online and in-person), groceries, and more—no minimum spend required!
       source_type: issuer
-      last_verified: 2026-11-01
+      last_verified: 2026-12-24
   exclusions:
   - value: earns_on_insurance_medical_education
     note: 'Counter-example to ''insurance is always excluded''. No earn rate is recorded for these categories: it may be lower than the base rate, so give no rate and confirm in the card T&C before relying on it. A change from 26 May 2025 (lower points on insurance, medical, utilities and education; insurance not counting towards the S$800 minimum) appears in non-issuer sources and is NOT confirmed: the product page gives no rate, and the card T&C PDF has not been read. Manual read by reviewer on 2026-10-07; Maybank blocks automated fetches.'

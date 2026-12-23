@@ -21,9 +21,9 @@ facts:
       value: 196.2
       unit: sgd_incl_gst
       source_url: https://www.dbs.com.sg/personal/cards/credit-cards/dbs-yuu-cards
-      quote: 'Annual fee Principal Card: S$196.20 Supplementary Card: S$98.10 per card'
+      quote: 'Principal Card: S$196.20 Supplementary Card: S$98.10 per card'
       source_type: issuer
-      last_verified: 2026-10-03
+      last_verified: 2026-12-24
     first_year_waiver:
       value: waived
       source_url: https://www.dbs.com.sg/personal/cards/credit-cards/dbs-yuu-cards
@@ -48,9 +48,9 @@ facts:
       unit: mpd
       note: '''Up to'': requires the monthly minimum spend AND 4 participating merchants. Or up to 18% cash rebates.'
       source_url: https://www.dbs.com.sg/personal/cards/credit-cards/dbs-yuu-cards
-      quote: Enjoy up to 18% cash rebates or 10 miles per S$1 When you hit min. S$800 and spend at four participating merchants monthly
+      quote: Earn up to 18% cash rebates or 10 miles per S$1 on participating merchant spending*
       source_type: issuer
-      last_verified: 2026-10-03
+      last_verified: 2026-12-24
     cap:
       value: 28800
       unit: yuu_points

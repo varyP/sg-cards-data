@@ -21,15 +21,15 @@ facts:
       value: 196.2
       unit: sgd_incl_gst
       source_url: https://www.dbs.com.sg/i-bank/cards/credit-cards/live-fresh-dbs-visa-paywave-platinum-card
-      quote: 'Annual fee Principal Card: S$196.20 Supplementary Card: S$98.10 per card Annual fee waiver 1 year'
+      quote: 'Principal Card: S$196.20 Supplementary Card: S$98.10 per card Amount shown is inclusive of GST.'
       source_type: issuer
-      last_verified: 2026-10-07
+      last_verified: 2026-12-24
     first_year_waiver:
       value: waived_1_year
       source_url: https://www.dbs.com.sg/i-bank/cards/credit-cards/live-fresh-dbs-visa-paywave-platinum-card
-      quote: 'Annual fee Principal Card: S$196.20 Supplementary Card: S$98.10 per card Annual fee waiver 1 year'
+      quote: Annual fee waiver 1 year
       source_type: issuer
-      last_verified: 2026-10-07
+      last_verified: 2026-12-24
     spend_based_waiver:
       value: null
       null_reason: No spend-based waiver stated.
