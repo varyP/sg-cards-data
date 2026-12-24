@@ -8,7 +8,7 @@
   currency, card ids, goal, chosen bonus categories, period spend, residency only if given for the
   current question). Nothing from saved memory is sent; a follow-up that relies on saved cards,
   categories or goal is answered from the card YAML instead. The onboarding intro says what a
-  lookup sends. Never card numbers, income, ID, email or people's names, and never the user's raw
+  lookup sends, and the `sg-cards-getting-started` intro gets the same sentence. Never card numbers, income, ID, email or people's names, and never the user's raw
   message in `q`.
 - The raw data/index.json and data/cards/*.yaml stay the fallback when sgcards.cc can't be
   reached, errors, or lacks the card, field or figure asked about. If a card's data can't be loaded

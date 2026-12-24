@@ -37,11 +37,11 @@ calculations for one purchase and for a monthly split across cards.
   `lastVerified`. Card ids match `data/index.json`.
 - One purchase: GET `https://sgcards.cc/api/verdict?q=<amount category currency>`, for example
   `q=S%24100%20dining%20SGD`. Always send `&goal=miles` or `&goal=cashback`; if the goal is undecided, call
-  once for each. Optional:
+  once for each (the same applies to `goal` in `/api/stack`). Optional:
   `&cards=<card ids, comma-separated>`, `&monthly=<S$ already spent this period>`,
   `&prior=<card id>:<spend>` (comma-separated for several cards), `&ladys=` / `&solitaire=`
   (chosen bonus categories, comma-separated), and `&residency=foreigner` only if the user says so
-  in this conversation. Each entry in `outcomes` has `rateLabel`, `capLabel`, `capPeriod`,
+  for this question. Each entry in `outcomes` has `rateLabel`, `capLabel`, `capPeriod`,
   `minSpendLabel`, `minSpendMet`, `pendingBadge`, `citations` and `explanation`.
 - Monthly split across 2 to 4 cards: POST `https://sgcards.cc/api/stack` with JSON
   `{ "cardIds": [...], "spend": { "dining": 450, ... }, "goal": "cashback" }`. The response has
@@ -58,12 +58,13 @@ calculations for one purchase and for a monthly split across cards.
 - Without `&monthly=` or `&prior=`, a verdict assumes the purchase is the only spend in the period,
   so a card with a minimum spend can come back at its base rate (`minSpendMet: false`). Say which
   assumption was used, and also give the bonus rate and the minimum spend that unlocks it. Only
-  pass period spend the user gave you.
+  pass period spend the user gave you in this conversation.
 - **What may be sent:** only details the user gave in this conversation: amount, category or
   merchant type, currency, card ids or names, goal, chosen bonus categories, period spend, and
   residency only if the user gives it for the current question. Never send anything from saved
-  memory. If a follow-up relies on saved cards, categories or goal that the user hasn't repeated in
-  this conversation, answer from the card YAML instead of sending them to sgcards.cc.
+  memory. If a follow-up relies on saved details such as cards, categories or goal that the user hasn't repeated in
+  this conversation, answer from the card YAML instead of sending them to sgcards.cc (or, if the YAML can't be
+  fetched, from GET `https://sgcards.cc/api/cards` without any user details).
   Write `q` yourself from the amount, category or merchant, and currency; never paste the user's
   message into it. Never send card or account numbers, income, NRIC/FIN or other ID, email,
   people's names, or anything else about the user.
@@ -138,7 +139,7 @@ calculations for one purchase and for a monthly split across cards.
     "per <source>, not yet confirmed on the issuer site". Sign-up gifts quoted by comparison
     sites are not facts unless the issuer's offer T&C is in the data.
 11. **Coverage honesty.** Say what was compared, e.g. "among the N cards I track" (N from
-    `data/index.json`). Never say "no card beats X" or "X is the best on the market" unless the wider
+    `data/index.json`; for a comparison, N is the number of cards whose YAML you checked). Never say "no card beats X" or "X is the best on the market" unless the wider
     market was checked on issuer pages in this chat; otherwise limit the claim to the cards compared.
 12. **Cards outside the dataset.** Allowed only with figures read live from that card's issuer page
     in this chat, each cited inline with the link and the date you read it, and labelled "not in my
