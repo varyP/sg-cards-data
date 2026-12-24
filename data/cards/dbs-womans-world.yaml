@@ -11,20 +11,20 @@ facts:
   min_income_sgd:
     value: 80000
     unit: sgd_per_year
-    note: Page shows a two-column table (Woman's Card | Woman's World Card); S$80,000 is the Woman's World column.
+    note: Under 'Eligibility & Fees for DBS Woman's World Card' section.
     source_url: https://www.dbs.com.sg/i-bank/cards/credit-cards/dbs-woman-mastercard-card
-    quote: 'Foreigners: S$45,000 p.a. S$80,000 p.a.'
+    quote: S$80,000 p.a.
     source_type: issuer
-    last_verified: 2026-10-03
+    last_verified: 2026-12-24
   fees:
     annual_fee_sgd:
       value: 196.2
       unit: sgd_incl_gst
-      note: Second value is the Woman's World column.
+      note: Under 'Eligibility & Fees for DBS Woman's World Card' section.
       source_url: https://www.dbs.com.sg/i-bank/cards/credit-cards/dbs-woman-mastercard-card
-      quote: 'Principal Card: S$163.50 Supplementary Card: S$81.75 per card Principal Card: S$196.20'
+      quote: 'Principal Card: S$196.20 Supplementary Card: S$98.10 per card'
       source_type: issuer
-      last_verified: 2026-10-03
+      last_verified: 2026-12-24
     first_year_waiver:
       value: waived
       note: First year waived.
@@ -53,9 +53,9 @@ facts:
       value: 4
       unit: mpd
       source_url: https://www.dbs.com.sg/i-bank/cards/credit-cards/dbs-woman-mastercard-card
-      quote: DBS Woman's World Card 10X DBS points on online purchases (4 miles per S$1)
+      quote: DBS Woman’s World Card rewards you with up to 10X DBS Points (4 miles per S$1) when you spend on online purchases, and 3X DBS Points (1.2 miles per $1) for overseas spend
       source_type: issuer
-      last_verified: 2026-10-03
+      last_verified: 2026-12-24
     cap:
       value: 1000
       unit: sgd_spend
@@ -68,17 +68,17 @@ facts:
       value: none
       note: No minimum spend condition stated for the online bonus.
       source_url: https://www.dbs.com.sg/i-bank/cards/credit-cards/dbs-woman-mastercard-card
-      quote: DBS Woman's World Card 10X DBS points on online purchases (4 miles per S$1)
+      quote: DBS Woman’s World Card rewards you with up to 10X DBS Points (4 miles per S$1) when you spend on online purchases, and 3X DBS Points (1.2 miles per $1) for overseas spend
       source_type: issuer
-      last_verified: 2026-10-03
+      last_verified: 2026-12-24
   - category: overseas_fcy
     rate:
       value: 1.2
       unit: mpd
       source_url: https://www.dbs.com.sg/i-bank/cards/credit-cards/dbs-woman-mastercard-card
-      quote: 3X DBS points on overseas purchases (1.2 miles per S$1)
+      quote: DBS Woman’s World Card rewards you with up to 10X DBS Points (4 miles per S$1) when you spend on online purchases, and 3X DBS Points (1.2 miles per $1) for overseas spend
       source_type: issuer
-      last_verified: 2026-10-03
+      last_verified: 2026-12-24
     cap:
       value: null
       null_reason: No cap statement extracted with a quote yet; do not assume uncapped.
@@ -89,10 +89,12 @@ facts:
     rate:
       value: 0.4
       unit: mpd
-      source_url: https://www.dbs.com.sg/i-bank/cards/credit-cards/dbs-woman-mastercard-card
-      quote: 'All other purchases: 1x DBS Points (0.4 miles per S$1)'
+      source_url: https://www.dbs.com.sg/iwov-resources/media/pdf/cards/dbs-womans-card-tnc.pdf
+      quote: Base 1X DBS Point will be awarded for every S$5 of retail spend, awarded on the next working day when transaction is posted to the Card.
       source_type: issuer
-      last_verified: 2026-10-03
+      last_verified: 2026-12-24
+      derived: true
+      note: 1 DBS Point per S$5 retail spend at 1 DBS Point = 2 miles equals 0.4 mpd (Clause 17(a), Updated 5 Nov 2026).
     cap:
       value: null
       null_reason: No cap statement extracted with a quote yet; do not assume uncapped.
@@ -178,9 +180,9 @@ facts:
     ratio:
       value: 1 DBS Point = 2 miles
       source_url: https://www.dbs.com.sg/i-bank/cards/credit-cards/dbs-woman-mastercard-card
-      quote: KrisFlyer Miles 5,000 10,000
+      quote: KrisFlyer Miles DBS Points 5,000 Miles 10,000
       source_type: issuer
-      last_verified: 2026-10-03
+      last_verified: 2026-12-24
     fee_sgd:
       value: 27.25
       unit: sgd_per_conversion
