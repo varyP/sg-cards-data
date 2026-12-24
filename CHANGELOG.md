@@ -2,20 +2,24 @@
 
 ## 2026-12-24: rules 2026-12-24.1 (bot rules, owner merge)
 - Loading the data: installed copies now use sgcards.cc first (GET /api/cards, GET /api/verdict,
-  POST /api/stack, /changelog) and may read https://sgcards.cc/skill.md or /api/skill-rules for how
-  to call those endpoints. This file and the bootstrap stay the rules for the bot.
+  POST /api/stack, /changelog) and may read https://sgcards.cc/skill.md or /api/skill-rules only
+  for how to call those endpoints. This file and the bootstrap stay the rules for the bot.
 - Only the query is sent to sgcards.cc (amount, category, currency, card ids, goal, chosen bonus
-  categories, period spend the user typed, residency only if given for the current question). Never
-  card numbers, income, ID, email, names or saved profile details.
-- The raw data/index.json and data/cards/*.yaml stay the fallback when sgcards.cc can't be reached.
-  If both fail, say so and give the issuer's site; never answer from memory.
+  categories, period spend the user typed, residency only if given for the current question).
+  Saved card names and bonus categories may be sent only as query values needed for the current
+  question; the memory section and onboarding intro say so. Never card numbers, income, ID, email,
+  names or any other saved detail, and never the user's raw message in `q`.
+- The raw data/index.json and data/cards/*.yaml stay the fallback when sgcards.cc can't be
+  reached, errors, or lacks the card, field or figure asked about. If a card's data can't be loaded
+  from either source, say so and give the issuer's site; never answer from memory.
 - Freshness (rules 2 and 3) applies to sgcards.cc citations. Because sgcards.cc serves a synced
-  snapshot that can lag main, the card's YAML is also checked when a citation is over 30 days old or
-  the question depends on a pending change, a shared cap or a minimum spend; the newer verified
-  fact wins.
+  snapshot that can lag main, the card's YAML is checked before stating any figure for that card;
+  if the YAML is newer or differs, it wins and any sgcards.cc calculation built on the old figure
+  is discarded.
 - Rules 1 and 2 and "Memory is not data" name sgcards.cc responses as a cited source. No ground
-  rule, memory rule or safety rule is relaxed.
-- Grok Bot skill snapshots refreshed with scripts/sync_skill_refs.py.
+  rule or safety rule is relaxed.
+- `sg-cards-guide-rules` SKILL.md step 2 notes that card facts may also come from sgcards.cc, and
+  the skill snapshots are refreshed with scripts/sync_skill_refs.py.
 
 ## 2026-12-21: Grok Bot skill files and bundled snapshots (bot skills)
 - Added canonical Grok Bot skills under `bot/skills/`: `sg-cards-guide-rules` (hard rules, live
