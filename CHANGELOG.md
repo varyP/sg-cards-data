@@ -4,18 +4,19 @@
 - Loading the data: installed copies now use sgcards.cc first (GET /api/cards, GET /api/verdict,
   POST /api/stack, /changelog) and may read https://sgcards.cc/skill.md or /api/skill-rules only
   for how to call those endpoints. This file and the bootstrap stay the rules for the bot.
-- Only the query is sent to sgcards.cc (amount, category, currency, card ids, goal, chosen bonus
-  categories, period spend the user typed, residency only if given for the current question).
-  Saved card names and bonus categories may be sent only as query values needed for the current
-  question; the memory section and onboarding intro say so. Never card numbers, income, ID, email,
-  names or any other saved detail, and never the user's raw message in `q`.
+- Only details the user gave in this conversation are sent to sgcards.cc (amount, category,
+  currency, card ids, goal, chosen bonus categories, period spend, residency only if given for the
+  current question). Nothing from saved memory is sent; a follow-up that relies on saved cards,
+  categories or goal is answered from the card YAML instead. The onboarding intro says what a
+  lookup sends. Never card numbers, income, ID, email or people's names, and never the user's raw
+  message in `q`.
 - The raw data/index.json and data/cards/*.yaml stay the fallback when sgcards.cc can't be
   reached, errors, or lacks the card, field or figure asked about. If a card's data can't be loaded
   from either source, say so and give the issuer's site; never answer from memory.
 - Freshness (rules 2 and 3) applies to sgcards.cc citations. Because sgcards.cc serves a synced
-  snapshot that can lag main, the card's YAML is checked before stating any figure for that card;
-  if the YAML is newer or differs, it wins and any sgcards.cc calculation built on the old figure
-  is discarded.
+  snapshot that can lag main, the card's YAML is checked before stating any figure for that card,
+  and for every card a comparison covers; if the YAML is newer or differs, it wins and any
+  sgcards.cc calculation built on the old figure is discarded.
 - Rules 1 and 2 and "Memory is not data" name sgcards.cc responses as a cited source. No ground
   rule or safety rule is relaxed.
 - `sg-cards-guide-rules` SKILL.md step 2 notes that card facts may also come from sgcards.cc, and
