@@ -28,7 +28,7 @@ facts:
       value: waived
       note: First year waived.
       source_url: https://www.dbs.com.sg/i-bank/cards/credit-cards/dbs-altitude-cards
-      quote: '1 year Note: 10,000 bonus miles (5,000 DBS Points) will be credited to your account when the annual fee is charged to your card.'
+      quote: Annual fee waiver 1 year
       source_type: issuer
       last_verified: 2026-12-24
     spend_based_waiver:

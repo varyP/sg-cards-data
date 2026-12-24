@@ -63,7 +63,7 @@ facts:
     rate:
       value: 2.8
       unit: mpd
-      note: 'Re-read by agent via WebFetch on 2026-12-24 (earlier: 2026-11-01); Maybank blocks scripted fetches.'
+      note: 'Footnote 1 on the product page: 2.8 and 1.2 air miles are applicable only if redemption is made on Maybank TREATS SG app. Re-read by agent via WebFetch on 2026-12-24 (earlier: 2026-11-01); Maybank blocks scripted fetches.'
       source_url: https://www.maybank2u.com.sg/en/personal/cards/credit/maybank-horizon-visa-signature-card.page
       quote: 2.8 miles (7X TREATS Points)¹ on all air ticket purchases² and foreign spend – online and in-person with S$800³ monthly spend
       source_type: issuer
