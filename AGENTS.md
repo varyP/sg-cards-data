@@ -5,11 +5,12 @@ Instructions for agents working in `sg-cards-data`. Read `README.md` (what is he
 
 ## What this repo feeds
 
-One card file here becomes, within a day, a rate on sgcards.cc and in the SGCards iOS app:
+One card file here becomes a rate on sgcards.cc and in the SGCards iOS app:
 
 1. The sgcards site repo's `sync-cards` workflow pulls this repo daily (09:17 SGT) into pinned snapshots,
-   classifies the change (`freshness` deploys at once; `material` opens a PR there) and recompiles its engine.
-2. The site publishes `sgcards.cc/ios/rules.json` from that engine. iOS devices download it every 6 hours.
+   classifies the change (`freshness`, date-only changes, deploys at once; `material`, anything else, waits for a reviewed PR there) and recompiles its engine.
+2. The site publishes `sgcards.cc/ios/rules.json` from that engine. iOS devices check it every 6 hours.
+   (Live once the site's iOS PR is merged; until then the app uses its bundled copy.)
 3. Grok Bot skills read `data/index.json` and `data/cards/*.yaml` live (`bot/`).
 
 So a wrong value reaches users quickly and in three places. Accuracy rules below are not optional.
@@ -34,8 +35,8 @@ So a wrong value reaches users quickly and in three places. Accuracy rules below
 ## Keep downstream working
 
 - **Card `id`s are permanent.** They are URL slugs on sgcards.cc and keys in iOS users' saved wallets. Don't
-  rename an id to tidy it. If a card is relaunched under a new product, add a new file and mark the old one
-  discontinued. If a rename is unavoidable, say so in the PR so the site and app can migrate in the same
+  rename an id to tidy it. If a card is relaunched under a new product, add a new file and set the old one's
+  `status` to `discontinued`. If a rename is unavoidable, say so in the PR so the site and app can migrate in the same
   sync.
 - **Effective dates drive the app.** The export looks 180 days ahead and switches rates on their
   `effective_date` (and the day after an `effective_to`), on devices and on the site. Get these dates exactly
