@@ -23,6 +23,7 @@ Information only, not financial advice. Card terms change: always confirm on the
 | `bot/system_prompt.md` | Behaviour contract for the chat bot |
 | `bot/skills/` | Canonical Grok Bot skills. `sg-cards-guide-rules` bundles snapshot copies of the rules file and `data/index.json` under `references/` so they can be read without starting a computer |
 | `REVIEW.md` | Two-reviewer handshake; the repo owner merges |
+| `AGENTS.md` | Rules for agents: review handshake, sourcing, and what downstream (site, iOS app, bot) depends on |
 
 ## Card list for bots and scripts
 Fetch `data/index.json` as a raw file from the `main` branch:

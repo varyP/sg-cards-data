@@ -1,0 +1,60 @@
+# AGENTS.md
+
+Instructions for agents working in `sg-cards-data`. Read `README.md` (what is here and how to run it) and
+`REVIEW.md` (who reviews and who merges) before changing anything.
+
+## What this repo feeds
+
+One card file here becomes, within a day, a rate on sgcards.cc and in the SGCards iOS app:
+
+1. The sgcards site repo's `sync-cards` workflow pulls this repo daily (09:17 SGT) into pinned snapshots,
+   classifies the change (`freshness` deploys at once; `material` opens a PR there) and recompiles its engine.
+2. The site publishes `sgcards.cc/ios/rules.json` from that engine. iOS devices download it every 6 hours.
+3. Grok Bot skills read `data/index.json` and `data/cards/*.yaml` live (`bot/`).
+
+So a wrong value reaches users quickly and in three places. Accuracy rules below are not optional.
+
+## Hard rules
+
+- **Nothing merges without the `REVIEW.md` handshake:** grokbot self-check, then Maxis's independent OK,
+  then a merge allowed under "Merge rights". `bot/system_prompt.md` changes are merged by the repo owner in
+  person, in their own PR.
+- **Issuer documents are the only sole source for a number** (Tier 1 in `sources.yaml`). Blogs are change
+  signals; comparison sites are cross-checks. Every fact has `value`, `source_url`, a **verbatim** `quote`
+  and `last_verified`, or `value: null` with a `null_reason`. Never paraphrase inside `quote`.
+- **No personal data, secrets, referral or affiliate links, or tracking parameters.** Keep the repo owner's
+  handle out of tracked files. `scripts/scan_repo.py` enforces this in CI. Commercial links, if any, live
+  only in the site and app layer, never here.
+- **Dates move forward only.** Re-verify bumps `last_verified` only where the exact quote is still on the
+  page (`scripts/check_bump_diff.py`). A future change goes in `pending_changes` with `announced_date` and
+  `effective_date`, never as the current value.
+- Don't edit generated files by hand: `data/index.json` (`scripts/build_index.py`) and the skill snapshots
+  under `bot/skills/*/references/` (`scripts/sync_skill_refs.py`).
+
+## Keep downstream working
+
+- **Card `id`s are permanent.** They are URL slugs on sgcards.cc and keys in iOS users' saved wallets. Don't
+  rename an id to tidy it. If a card is relaunched under a new product, add a new file and mark the old one
+  discontinued. If a rename is unavoidable, say so in the PR so the site and app can migrate in the same
+  sync.
+- **Effective dates drive the app.** The export looks 180 days ahead and switches rates on their
+  `effective_date` (and the day after an `effective_to`), on devices and on the site. Get these dates exactly
+  right from the issuer notice, in Singapore time.
+- **Schema changes** (`schema/card.schema.json`) break the site's compiler and the iOS export unless they are
+  additive. Prefer optional fields. For anything else, open the matching change in the site repo first and
+  note it in the PR.
+- **Card-level `notes` and fact-level `note` text are read by the engine**, so
+  a wording change there counts as `material` downstream. Keep those notes factual and short.
+
+## Verify before opening a PR
+
+```bash
+python scripts/build_index.py          # after adding, renaming or editing a card's id, issuer or name
+python scripts/validate.py
+python scripts/sync_skill_refs.py --check
+python -m unittest discover -s tests -v
+python scripts/scan_repo.py
+```
+
+CI (`validate`) runs the same checks. Update this file when the workflows, review roles or downstream
+consumers change.
