@@ -10,7 +10,7 @@ One card file here becomes a rate on sgcards.cc and in the SGCards iOS app:
 1. The sgcards site repo's `sync-cards` workflow pulls this repo daily (09:17 SGT) into pinned snapshots,
    classifies the change (`freshness`, only `last_verified` changed, deploys at once; `material`, anything
    else, waits for a reviewed PR there) and recompiles its engine.
-2. The site publishes `sgcards.cc/ios/rules.json` from that engine. iOS devices check it every 6 hours.
+2. The site publishes `sgcards.cc/ios/rules.json` from that engine. iOS devices check it each time the app opens, at most every 10 minutes.
 3. Grok Bot skills read `data/index.json` and `data/cards/*.yaml` live (`bot/`).
 
 So a wrong value reaches users quickly and in three places. Accuracy rules below are not optional.
