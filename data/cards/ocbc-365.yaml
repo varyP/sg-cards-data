@@ -85,7 +85,7 @@ facts:
       value: 160
       unit: sgd_cashback
       period: calendar_month
-      note: Shared S$160 monthly cashback cap across all 6% categories (Clause 2A), no category sub-caps.
+      note: S$160 monthly cashback cap shared across all categories earning 6% (Clause 2A), no category sub-caps.
       source_url: https://www.ocbc.com/personal-banking/cards/365-cashback-credit-card
       quote: Get up to S$160 monthly cashback, no category caps
       source_type: issuer
@@ -111,7 +111,7 @@ facts:
       value: 160
       unit: sgd_cashback
       period: calendar_month
-      note: Shared S$160 monthly cashback cap across all 6% categories (Clause 2A), no category sub-caps.
+      note: S$160 monthly cashback cap shared across all categories earning 6% (Clause 2A), no category sub-caps.
       source_url: https://www.ocbc.com/personal-banking/cards/365-cashback-credit-card
       quote: Get up to S$160 monthly cashback, no category caps
       source_type: issuer
@@ -156,7 +156,7 @@ facts:
       value: 160
       unit: sgd_cashback
       period: calendar_month
-      note: Shared S$160 monthly cashback cap across all 6% categories (Clause 2A), no category sub-caps.
+      note: S$160 monthly cashback cap shared across all categories earning 6% (Clause 2A), no category sub-caps.
       source_url: https://www.ocbc.com/personal-banking/cards/365-cashback-credit-card
       quote: Get up to S$160 monthly cashback, no category caps
       source_type: issuer
