@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-26: rest of the OCBC and Citi exclusion lists (data)
+- OCBC Rewards and OCBC 365: added the 19 MCCs after 7995 in OCBC's exclusion list (hospitals, education, charities,
+  memberships, government), so the new base rows are not applied to spend that earns nothing.
+- Citi Rewards: added 6050, 6051, 8651, 8661, the government block (9211 to 9405) and 9754 from Citi's exclusion list.
+- Existing rows, values, quotes and dates are unchanged.
+
 ## 2026-12-26: base earn rows for OCBC Rewards, OCBC 365 and Citi Rewards (data)
 - These cards had bonus rows but no general base row, so sgcards.cc and the iOS app showed no rate for most
   everyday spend. Added an `other` earn row to each: OCBC Rewards 0.4 mpd (derived: 5 OCBC$ per S$5, and

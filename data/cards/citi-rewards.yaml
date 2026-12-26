@@ -155,6 +155,34 @@ facts:
     source_type: issuer
     last_verified: 2026-12-26
     note: Not a Qualifying Charge, so no Base or Bonus Points. The Citi-wide exclusion list also names BUS/MRT, SIMPLYGO*, EZ-link and Transit Link.
+  - category: financial institutions, foreign currency, money orders, debt repayment
+    value: no_rewards
+    mccs:
+    - '6050'
+    - '6051'
+    source_url: https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf
+    quote: MCC 6050 MCC 6051
+    source_type: issuer
+    last_verified: 2026-12-26
+    note: 'Citi-wide rewards exclusion list (Updated November 2024. With effect from 16 December 2024.), which names Citi Rewards Card.'
+  - category: political and religious organisations, government services, fines, state lotteries
+    value: no_rewards
+    mccs:
+    - '8651'
+    - '8661'
+    - '9211'
+    - '9222'
+    - '9223'
+    - '9311'
+    - '9399'
+    - '9402'
+    - '9405'
+    - '9754'
+    source_url: https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf
+    quote: MCC 8651 Political Organizations MCC 8661 Religious Organizations MCC 9211 MCC 9222 MCC 9223 MCC 9311 MCC 9399 MCC 9402 MCC 9405 MCC 9754
+    source_type: issuer
+    last_verified: 2026-12-26
+    note: 'Citi-wide rewards exclusion list (Updated November 2024. With effect from 16 December 2024.), which names Citi Rewards Card.'
   conversion:
     ratio:
       value: null
