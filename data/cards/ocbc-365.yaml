@@ -213,6 +213,33 @@ facts:
     source_type: issuer
     last_verified: 2026-12-21
     note: The PDF marks some MCCs as 'Remain eligible for' specific cards (e.g. OCBC 365 for some bill MCCs). Read the row before telling a user a spend is excluded.
+  - category: hospitals, education, charities, membership organisations, government services and fines
+    value: no_rewards
+    mccs:
+    - '8062'
+    - '8211'
+    - '8220'
+    - '8241'
+    - '8244'
+    - '8249'
+    - '8299'
+    - '8398'
+    - '8651'
+    - '8661'
+    - '8675'
+    - '8699'
+    - '9211'
+    - '9222'
+    - '9223'
+    - '9311'
+    - '9399'
+    - '9402'
+    - '9405'
+    source_url: https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/ocbc-cards-rewards-transaction-exclusion-list.pdf
+    quote: 8062 8211 8220 8241 8244 8249 8299 8398 8651 8661 8675 8699 9211 9222 9223 9311 9399 9402 9405
+    source_type: issuer
+    last_verified: 2026-12-26
+    note: 'Rest of the MCC table in Clause 4(c) of the OCBC list (updated 4 November 2026), which names OCBC 365 Credit Card. The PDF lays the MCCs out in a column, so the quote is that column as extracted. The private-hospital exception under 8062 is only for VOYAGE, Premier Visa Infinite and Premier debit cards.'
   conversion:
     ratio:
       value: null
