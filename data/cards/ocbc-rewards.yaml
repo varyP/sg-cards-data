@@ -78,6 +78,25 @@ facts:
     min_spend:
       value: null
       null_reason: No minimum-spend condition extracted with a quote; check T&C.
+  - category: other
+    rate:
+      value: 0.4
+      unit: mpd
+      derived: true
+      note: Base earn on retail spend outside the bonus categories, local or overseas. 5 OCBC$ per S$5 is 1 OCBC$ per S$1; the product page says '25,000 OCBC$ = 10,000 KrisFlyer Miles', so 0.4 miles per S$1. Awarded per complete S$5 block of each transaction.
+      source_url: https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/tnc-ocbc-rewards-card-and-titanium-rewards-creditcard-programme-wef-1nov23.pdf
+      quote: 5 OCBC$ will be awarded for every S$5 spend ("Base OCBC$") on all retail spend
+      source_type: issuer
+      last_verified: 2026-12-26
+    cap:
+      value: none
+      source_url: https://www.ocbc.com/personal-banking/cards/rewards-card
+      quote: There is no limit to the base OCBC$ you can earn.
+      source_type: issuer
+      last_verified: 2026-12-26
+    min_spend:
+      value: null
+      null_reason: The programme T&C states no minimum monthly spend for Base OCBC$, but has no sentence saying there is none.
   exclusions:
   - category: OCBC general rewards exclusion MCCs (insurance 6300, utilities 4900, money transfer 4829, etc.)
     value: no_rewards
