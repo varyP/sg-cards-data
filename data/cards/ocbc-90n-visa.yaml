@@ -95,6 +95,59 @@ facts:
     source_type: issuer
     last_verified: 2026-12-21
     note: MCC table moved from the programme T&C to the OCBC Cards Rewards Transaction Exclusion List (programme T&C clause 1(d) points to that list). List continues (6051, 6211, 6300, 6513, 6540, 7349, 7523, 7995, 8062, 8211, ...) in the exclusion list. The 4900 and 5047 carve-outs there cover only OCBC 365/debit and Premier debit cards, so both remain excluded for 90°N.
+  - category: 'foreign currency and stored value, brokers, insurance, rentals, wallet top-ups, parking, betting'
+    value: no_rewards
+    mccs:
+    - '6051'
+    - '6211'
+    - '6300'
+    - '6513'
+    - '6540'
+    - '7349'
+    - '7523'
+    - '7995'
+    source_url: https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/ocbc-cards-rewards-transaction-exclusion-list.pdf
+    quote: '6051 6211 6300 6513 6540 7349 7523 7995'
+    source_type: issuer
+    last_verified: 2026-12-26
+    note: 'Next part of the MCC table in Clause 4(c) of the OCBC list (updated 4 November 2026), which names OCBC 90°N Card. The PDF lays the MCCs out in a column, so the quote is that column as extracted.'
+  - category: 'hospitals, education, charities, membership organisations, government services and fines'
+    value: no_rewards
+    mccs:
+    - '8062'
+    - '8211'
+    - '8220'
+    - '8241'
+    - '8244'
+    - '8249'
+    - '8299'
+    - '8398'
+    - '8651'
+    - '8661'
+    - '8675'
+    - '8699'
+    - '9211'
+    - '9222'
+    - '9223'
+    - '9311'
+    - '9399'
+    - '9402'
+    - '9405'
+    source_url: https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/ocbc-cards-rewards-transaction-exclusion-list.pdf
+    quote: '8062 8211 8220 8241 8244 8249 8299 8398 8651 8661 8675 8699 9211 9222 9223 9311 9399 9402 9405'
+    source_type: issuer
+    last_verified: 2026-12-26
+    note: 'Rest of the MCC table in Clause 4(c) of the OCBC list (updated 4 November 2026), which names OCBC 90°N Card. The PDF lays the MCCs out in a column, so the quote is that column as extracted. The private-hospital exception under 8062 does not cover 90°N.'
+  - category: 'public transport and buses, except the listed taxi and ride-hail operators'
+    value: no_rewards
+    mccs:
+    - '4111'
+    - '4131'
+    source_url: https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/ocbc-cards-rewards-transaction-exclusion-list.pdf
+    quote: 'Transactions under Transportation and Tolls MCC 4111/4121/4131 except for transactions with Comfort/ Citycab/ Grab Transport/ Gojek/ Transcab/ SMRT Taxi/ Premier Taxi/ Prime Taxi/ HDT Taxi are not eligible for Benefits for the following cards: i. OCBC 90°N Card'
+    source_type: issuer
+    last_verified: 2026-12-26
+    note: 'Clause 4(f) of the OCBC list (updated 4 November 2026). MCC 4121 (taxis and ride-hail) is left out of mccs because the operators named in the quote still earn; any other 4121 merchant does not.'
   conversion:
     ratio:
       value: 1 90°N Mile = 1 KrisFlyer mile

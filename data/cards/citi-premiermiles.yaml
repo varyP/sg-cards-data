@@ -125,6 +125,84 @@ facts:
     source_type: issuer
     last_verified: 2026-12-21
     note: PDF table; asterisks mark card-specific footnotes. Read the PDF before quoting a specific MCC.
+  - category: 'nondurable goods'
+    value: no_rewards
+    mccs:
+    - '5199'
+    source_url: https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf
+    quote: 'MCC 5199'
+    source_type: issuer
+    last_verified: 2026-12-26
+    note: 'Citi-wide rewards exclusion list (Updated November 2024. With effect from 16 December 2024.), which names Citi PremierMiles Card. Already in the quote of the row above, but missing from its MCC list.'
+  - category: 'quasi-cash, wallet loads, parking, betting, money transfer, utilities'
+    value: no_rewards
+    mccs:
+    - '6529'
+    - '6530'
+    - '6534'
+    - '6540'
+    - '7349'
+    - '7511'
+    - '7523'
+    - '7800'
+    - '7995'
+    - '4829'
+    - '4900'
+    source_url: https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf
+    quote: 'MCC 6529 MCC 6530 MCC 6534 MCC 6540 MCC 7349 MCC 7511 MCC 7523 MCC 7800 MCC 7995 MCC 4829 MCC 4900*'
+    source_type: issuer
+    last_verified: 2026-12-26
+    note: 'Citi-wide rewards exclusion list (Updated November 2024. With effect from 16 December 2024.), which names Citi PremierMiles Card. The 4900 asterisk exempts only Citi business, corporate, purchasing and travel account cards.'
+  - category: 'insurance, brokers, rentals, schools, cigar stores'
+    value: no_rewards
+    mccs:
+    - '6211'
+    - '6300'
+    - '6513'
+    - '8211'
+    - '8220'
+    - '5993'
+    source_url: https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf
+    quote: 'MCC 6211 MCC 6300 MCC 6513 MCC 8211 MCC 8220 MCC 5993'
+    source_type: issuer
+    last_verified: 2026-12-26
+    note: 'Citi-wide rewards exclusion list (Updated November 2024. With effect from 16 December 2024.), which names Citi PremierMiles Card.'
+  - category: 'financial institutions, foreign currency, money orders, debt repayment'
+    value: no_rewards
+    mccs:
+    - '6050'
+    - '6051'
+    source_url: https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf
+    quote: 'MCC 6050 MCC 6051'
+    source_type: issuer
+    last_verified: 2026-12-26
+    note: 'Citi-wide rewards exclusion list (Updated November 2024. With effect from 16 December 2024.), which names Citi PremierMiles Card.'
+  - category: 'political and religious organisations, government services, fines, state lotteries'
+    value: no_rewards
+    mccs:
+    - '8651'
+    - '8661'
+    - '9211'
+    - '9222'
+    - '9223'
+    - '9311'
+    - '9399'
+    - '9402'
+    - '9405'
+    - '9754'
+    source_url: https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf
+    quote: 'MCC 8651 Political Organizations MCC 8661 Religious Organizations MCC 9211 MCC 9222 MCC 9223 MCC 9311 MCC 9399 MCC 9402 MCC 9405 MCC 9754'
+    source_type: issuer
+    last_verified: 2026-12-26
+    note: 'Citi-wide rewards exclusion list (Updated November 2024. With effect from 16 December 2024.), which names Citi PremierMiles Card.'
+  - category: 'Singapore public transit (BUS/MRT)'
+    value: no_rewards
+    mccs: []
+    source_url: https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf
+    quote: 'iv. BUS/MRT^ v. AMAZE* BUS/MRT vi. EZ-link'
+    source_type: issuer
+    last_verified: 2026-12-26
+    note: 'Citi-wide rewards exclusion list (Updated November 2024. With effect from 16 December 2024.), which names Citi PremierMiles Card. Paragraph 3 excludes transactions by merchant description, and also names SIMPLYGO*, TRANSIT and Transit Link. The BUS/MRT footnote exempts only the Citi SMRT Card.'
   conversion:
     ratio:
       value: null

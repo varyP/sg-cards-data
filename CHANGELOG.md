@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-26: complete the OCBC 90°N, Citi PremierMiles and Citi Cash Back exclusion lists (data)
+- OCBC 90°N: added the 27 remaining MCCs of OCBC's exclusion list, and public transport (4111, 4131). Listed taxi and
+  ride-hail operators still earn, so 4121 is explained in the note instead of listed.
+- Citi PremierMiles: added the 30 missing MCCs of Citi's exclusion list, and BUS/MRT.
+- Citi Cash Back: added 6050, 6051, 8651, 8661, the government block (9211 to 9405), 9754, and BUS/MRT.
+- Existing rows, values, quotes and dates are unchanged.
+
 ## 2026-12-26: base earn rows for OCBC Rewards, OCBC 365 and Citi Rewards (data)
 - These cards had bonus rows but no general base row, so sgcards.cc and the iOS app showed no rate for most
   everyday spend. Added an `other` earn row to each: OCBC Rewards 0.4 mpd (derived: 5 OCBC$ per S$5, and
