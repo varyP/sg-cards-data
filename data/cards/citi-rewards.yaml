@@ -61,6 +61,24 @@ facts:
     min_spend:
       value: null
       null_reason: No minimum-spend condition extracted with a quote; check T&C.
+  - category: other
+    rate:
+      value: 1
+      unit: citi_points_per_sgd
+      note: Base Points on Qualifying Charges that are not 10X transactions, rounded down to the nearest S$1. Miles-per-dollar equivalent depends on the conversion ratio, which is not recorded yet.
+      source_url: https://www.citibank.com.sg/credit-cards/rewards/citi-rewards-card/pdf/10x-rewards-promotion-terms-and-conditions-2020.pdf
+      quote: Eligible Cardholders will earn 1 Base Point for every S$1 of Qualifying Charges (which are not 10X Points Eligible Transactions) made to the Eligible Card.
+      source_type: issuer
+      last_verified: 2026-12-26
+    cap:
+      value: none
+      source_url: https://www.citibank.com.sg/credit-cards/rewards/citi-rewards-card/pdf/10x-rewards-promotion-terms-and-conditions-2020.pdf
+      quote: Base Points are not subject to any cap.
+      source_type: issuer
+      last_verified: 2026-12-26
+    min_spend:
+      value: null
+      null_reason: The 10X T&C states no minimum spend for Base Points, but has no sentence saying there is none.
   exclusions:
   - category: travel MCCs excluded from 10X
     value: no_rewards
@@ -93,6 +111,50 @@ facts:
     source_type: issuer
     last_verified: 2026-12-21
     note: Citi-wide rewards exclusion list ('Updated November 2024. With effect from 16 December 2024.'), which names 'Citi Rewards Card' among the cards it covers. The PDF lays the MCCs out in a column, so the quote is the MCC column as extracted, same as citi-cash-back; MCC 6300 is 'Insurance Sales, Underwriting and Premiums'.
+  - category: quasi-cash, wallet loads, parking, betting, money transfer, utilities
+    value: no_rewards
+    mccs:
+    - '6529'
+    - '6530'
+    - '6534'
+    - '6540'
+    - '7349'
+    - '7511'
+    - '7523'
+    - '7800'
+    - '7995'
+    - '4829'
+    - '4900'
+    source_url: https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf
+    quote: MCC 6529 MCC 6530 MCC 6534 MCC 6540 MCC 7349 MCC 7511 MCC 7523 MCC 7800 MCC 7995 MCC 4829 MCC 4900*
+    source_type: issuer
+    last_verified: 2026-12-26
+    note: Citi-wide rewards exclusion list ('Updated November 2024. With effect from 16 December 2024.'), which names 'Citi Rewards Card'. The 4900 asterisk exempts only Citi business, corporate, purchasing and travel account cards.
+  - category: direct-marketing insurance, education, charities, hospitals
+    value: no_rewards
+    mccs:
+    - '5199'
+    - '5960'
+    - '6012'
+    - '8241'
+    - '8244'
+    - '8249'
+    - '8299'
+    - '8398'
+    - '8062'
+    source_url: https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf
+    quote: MCC 5199 MCC 5960 MCC 6012 MCC 8241 MCC 8244 MCC 8249 MCC 8299 MCC 8398 MCC 8062**
+    source_type: issuer
+    last_verified: 2026-12-26
+    note: Citi-wide rewards exclusion list ('Updated November 2024. With effect from 16 December 2024.'), which names 'Citi Rewards Card'. The 8062 asterisks exempt only the Citi ULTIMA Card.
+  - category: Singapore public transit (BUS/MRT)
+    value: no_rewards
+    mccs: []
+    source_url: https://www.citibank.com.sg/credit-cards/rewards/citi-rewards-card/pdf/10x-rewards-promotion-terms-and-conditions-2020.pdf
+    quote: (xi) transit-related transactions;
+    source_type: issuer
+    last_verified: 2026-12-26
+    note: Not a Qualifying Charge, so no Base or Bonus Points. The Citi-wide exclusion list also names BUS/MRT, SIMPLYGO*, EZ-link and Transit Link.
   conversion:
     ratio:
       value: null

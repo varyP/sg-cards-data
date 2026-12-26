@@ -169,6 +169,24 @@ facts:
       quote: Spend a minimum of S$800 a month to earn 6% cashback on dining, groceries, land transport and petrol. Otherwise, 0.25% cashback applies.
       source_type: issuer
       last_verified: 2026-12-24
+  - category: other
+    rate:
+      value: 0.25
+      unit: pct_cashback
+      note: Base Cashback on every eligible transaction outside the Clause 2A categories. Clause 2 applies the programme to 'eligible local and foreign currency Card Transactions'.
+      source_url: https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/tncs-governing-365-cc-cashback-programme-wef1nov26.pdf
+      quote: '0.25% cashback on the following transactions: • All Card Transactions if the Minimum Spend Requirement is not met; and • All Card Transactions (excluding Card Transactions under the categories listed at Clause 2A) if the Minimum Spend Requirement is met.'
+      source_type: issuer
+      last_verified: 2026-12-26
+    cap:
+      value: null
+      null_reason: The S$160 cap covers Clause 2A only, and the T&C's no-cap sentence covers Clauses 2C and 2D only. Nothing states a cap, or no cap, for Base Cashback (Clause 2B).
+    min_spend:
+      value: none
+      source_url: https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/tncs-governing-365-cc-cashback-programme-wef1nov26.pdf
+      quote: There is no minimum spend requirement to receive the Base Cashback.
+      source_type: issuer
+      last_verified: 2026-12-26
   exclusions:
   - category: OCBC general rewards exclusion MCCs (insurance 6300, utilities 4900, money transfer 4829, etc.)
     value: no_rewards

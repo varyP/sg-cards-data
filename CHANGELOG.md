@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-26: base earn rows for OCBC Rewards, OCBC 365 and Citi Rewards (data)
+- These cards had bonus rows but no general base row, so sgcards.cc and the iOS app showed no rate for most
+  everyday spend. Added an `other` earn row to each: OCBC Rewards 0.4 mpd (derived: 5 OCBC$ per S$5, and
+  25,000 OCBC$ = 10,000 KrisFlyer miles), OCBC 365 0.25% Base Cashback, Citi Rewards 1 point per S$1.
+- Citi Rewards: added the missing rows of Citi's exclusion list (quasi-cash, utilities, education, hospitals) and
+  the transit exclusion, so the new base row is not applied to spend that earns nothing.
+- No existing value, quote or date changed. OCBC 365's base cap stays null: the T&C states neither a cap nor no cap.
+
 ## 2026-12-21: Grok Bot skill files and bundled snapshots (bot skills)
 - Added canonical Grok Bot skills under `bot/skills/`: `sg-cards-guide-rules` (hard rules, live
   load of the dataset, citation rules) and `sg-cards-getting-started` (user-facing skippable
