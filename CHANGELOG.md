@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-26: complete the OCBC 90°N, Citi PremierMiles and Citi Cash Back exclusion lists (data)
+- OCBC 90°N: added the 27 remaining MCCs of OCBC's exclusion list, and public transport (4111, 4131). Listed taxi and
+  ride-hail operators still earn, so 4121 is explained in the note instead of listed.
+- Citi PremierMiles: added the 30 missing MCCs of Citi's exclusion list, and BUS/MRT.
+- Citi Cash Back: added 6050, 6051, 8651, 8661, the government block (9211 to 9405), 9754, and BUS/MRT.
+- Existing rows, values, quotes and dates are unchanged.
+
 ## 2026-12-26: rest of the OCBC and Citi exclusion lists (data)
 - OCBC Rewards and OCBC 365: added the 19 MCCs after 7995 in OCBC's exclusion list (hospitals, education, charities,
   memberships, government), so the new base rows are not applied to spend that earns nothing.
