@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-28: HSBC Revolution bonus MCC list (data)
+- Recorded the 51 MCCs and MCC ranges that earn the contactless and online bonus, quoted from the FAQ on HSBC's product page.
+  The earlier null said the list was only in a PDF scripts may not fetch; the same list is on the page itself.
+- HSBC leaves out travel agencies, fast food and hotel dining, and does not list bus and train fares (4111).
+- Transactions that earn no points at all stay null: that list is still only in the PDF.
+- `validate.py` now fails a bonus MCC list with a code that is not in its own quote, and AGENTS.md says how to maintain these lists.
+- Existing rates, caps, quotes and dates are unchanged.
+
 ## 2026-12-26: complete the OCBC 90°N, Citi PremierMiles and Citi Cash Back exclusion lists (data)
 - OCBC 90°N: added the 27 remaining MCCs of OCBC's exclusion list, and public transport (4111, 4131). Listed taxi and
   ride-hail operators still earn, so 4121 is explained in the note instead of listed.
