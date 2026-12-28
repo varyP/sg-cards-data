@@ -14,7 +14,7 @@ facts:
     source_url: https://www.ocbc.com/personal-banking/cards/rewards-card
     quote: At least S$30,000 for Singaporeans and Singapore PRs aged between 21 and 55
     source_type: issuer
-    last_verified: 2026-12-21
+    last_verified: 2026-12-28
   fees:
     annual_fee_sgd:
       value: 196.2
@@ -22,13 +22,13 @@ facts:
       source_url: https://www.ocbc.com/personal-banking/cards/rewards-card
       quote: Principal card S$196.20 (including GST), waived for the first two years
       source_type: issuer
-      last_verified: 2026-12-21
+      last_verified: 2026-12-28
     first_year_waiver:
       value: waived_2_years
       source_url: https://www.ocbc.com/personal-banking/cards/rewards-card
       quote: Principal card S$196.20 (including GST), waived for the first two years
       source_type: issuer
-      last_verified: 2026-12-21
+      last_verified: 2026-12-28
     spend_based_waiver:
       value: null
       null_reason: Spend-based auto-waiver exists per page; threshold not extracted.
@@ -50,7 +50,7 @@ facts:
       source_url: https://www.ocbc.com/personal-banking/cards/rewards-card
       quote: Get 10X OCBC$ (4 Miles) on in-store and online shopping spend
       source_type: issuer
-      last_verified: 2026-12-21
+      last_verified: 2026-12-28
     cap:
       value: 10000
       unit: bonus_ocbc_dollars
@@ -59,7 +59,7 @@ facts:
       source_url: https://www.ocbc.com/personal-banking/cards/rewards-card
       quote: on top of the 10,000 bonus OCBC$ you can usually earn per month!
       source_type: issuer
-      last_verified: 2026-12-21
+      last_verified: 2026-12-28
     min_spend:
       value: null
       null_reason: No minimum-spend condition extracted with a quote; check T&C.
@@ -71,7 +71,7 @@ facts:
       source_url: https://www.ocbc.com/personal-banking/cards/rewards-card
       quote: Bonus 15X OCBC$ (6 Miles) at Watsons, Lazada, Shopee, Taobao and TikTok Shop from now until 31 March 2027
       source_type: issuer
-      last_verified: 2026-12-21
+      last_verified: 2026-12-28
     cap:
       value: null
       null_reason: No cap statement extracted with a quote yet; do not assume uncapped.
@@ -87,13 +87,13 @@ facts:
       source_url: https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/tnc-ocbc-rewards-card-and-titanium-rewards-creditcard-programme-wef-1nov23.pdf
       quote: 5 OCBC$ will be awarded for every S$5 spend ("Base OCBC$") on all retail spend
       source_type: issuer
-      last_verified: 2026-12-26
+      last_verified: 2026-12-28
     cap:
       value: none
       source_url: https://www.ocbc.com/personal-banking/cards/rewards-card
       quote: There is no limit to the base OCBC$ you can earn.
       source_type: issuer
-      last_verified: 2026-12-26
+      last_verified: 2026-12-28
     min_spend:
       value: null
       null_reason: The programme T&C states no minimum monthly spend for Base OCBC$, but has no sentence saying there is none.
@@ -121,7 +121,7 @@ facts:
     source_url: https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/ocbc-cards-rewards-transaction-exclusion-list.pdf
     quote: MCC 4784 4829 4900 5047 5199 5960 5993 6010 6012 6051 6211 6300 6513 6540 7349 7523 7995
     source_type: issuer
-    last_verified: 2026-12-21
+    last_verified: 2026-12-28
     note: The PDF marks some MCCs as 'Remain eligible for' specific cards (e.g. OCBC 365 for some bill MCCs). Read the row before telling a user a spend is excluded.
   - category: hospitals, education, charities, membership organisations, government services and fines
     value: no_rewards
@@ -148,8 +148,8 @@ facts:
     source_url: https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/ocbc-cards-rewards-transaction-exclusion-list.pdf
     quote: 8062 8211 8220 8241 8244 8249 8299 8398 8651 8661 8675 8699 9211 9222 9223 9311 9399 9402 9405
     source_type: issuer
-    last_verified: 2026-12-26
-    note: 'Rest of the MCC table in Clause 4(c) of the OCBC list (updated 4 November 2026), which names OCBC Rewards Card. The PDF lays the MCCs out in a column, so the quote is that column as extracted. The private-hospital exception under 8062 is only for VOYAGE, Premier Visa Infinite and Premier debit cards.'
+    last_verified: 2026-12-28
+    note: Rest of the MCC table in Clause 4(c) of the OCBC list (updated 4 November 2026), which names OCBC Rewards Card. The PDF lays the MCCs out in a column, so the quote is that column as extracted. The private-hospital exception under 8062 is only for VOYAGE, Premier Visa Infinite and Premier debit cards.
   conversion:
     ratio:
       value: null
