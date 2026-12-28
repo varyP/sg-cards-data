@@ -96,8 +96,115 @@ facts:
       value: null
       null_reason: No minimum-spend condition extracted with a quote; check T&C.
   exclusions:
+  - category: category definitions are MCC-based (Travel)
+    value: bonus_category_mcc_whitelist
+    mccs:
+    - 3000-3350
+    - '4511'
+    - 3351-3500
+    - 3501-3999
+    - '7011'
+    - '4411'
+    source_url: https://www.hsbc.com.sg/credit-cards/products/revolution/
+    quote: Travel (excluding travel agencies and tour operators) Description MCCs Airlines 3000 to 3350, 4511 Car rental agencies 3351 to 3500 Lodging - hotels, motels, resorts 3501 to 3999, 7011 Cruise lines 4411
+    source_type: issuer
+    last_verified: 2026-12-28
+    note: 'Not an exclusion: MCC whitelist for the 4 mpd and 8 mpd contactless and online bonus. Leaves out travel agencies and tour operators.'
+  - category: category definitions are MCC-based (Department and retail stores, general)
+    value: bonus_category_mcc_whitelist
+    mccs:
+    - '4816'
+    - '5045'
+    - '5262'
+    - '5309'
+    - '5310'
+    - '5311'
+    - '5331'
+    - '5399'
+    source_url: https://www.hsbc.com.sg/credit-cards/products/revolution/
+    quote: Department and retail stores Description MCCs Computer network or information services 4816 Computers, computer peripheral equipment, software 5045 Marketplaces 5262 Duty-free stores 5309 Discount stores 5310 Department stores 5311 Variety stores 5331 Miscellaneous general merchandise stores 5399
+    source_type: issuer
+    last_verified: 2026-12-28
+    note: 'Not an exclusion: MCC whitelist for the 4 mpd and 8 mpd contactless and online bonus.'
+  - category: category definitions are MCC-based (Department and retail stores, clothing and electronics)
+    value: bonus_category_mcc_whitelist
+    mccs:
+    - '5611'
+    - '5621'
+    - '5631'
+    - '5641'
+    - '5651'
+    - '5655'
+    - '5661'
+    - '5691'
+    - '5699'
+    - '5732'
+    - '5733'
+    - '5734'
+    - '5735'
+    source_url: https://www.hsbc.com.sg/credit-cards/products/revolution/
+    quote: Men's and boys' clothing, and accessories stores 5611 Women's ready-to-wear stores 5621 Women's accessory and specialty stores 5631 Children's and infants' wear stores 5641 Family clothing stores 5651 Sports apparel, and riding apparel stores 5655 Shoe stores 5661 Men's and women's clothing Stores 5691 Accessory and apparel stores - Miscellaneous 5699 Electronics sales 5732 Music stores - musical instruments, pianos and sheet music 5733 Computer software stores 5734 Record shops 5735
+    source_type: issuer
+    last_verified: 2026-12-28
+    note: 'Not an exclusion: MCC whitelist for the 4 mpd and 8 mpd contactless and online bonus.'
+  - category: category definitions are MCC-based (Department and retail stores, specialty)
+    value: bonus_category_mcc_whitelist
+    mccs:
+    - '5912'
+    - '5942'
+    - '5944'
+    - '5945'
+    - '5946'
+    - '5947'
+    - '5948'
+    - '5949'
+    source_url: https://www.hsbc.com.sg/credit-cards/products/revolution/
+    quote: Drug stores and pharmacies 5912 Book stores 5942 Clock, jewellery, watch and silverware stores 5944 Game, toy and hobby shops 5945 Camera and photographic supply stores 5946 Card, gift, novelty and souvenir shops 5947 Leather goods and luggage stores 5948 Fabric, needlework, piece goods and sewing stores 5949
+    source_type: issuer
+    last_verified: 2026-12-28
+    note: 'Not an exclusion: MCC whitelist for the 4 mpd and 8 mpd contactless and online bonus.'
+  - category: category definitions are MCC-based (Department and retail stores, direct marketing and other)
+    value: bonus_category_mcc_whitelist
+    mccs:
+    - '5964'
+    - '5965'
+    - '5966'
+    - '5967'
+    - '5968'
+    - '5969'
+    - '5970'
+    - '5992'
+    - '5999'
+    source_url: https://www.hsbc.com.sg/credit-cards/products/revolution/
+    quote: Direct marketing - catalogue merchants 5964 Direct marketing - combination catalog and retail merchants 5965 Direct marketing - outbound telemarketing merchants 5966 Direct marketing - inbound telemarketing merchants 5967 Direct marketing - continuity or subscription merchants 5968 Direct marketing - other direct marketers - not elsewhere classified 5969 Artist supply stores, craft shops 5970 Florists 5992 Miscellaneous and specialty retail stores 5999
+    source_type: issuer
+    last_verified: 2026-12-28
+    note: 'Not an exclusion: MCC whitelist for the 4 mpd and 8 mpd contactless and online bonus.'
+  - category: category definitions are MCC-based (Dining)
+    value: bonus_category_mcc_whitelist
+    mccs:
+    - '5441'
+    - '5462'
+    - '5811'
+    - '5812'
+    - '5813'
+    source_url: https://www.hsbc.com.sg/credit-cards/products/revolution/
+    quote: Dining (excluding fast food restaurants and hotel dining) Description MCCs Candy, nut and confectionery stores 5441 Bakeries 5462 Caterers 5811 Eating places and restaurants 5812 Bars, cocktail lounges, discotheques, nightclubs and taverns - drinking places (alcoholic beverages) 5813
+    source_type: issuer
+    last_verified: 2026-12-28
+    note: 'Not an exclusion: MCC whitelist for the 4 mpd and 8 mpd contactless and online bonus. Leaves out fast food restaurants and hotel dining.'
+  - category: category definitions are MCC-based (Transportation and membership clubs)
+    value: bonus_category_mcc_whitelist
+    mccs:
+    - '4121'
+    - '7997'
+    source_url: https://www.hsbc.com.sg/credit-cards/products/revolution/
+    quote: Other For example, transportation and membership clubs. Description MCCs Taxicabs and limousines 4121 Clubs - country clubs, memberships (athletic, recreation, sports), private golf courses 7997
+    source_type: issuer
+    last_verified: 2026-12-28
+    note: 'Not an exclusion: MCC whitelist for the 4 mpd and 8 mpd contactless and online bonus. Taxis and limousines only; bus and train fares (MCC 4111) are not listed.'
   - value: null
-    null_reason: Qualifying/excluded MCC list is a PDF (robots-disallowed). Manual queue.
+    null_reason: Bonus MCC list recorded above from the product page. Transactions that earn no points at all are listed only in the T&C PDF (robots-disallowed). Manual queue.
   conversion:
     ratio:
       value: null

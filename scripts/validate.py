@@ -6,6 +6,7 @@ FAILS (exit 1) on:
   * any number that is not inside an object carrying source_url + quote + last_verified
   * a pending change whose effective_date has passed (apply it via a reviewed PR)
   * last_verified in the future
+  * a bonus MCC list with a code that is not in its own quote
   * data/index.json missing or out of date (regenerate with scripts/build_index.py)
 WARNS on:
   * facts older than 30 days (warn) / 60 days (stale: bot must not state as current)
@@ -133,6 +134,10 @@ def main() -> int:
                 aging.append({"card": cid, "fact": fpath, "age_days": age, "level": "warn"})
             else:
                 stats["fresh"] += 1
+            if fact.get("value") == "bonus_category_mcc_whitelist":
+                missing = [m for m in fact.get("mccs") or [] if not all(c in fact.get("quote", "") for c in str(m).split("-"))]
+                if missing or not fact.get("mccs"):
+                    errors.append(f"{cid}: {fpath}: bonus MCCs not in the quote: {missing or 'none listed'}")
             v = fact.get("value")
             if isinstance(v, (int, float)) and not isinstance(v, bool) and not fact.get("derived"):
                 if not value_in_quote(v, fact.get("quote", "")):

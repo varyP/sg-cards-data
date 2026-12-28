@@ -94,6 +94,17 @@ class TestValidatorRejects(unittest.TestCase):
         rc, _ = run_validate(self._mutated(m))
         self.assertNotEqual(rc, 0)
 
+    def test_bonus_mcc_missing_from_quote_fails(self):
+        def m(doc, code):
+            row = copy.deepcopy(next(e for e in load_yaml(ROOT / "data/cards/hsbc-revolution.yaml")["facts"]["exclusions"]
+                                     if e["value"] == "bonus_category_mcc_whitelist"))
+            row["mccs"].append(code)
+            doc["facts"]["exclusions"].append(row)
+        _, res = run_validate(self._mutated(lambda d: m(d, "4722")))
+        self.assertTrue(any("bonus MCCs not in the quote: ['4722']" in e for e in res["errors"]), res["errors"])
+        _, res = run_validate(self._mutated(lambda d: m(d, "4511")))
+        self.assertFalse(any("bonus MCCs" in e for e in res["errors"]), res["errors"])
+
     def test_expired_pending_change_fails(self):
         def m(doc):
             pc = copy.deepcopy(load_yaml(ROOT / "data/cards/trust-freedom.yaml")["pending_changes"][0])

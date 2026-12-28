@@ -32,6 +32,11 @@ So a wrong value reaches users quickly and in three places. Accuracy rules below
   handle out of tracked files. `scripts/scan_repo.py` checks for this in CI, but it can miss things: reviewers
   also read the diff for private data before every merge, and flag anything sensitive to the repo owner.
   Commercial links, if any, live only in the site and app layer, never here.
+- **MCC lists come from the issuer only.** Record the codes that earn a bonus as exclusion rows with value
+  `bonus_category_mcc_whitelist`, and every code must be in that row's `quote` (`validate.py` checks). Say in `note`
+  what the issuer leaves out. Never record which MCC a shop uses: blogs, HeyMax and users' statements are leads
+  to check, not sources. The site does not read these lists to pick a rate, so when one is added or changes,
+  also check that card's rule in the site repo (`fe/src/lib/engine/match.ts`) and link that PR.
 - **Dates move forward only.** Re-verify bumps `last_verified` only where the exact quote is still on the
   page (`scripts/check_bump_diff.py`). A future change goes in `pending_changes` with `announced_date` and
   `effective_date`, never as the current value.
