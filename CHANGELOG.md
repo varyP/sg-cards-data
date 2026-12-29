@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-29: add Citi Prestige, OCBC VOYAGE and Standard Chartered Beyond (data)
+- New cards `citi-prestige`, `ocbc-voyage` and `sc-beyond`, from each issuer's product page and T&Cs, checked 2026-12-29 (SGT).
+- Citi Prestige earn is recorded in ThankYou Points (3.25 local, 5 overseas), with conversion 25,000 points = 10,000 KrisFlyer miles. The annual fee is S$651.82 inclusive of GST; the Prestige Program T&C still says S$598 plus GST.
+- OCBC VOYAGE is the base card only. Premier, Premier Private Client and Bank of Singapore VOYAGE stay out: OCBC says those applications are by invitation only. Annual fee S$498; listing pages still show S$492.50.
+- SC Beyond rates depend on Priority Banking or Priority Private relationship and AUM. Base rates are 1.5 mpd local and 3 mpd foreign. Annual fee S$1,500 excluding GST, not waivable.
+- `#290` (`min_income_foreigner_sgd`) is still open, so that field is not added. Foreigner notes sit in `applies_to` where the issuer page states them.
+
 ## 2026-12-29: add POSB Everyday (data)
 - New card `posb-everyday`, from the Cash Rebates Programme T&C (updated 4 March 2026), the product page and the DBS Credit Card Agreement.
 - Issuer is recorded as DBS, because POSB is a DBS brand and the schema has no separate POSB issuer.

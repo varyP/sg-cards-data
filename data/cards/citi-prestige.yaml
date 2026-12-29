@@ -1,0 +1,200 @@
+# Information only, not financial advice. Every fact cites its source; check the issuer T&C.
+schema_version: 1
+id: citi-prestige
+issuer: Citi
+name: Citi Prestige Card
+type: miles
+network: Mastercard
+status: active
+product_url: https://www.citibank.com.sg/credit-cards/rewards/prestige-credit-card/
+facts:
+  min_income_sgd:
+    value: 120000
+    source_url: https://www.citibank.com.sg/credit-cards/rewards/prestige-credit-card/
+    quote: Applicants must have a minimum annual income of S$120,000 and be at least 21 years old.
+    source_type: issuer
+    last_verified: '2026-12-29'
+    unit: sgd_per_year
+    applies_to: The product page states one figure and does not give a separate foreigner amount. Documents for Foreigner are listed.
+  fees:
+    annual_fee_sgd:
+      value: 651.82
+      source_url: https://www.citibank.com.sg/credit-card/pdf/citi-prestige-card-information-sheet.pdf
+      quote: 'Basic card annual fee: S$651.82 (Inclusive of 9% GST)'
+      source_type: issuer
+      last_verified: '2026-12-29'
+      unit: sgd_incl_gst
+      note: 'Information sheet printed Apr 2025, with effect from 1 July 2025. Product-page FAQ: ''The Citi Prestige Card has an annual fee of S$598 before GST (S$651.82 inclusive of GST).'' The Prestige Program T&C in the Cardmember Agreement still says ''S$598 (plus prevailing GST)''.'
+    first_year_waiver:
+      value: not_waived
+      source_url: https://www.citibank.com.sg/credit-cards/rewards/prestige-credit-card/
+      quote: 1st year annual fee of S$598 (excl. GST) applies
+      source_type: issuer
+      last_verified: '2026-12-29'
+      note: Welcome-offer text. Citigold Private Client Accredited Investor customers are offered a one-time annual fee waiver as an alternative welcome option; that is not a standing first-year waiver.
+    spend_based_waiver:
+      value: renewal_bonus_not_waiver
+      source_url: https://www.citibank.com.sg/credit-cards/rewards/prestige-credit-card/
+      quote: The annual fee may be required to qualify for certain welcome offers, and the standard fee applies upon renewal unless Citi grants a waiver under a specific promotion.
+      source_type: issuer
+      last_verified: '2026-12-29'
+      note: No spend-based auto-waiver stated. Paying the fee is tied to welcome and renewal gifts.
+    fx_fee_pct:
+      value: 3.25
+      source_url: https://www.citibank.com.sg/credit-card/pdf/citi-prestige-card-information-sheet.pdf
+      quote: subject to an administrative fee of up to 3.25% on the converted Singapore dollar amount if processed by Mastercard International
+      source_type: issuer
+      last_verified: '2026-12-29'
+      unit: pct_up_to
+      note: Information sheet printed Apr 2025, with effect from 1 July 2025. The Cardmember Agreement still says 'up to 3.0% (revised to "up to 3.25%" from 15 December 2019)'.
+  earn:
+  - category: local
+    rate:
+      value: 3.25
+      source_url: https://www.citibank.com.sg/credit-cards/rewards/prestige-credit-card/pdf/card-members-agreement.pdf
+      quote: 3.25 Points for every S$1 incurred on local retail purchases charged to his card account
+      source_type: issuer
+      last_verified: '2026-12-29'
+      unit: thankyou_points_per_sgd
+      note: 'Citi Prestige Program T&C clause 3.2, printed Apr 2025, with effect from 1 July 2025. Product page: ''3.25 ThankYou SM Points for every S$1 local spent''. Relationship Bonus Points of 5% to 30% may be added at year end under clause 3.5; not included in this rate. Miles equivalent depends on the conversion ratio.'
+    cap:
+      value: null
+      null_reason: No cap statement extracted with a quote yet; do not assume uncapped.
+      source_url_to_check: https://www.citibank.com.sg/credit-cards/rewards/prestige-credit-card/pdf/card-members-agreement.pdf
+    min_spend:
+      value: null
+      null_reason: No minimum-spend condition extracted with a quote; check T&C.
+      source_url_to_check: https://www.citibank.com.sg/credit-cards/rewards/prestige-credit-card/pdf/card-members-agreement.pdf
+  - category: overseas_fcy
+    rate:
+      value: 5
+      source_url: https://www.citibank.com.sg/credit-cards/rewards/prestige-credit-card/pdf/card-members-agreement.pdf
+      quote: 5 Points for every S$1 incurred on overseas retail purchases charged to his card account
+      source_type: issuer
+      last_verified: '2026-12-29'
+      unit: thankyou_points_per_sgd
+      note: 'Citi Prestige Program T&C clause 3.2. ''overseas retail purchase'' is a retail purchase denominated in a currency other than S$. Product page: ''5 ThankYou SM Points for every S$1 foreign currency spent''. Relationship Bonus not included.'
+    cap:
+      value: null
+      null_reason: No cap statement extracted with a quote yet; do not assume uncapped.
+      source_url_to_check: https://www.citibank.com.sg/credit-cards/rewards/prestige-credit-card/pdf/card-members-agreement.pdf
+    min_spend:
+      value: null
+      null_reason: No minimum-spend condition extracted with a quote; check T&C.
+      source_url_to_check: https://www.citibank.com.sg/credit-cards/rewards/prestige-credit-card/pdf/card-members-agreement.pdf
+  exclusions:
+  - value: no_rewards
+    source_url: https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf
+    quote: MCC 5199 MCC 5960 MCC 6012 MCC 8241 MCC 8244 MCC 8249 MCC 8299 MCC 8398 MCC 8062**
+    source_type: issuer
+    last_verified: '2026-12-29'
+    category: Citi rewards exclusion list (insurance, education, quasi-cash, utilities etc.)
+    mccs:
+    - '5960'
+    - '6012'
+    - '8241'
+    - '8244'
+    - '8249'
+    - '8299'
+    - '8398'
+    - '8062'
+    note: Citi-wide rewards exclusion list (Updated November 2024. With effect from 16 December 2024.), which names Citi Prestige Card. The 8062 asterisks exempt only the Citi ULTIMA Card.
+  - value: no_rewards
+    source_url: https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf
+    quote: MCC 5199
+    source_type: issuer
+    last_verified: '2026-12-29'
+    category: nondurable goods
+    mccs:
+    - '5199'
+    note: Citi-wide rewards exclusion list (Updated November 2024. With effect from 16 December 2024.), which names Citi Prestige Card.
+  - value: no_rewards
+    source_url: https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf
+    quote: MCC 6529 MCC 6530 MCC 6534 MCC 6540 MCC 7349 MCC 7511 MCC 7523 MCC 7800 MCC 7995 MCC 4829 MCC 4900*
+    source_type: issuer
+    last_verified: '2026-12-29'
+    category: quasi-cash, wallet loads, parking, betting, money transfer, utilities
+    mccs:
+    - '6529'
+    - '6530'
+    - '6534'
+    - '6540'
+    - '7349'
+    - '7511'
+    - '7523'
+    - '7800'
+    - '7995'
+    - '4829'
+    - '4900'
+    note: Citi-wide rewards exclusion list (Updated November 2024. With effect from 16 December 2024.), which names Citi Prestige Card. The 4900 asterisk exempts only Citi business, corporate, purchasing and travel account cards.
+  - value: no_rewards
+    source_url: https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf
+    quote: MCC 6211 MCC 6300 MCC 6513 MCC 8211 MCC 8220 MCC 5993
+    source_type: issuer
+    last_verified: '2026-12-29'
+    category: insurance, brokers, rentals, schools, cigar stores
+    mccs:
+    - '6211'
+    - '6300'
+    - '6513'
+    - '8211'
+    - '8220'
+    - '5993'
+    note: Citi-wide rewards exclusion list (Updated November 2024. With effect from 16 December 2024.), which names Citi Prestige Card.
+  - value: no_rewards
+    source_url: https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf
+    quote: MCC 6050 MCC 6051
+    source_type: issuer
+    last_verified: '2026-12-29'
+    category: financial institutions, foreign currency, money orders, debt repayment
+    mccs:
+    - '6050'
+    - '6051'
+    note: Citi-wide rewards exclusion list (Updated November 2024. With effect from 16 December 2024.), which names Citi Prestige Card.
+  - value: no_rewards
+    source_url: https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf
+    quote: MCC 8651 Political Organizations MCC 8661 Religious Organizations MCC 9211 MCC 9222 MCC 9223 MCC 9311 MCC 9399 MCC 9402 MCC 9405 MCC 9754
+    source_type: issuer
+    last_verified: '2026-12-29'
+    category: political and religious organisations, government services, fines, state lotteries
+    mccs:
+    - '8651'
+    - '8661'
+    - '9211'
+    - '9222'
+    - '9223'
+    - '9311'
+    - '9399'
+    - '9402'
+    - '9405'
+    - '9754'
+    note: Citi-wide rewards exclusion list (Updated November 2024. With effect from 16 December 2024.), which names Citi Prestige Card.
+  - value: no_rewards
+    source_url: https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf
+    quote: iv. BUS/MRT^ v. AMAZE* BUS/MRT vi. EZ-link
+    source_type: issuer
+    last_verified: '2026-12-29'
+    category: Singapore public transit (BUS/MRT)
+    mccs: []
+    note: Citi-wide rewards exclusion list (Updated November 2024. With effect from 16 December 2024.), which names Citi Prestige Card. Paragraph 3 excludes transactions by merchant description, and also names SIMPLYGO*, TRANSIT and Transit Link. The BUS/MRT footnote exempts only the Citi SMRT Card. Prestige Program T&C clause 3.4 also excludes transit-related transactions.
+  conversion:
+    ratio:
+      value: 25,000 ThankYou Points = 10,000 KrisFlyer miles
+      source_url: https://www.citibank.com.sg/credit-cards/privileges-programs/credit-card-rewards-redemption/points-transfer.html
+      quote: Singapore Airlines KrisFlyer 25,000 10,000 10,000 KrisFlyer Miles
+      source_type: issuer
+      last_verified: '2026-12-29'
+      note: Points Transfer table. The page also says 25,000 Points convert to 10,000 airline miles/hotel points. Instant transfers to KrisPay via Kris+ use a different path; not recorded here.
+    fee_sgd:
+      value: 27.25
+      source_url: https://www.citibank.com.sg/credit-cards/privileges-programs/credit-card-rewards-redemption/points-transfer.html
+      quote: An administrative fee of SGD27.25 (inclusive of GST) is charged for each Points Transfer. This fee is waived for transfers from a Citi ULTIMA Card.
+      source_type: issuer
+      last_verified: '2026-12-29'
+      unit: sgd_incl_gst_per_transfer
+      note: Instant Points Transfer fee is waived for all eligible Citi Cards. Citigold Private Client Accredited Investor Prestige customers are offered 2 complimentary Points Transfers as a promotion; not a standing waiver.
+pending_changes: []
+notes:
+- 'Product page invites applications: ''Apply for a new Citi Prestige Card in an easy and paperless sign up process''.'
+- 'Issuer pages disagree on the annual-fee wording: information sheet and product FAQ give S$651.82 inclusive of GST; the Prestige Program T&C still says S$598 plus prevailing GST. The inclusive figure is recorded; reviewer should confirm which document Citi treats as current.'
+- Relationship Bonus Points (clause 3.5) are 5% to 30% of membership-year retail purchases, depending on tenor and Citigold / Citibanking relationship. Not folded into the base earn rates.

@@ -1,0 +1,213 @@
+# Information only, not financial advice. Every fact cites its source; check the issuer T&C.
+schema_version: 1
+id: ocbc-voyage
+issuer: OCBC
+name: OCBC VOYAGE Card
+type: miles
+network: Visa
+status: active
+product_url: https://www.ocbc.com/personal-banking/cards/voyage-credit-card.page
+facts:
+  min_income_sgd:
+    value: 120000
+    source_url: https://www.ocbc.com/personal-banking/cards/voyage-credit-card.page
+    quote: Annual income At least S$120,000
+    source_type: issuer
+    last_verified: '2026-12-29'
+    unit: sgd_per_year
+    applies_to: The product page states one figure and does not give a separate foreigner amount.
+  fees:
+    annual_fee_sgd:
+      value: 498.0
+      source_url: https://www.ocbc.com/personal-banking/cards/voyage-credit-card.page
+      quote: Fee for Principal card S$498.00 (including GST)
+      source_type: issuer
+      last_verified: '2026-12-29'
+      unit: sgd_incl_gst
+      note: FAQ and programme T&C (updated 4 November 2026) also say S$498. OCBC fees PDF version 22 December 2026 lists S$498. The credit-card listing and comparison pages still say 'An Annual Service Fee of S$492.50 (incl. GST)'. T&C and the current fees PDF are used.
+    first_year_waiver:
+      value: not_waived
+      source_url: https://www.ocbc.com/personal-banking/help-and-support/cards/voyage-credit-card.page
+      quote: There is no fee waiver for principal cards.
+      source_type: issuer
+      last_verified: '2026-12-29'
+    spend_based_waiver:
+      value: renewal_bonus_not_waiver
+      source_url: https://www.ocbc.com/personal-banking/help-and-support/cards/voyage-credit-card.page
+      quote: We will award you 15,000 VOYAGE Miles (VM) - within 24 hours - each time you pay the ASF of S$498.00 (including GST). If you subsequently choose to have us waive the ASF, we will deduct the VM from your account within 2 to 3 working days.
+      source_type: issuer
+      last_verified: '2026-12-29'
+      note: No spend-based auto-waiver. Paying the fee awards 15,000 VOYAGE Miles; a later waiver claws them back.
+    fx_fee_pct:
+      value: 3.25
+      source_url: https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/cards-fee-charge.pdf
+      quote: 'administrative fee of 3.25% on the converted SGD amount, comprising: (i) 1% imposed by the relevant card association; and (ii) 2.25% imposed by us.'
+      source_type: issuer
+      last_verified: '2026-12-29'
+      unit: pct_of_foreign_amount
+      note: OCBC Fees & Charges for Credit Cards, version date 22 December 2026.
+  earn:
+  - category: local
+    rate:
+      value: 1.3
+      source_url: https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/tncs-governing-the-voyage-creditcard-programme.pdf
+      quote: 'Local Spend: earn 6.5 VOYAGE Miles for every S$5 retail spend charged to the Card, which is equivalent to 1.3 VOYAGE Miles per S$1 spend.'
+      source_type: issuer
+      last_verified: '2026-12-29'
+      unit: mpd
+      note: 'OCBC VOYAGE Credit Card only. Programme T&C updated 4 November 2026. Awarded per complete S$5 block of each transaction. Overseas spend charged in Singapore dollars also earns 1.3. Product page: ''1.3 VOYAGE Miles for every S$1 spent in local currency''.'
+    cap:
+      value: none
+      source_url: https://www.ocbc.com/personal-banking/cards/voyage-credit-card.page
+      quote: Earn as many VOYAGE Miles as you like without worrying about meeting any minimum spending requirements or having them expire.
+      source_type: issuer
+      last_verified: '2026-12-29'
+    min_spend:
+      value: none
+      source_url: https://www.ocbc.com/personal-banking/cards/voyage-credit-card.page
+      quote: Earn as many VOYAGE Miles as you like without worrying about meeting any minimum spending requirements or having them expire.
+      source_type: issuer
+      last_verified: '2026-12-29'
+  - category: overseas_fcy
+    rate:
+      value: 2.2
+      source_url: https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/tncs-governing-the-voyage-creditcard-programme.pdf
+      quote: 'Overseas Spend: earn 11 VOYAGE Miles for every S$5 equivalent charged in foreign currency to the Card, which is equivalent to 2.2 VOYAGE Miles per $1 spend.'
+      source_type: issuer
+      last_verified: '2026-12-29'
+      unit: mpd
+      note: 'OCBC VOYAGE Credit Card only. Programme T&C updated 4 November 2026. Awarded per complete S$5 block. Product page: ''2.2 VOYAGE Miles for every S$1 spent in foreign currency''.'
+    cap:
+      value: none
+      source_url: https://www.ocbc.com/personal-banking/cards/voyage-credit-card.page
+      quote: Earn as many VOYAGE Miles as you like without worrying about meeting any minimum spending requirements or having them expire.
+      source_type: issuer
+      last_verified: '2026-12-29'
+    min_spend:
+      value: none
+      source_url: https://www.ocbc.com/personal-banking/cards/voyage-credit-card.page
+      quote: Earn as many VOYAGE Miles as you like without worrying about meeting any minimum spending requirements or having them expire.
+      source_type: issuer
+      last_verified: '2026-12-29'
+  - category: axs_pay_earn
+    description: AXS Pay + Earn transactions
+    rate:
+      value: 1
+      source_url: https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/tncs-governing-the-voyage-creditcard-programme.pdf
+      quote: Every S$5 made on AXS Pay + Earn transactions will earn 5 VOYAGE Miles, which is equivalent to equivalent to 1 mile per S$1 spend.
+      source_type: issuer
+      last_verified: '2026-12-29'
+      unit: mpd
+      note: Programme T&C clause 1.1.3. The exclusion list says PAY+EARN transactions remain eligible for OCBC VOYAGE Credit Card.
+    cap:
+      value: none
+      source_url: https://www.ocbc.com/personal-banking/cards/voyage-credit-card.page
+      quote: Earn as many VOYAGE Miles as you like without worrying about meeting any minimum spending requirements or having them expire.
+      source_type: issuer
+      last_verified: '2026-12-29'
+    min_spend:
+      value: none
+      source_url: https://www.ocbc.com/personal-banking/cards/voyage-credit-card.page
+      quote: Earn as many VOYAGE Miles as you like without worrying about meeting any minimum spending requirements or having them expire.
+      source_type: issuer
+      last_verified: '2026-12-29'
+  exclusions:
+  - value: no_rewards
+    source_url: https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/ocbc-cards-rewards-transaction-exclusion-list.pdf
+    quote: MCC 4784 4829 4900 5047 5199 5960 5993 6010 6012
+    source_type: issuer
+    last_verified: '2026-12-29'
+    category: OCBC general rewards exclusion MCCs (tolls, money transfer, utilities, insurance, etc.)
+    mccs:
+    - '4784'
+    - '4829'
+    - '4900'
+    - '5047'
+    - '5199'
+    - '5960'
+    - '5993'
+    - '6010'
+    - '6012'
+    note: Clause 4(c) of the OCBC list (updated 4 November 2026), which names OCBC VOYAGE Credit Card. The 4900 and 5047 remain-eligible carve-outs do not cover VOYAGE.
+  - value: no_rewards
+    source_url: https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/ocbc-cards-rewards-transaction-exclusion-list.pdf
+    quote: 6051 6211 6300 6513 6540 7349 7523 7995
+    source_type: issuer
+    last_verified: '2026-12-29'
+    category: foreign currency and stored value, brokers, insurance, rentals, wallet top-ups, parking, betting
+    mccs:
+    - '6051'
+    - '6211'
+    - '6300'
+    - '6513'
+    - '6540'
+    - '7349'
+    - '7523'
+    - '7995'
+    note: Next part of the MCC table in Clause 4(c) of the OCBC list (updated 4 November 2026), which names OCBC VOYAGE Credit Card.
+  - value: no_rewards
+    source_url: https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/ocbc-cards-rewards-transaction-exclusion-list.pdf
+    quote: 8062 8211 8220 8241 8244 8249 8299 8398 8651 8661 8675 8699 9211 9222 9223 9311 9399 9402 9405
+    source_type: issuer
+    last_verified: '2026-12-29'
+    category: hospitals, education, charities, membership organisations, government services and fines
+    mccs:
+    - '8062'
+    - '8211'
+    - '8220'
+    - '8241'
+    - '8244'
+    - '8249'
+    - '8299'
+    - '8398'
+    - '8651'
+    - '8661'
+    - '8675'
+    - '8699'
+    - '9211'
+    - '9222'
+    - '9223'
+    - '9311'
+    - '9399'
+    - '9402'
+    - '9405'
+    note: Rest of the MCC table in Clause 4(c). 8062 stays in mccs because the general hospital exclusion still applies; listed private hospitals remain eligible for OCBC VOYAGE Credit Card. Public hospitals, polyclinics and SingHealth are excluded separately.
+  - value: no_rewards
+    source_url: https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/ocbc-cards-rewards-transaction-exclusion-list.pdf
+    quote: 'Transactions made at selected Polyclinics, Public Hospitals, Public Medical Centres / Clinics and SingHealth are not eligible for Benefits for the following cards: i. OCBC VOYAGE Credit Card'
+    source_type: issuer
+    last_verified: '2026-12-29'
+    category: public hospitals, polyclinics and SingHealth
+    mccs: []
+    note: Clause 4(e) of the OCBC list (updated 4 November 2026).
+  - value: no_rewards
+    source_url: https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/ocbc-cards-rewards-transaction-exclusion-list.pdf
+    quote: 'Transactions under Transportation and Tolls MCC 4111/4121/4131 except for transactions with Comfort/ Citycab/ Grab Transport/ Gojek/ Transcab/ SMRT Taxi/ Premier Taxi/ Prime Taxi/ HDT Taxi are not eligible for Benefits for the following cards: i. OCBC 90°N Card ii. OCBC VOYAGE Credit Card'
+    source_type: issuer
+    last_verified: '2026-12-29'
+    category: public transport and buses, except the listed taxi and ride-hail operators
+    mccs:
+    - '4111'
+    - '4131'
+    note: Clause 4(f) of the OCBC list (updated 4 November 2026). MCC 4121 is left out of mccs because the operators named in the quote still earn; any other 4121 merchant does not.
+  conversion:
+    ratio:
+      value: 1 VOYAGE Mile = 1 KrisFlyer mile
+      source_url: https://www.ocbc.com/personal-banking/cards/voyage-credit-card.page
+      quote: you can convert your VOYAGE Miles to KrisFlyer miles at a rate of 1:1 and redeem for tickets with Singapore Airlines.
+      source_type: issuer
+      last_verified: '2026-12-29'
+    fee_sgd:
+      value: 25
+      source_url: https://www.ocbc.com/personal-banking/cards/voyage-credit-card.page
+      quote: An admin fee of S$25 will be charged when you convert your VOYAGE Miles to Krisflyer miles or any other airlines or hotel partner programmes.
+      source_type: issuer
+      last_verified: '2026-12-29'
+      unit: sgd_per_conversion
+      note: FAQ also says every conversion to the Airlines & Hotel Miles Redemption programme incurs a conversion fee of S$25.
+pending_changes: []
+notes:
+- Base OCBC VOYAGE Card is recorded. The product page Apply now / Proceed path is for this card. Premier, Premier Private Client and Bank of Singapore VOYAGE cards are invitation-only and are not added.
+- The product page also shows a 'By invitation only' connect-with-us banner in a Premier/PPC/BOS component. Reviewer should confirm that banner is not meant for the base card.
+- 'Annual fee conflict: listing and comparison pages say S$492.50 including GST; product page, FAQ, programme T&C and the 22 December 2026 fees PDF say S$498. S$498 is recorded.'
+- An older VOYAGE programme PDF still online shows previous rates (including 1.2 / 2.3). Current rates are taken from the programme T&C updated 4 November 2026.

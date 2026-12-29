@@ -1,0 +1,299 @@
+# Information only, not financial advice. Every fact cites its source; check the issuer T&C.
+schema_version: 1
+id: sc-beyond
+issuer: Standard Chartered
+name: Standard Chartered Beyond Credit Card
+type: miles
+network: Mastercard
+status: active
+product_url: https://www.sc.com/sg/credit-cards/beyond-credit-card/
+facts:
+  min_income_sgd:
+    value: 200000
+    source_url: https://www.sc.com/sg/credit-cards/beyond-credit-card/
+    quote: 'Minimum annual income: S$200,000'
+    source_type: issuer
+    last_verified: '2026-12-29'
+    unit: sgd_per_year
+    applies_to: The same page repeats S$200,000 for foreigners and says they must hold a Singapore Employment Pass.
+  fees:
+    annual_fee_sgd:
+      value: 1500
+      source_url: https://www.sc.com/sg/credit-cards/beyond-credit-card/
+      quote: There is an annual fee of S$1,500 (excluding GST) for the principal Beyond Credit Card, and no additional fees for supplementary Beyond Credit Card(s).
+      source_type: issuer
+      last_verified: '2026-12-29'
+      unit: sgd_excl_gst
+      note: 'EXCLUDING GST, same convention as SC Smart. T&C clause 9: S$1,500.00 (excluding GST).'
+    first_year_waiver:
+      value: not_waived
+      source_url: https://www.sc.com/sg/terms-and-conditions/beyond-credit-card-tnc/
+      quote: For the first year, the annual fee will be charged in the first statement cycle.
+      source_type: issuer
+      last_verified: '2026-12-29'
+      note: T&C clause 9 also says the annual fee is strictly not waivable.
+    spend_based_waiver:
+      value: not_waivable
+      source_url: https://www.sc.com/sg/credit-cards/beyond-credit-card/
+      quote: While the annual card membership fee for the Beyond Credit Card is not eligible for waiver, it grants access to Privileges that provide value well beyond the fee.
+      source_type: issuer
+      last_verified: '2026-12-29'
+    fx_fee_pct:
+      value: 3.5
+      source_url: https://www.sc.com/sg/pricing-guide/
+      quote: (i) a prevailing charge of 1% of the converted Singapore Dollar amount representing the charge imposed by Visa / Mastercard on the transaction; and (ii) a prevailing fee of 2.5% of the converted Singapore Dollars amount
+      source_type: issuer
+      last_verified: '2026-12-29'
+      unit: pct_of_converted_sgd_amount
+      derived: true
+      note: 3.5 = 1% Visa/Mastercard charge + 2.5% SC fee, both in the quote (pricing guide Foreign Currency Transactions; applies to SC Visa/Mastercard credit cards).
+  earn:
+  - category: local
+    rate:
+      value: 1.5
+      source_url: https://www.sc.com/sg/terms-and-conditions/beyond-credit-card-tnc/
+      quote: Every S$1 Local Currency Spend Rewards Points (Miles equivalent) 3.75 (1.5)
+      source_type: issuer
+      last_verified: '2026-12-29'
+      unit: mpd
+      note: 'Base rate for a Beyond cardholder without the Priority relationship uplift. T&C clause 25. Product page: Beyond Credit cardholder 1.5 miles per S$1 local spend.'
+    cap:
+      value: none
+      source_url: https://www.sc.com/sg/credit-cards/beyond-credit-card/
+      quote: The Beyond Credit Card offers miles (rewarded in Rewards Points) with no earning cap - delivering unparalleled rewards.
+      source_type: issuer
+      last_verified: '2026-12-29'
+    min_spend:
+      value: null
+      null_reason: No minimum-spend condition extracted with a quote; check T&C.
+      source_url_to_check: https://www.sc.com/sg/terms-and-conditions/beyond-credit-card-tnc/
+  - category: overseas_fcy
+    rate:
+      value: 3.0
+      source_url: https://www.sc.com/sg/terms-and-conditions/beyond-credit-card-tnc/
+      quote: Every S$1 Foreign Currency Spend Rewards Points (Miles equivalent) 7.5 (3.0)
+      source_type: issuer
+      last_verified: '2026-12-29'
+      unit: mpd
+      note: 'Base rate. T&C clause 25. Product page: Beyond Credit cardholder 3 miles per S$1 foreign spend.'
+    cap:
+      value: none
+      source_url: https://www.sc.com/sg/credit-cards/beyond-credit-card/
+      quote: The Beyond Credit Card offers miles (rewarded in Rewards Points) with no earning cap - delivering unparalleled rewards.
+      source_type: issuer
+      last_verified: '2026-12-29'
+    min_spend:
+      value: null
+      null_reason: No minimum-spend condition extracted with a quote; check T&C.
+      source_url_to_check: https://www.sc.com/sg/terms-and-conditions/beyond-credit-card-tnc/
+  - category: priority_banking_local
+    rate:
+      value: 2.0
+      source_url: https://www.sc.com/sg/terms-and-conditions/beyond-credit-card-tnc/
+      quote: 5.0 (3.75 + 1.25) (2.0)
+      source_type: issuer
+      last_verified: '2026-12-29'
+      unit: mpd
+      note: Requires Priority Banking relationship and at least S$200,000 AUM. T&C clause 25. Additional points post in the next statement.
+    cap:
+      value: none
+      source_url: https://www.sc.com/sg/credit-cards/beyond-credit-card/
+      quote: The Beyond Credit Card offers miles (rewarded in Rewards Points) with no earning cap - delivering unparalleled rewards.
+      source_type: issuer
+      last_verified: '2026-12-29'
+    min_spend:
+      value: null
+      null_reason: No minimum-spend condition extracted with a quote; check T&C.
+      source_url_to_check: https://www.sc.com/sg/terms-and-conditions/beyond-credit-card-tnc/
+  - category: priority_banking_overseas_fcy
+    rate:
+      value: 3.5
+      source_url: https://www.sc.com/sg/terms-and-conditions/beyond-credit-card-tnc/
+      quote: 8.75 (7.5 + 1.25) (3.5)
+      source_type: issuer
+      last_verified: '2026-12-29'
+      unit: mpd
+      note: Requires Priority Banking relationship and at least S$200,000 AUM. T&C clause 25.
+    cap:
+      value: none
+      source_url: https://www.sc.com/sg/credit-cards/beyond-credit-card/
+      quote: The Beyond Credit Card offers miles (rewarded in Rewards Points) with no earning cap - delivering unparalleled rewards.
+      source_type: issuer
+      last_verified: '2026-12-29'
+    min_spend:
+      value: null
+      null_reason: No minimum-spend condition extracted with a quote; check T&C.
+      source_url_to_check: https://www.sc.com/sg/terms-and-conditions/beyond-credit-card-tnc/
+  - category: priority_private_local
+    rate:
+      value: 2.0
+      source_url: https://www.sc.com/sg/terms-and-conditions/beyond-credit-card-tnc/
+      quote: Every S$1 Local Currency Spend Rewards Points (Miles equivalent) 3.75 (1.5) 5.0 (3.75 + 1.25) (2.0) 5.0 (3.75 + 1.25) (2.0)
+      source_type: issuer
+      last_verified: '2026-12-29'
+      unit: mpd
+      note: Requires Priority Private or Private Banking and, on the T&C, AUM above S$1,500,000. Product page says at least S$1.5 million AUM. T&C is used for the band wording.
+    cap:
+      value: none
+      source_url: https://www.sc.com/sg/credit-cards/beyond-credit-card/
+      quote: The Beyond Credit Card offers miles (rewarded in Rewards Points) with no earning cap - delivering unparalleled rewards.
+      source_type: issuer
+      last_verified: '2026-12-29'
+    min_spend:
+      value: null
+      null_reason: No minimum-spend condition extracted with a quote; check T&C.
+      source_url_to_check: https://www.sc.com/sg/terms-and-conditions/beyond-credit-card-tnc/
+  - category: priority_private_overseas_fcy
+    rate:
+      value: 4.0
+      source_url: https://www.sc.com/sg/terms-and-conditions/beyond-credit-card-tnc/
+      quote: 10.0 (7.5 + 2.5) (4.0)
+      source_type: issuer
+      last_verified: '2026-12-29'
+      unit: mpd
+      note: Priority Private / Private Banking foreign-currency spend excluding overseas dining. T&C clause 25.
+    cap:
+      value: none
+      source_url: https://www.sc.com/sg/credit-cards/beyond-credit-card/
+      quote: The Beyond Credit Card offers miles (rewarded in Rewards Points) with no earning cap - delivering unparalleled rewards.
+      source_type: issuer
+      last_verified: '2026-12-29'
+    min_spend:
+      value: null
+      null_reason: No minimum-spend condition extracted with a quote; check T&C.
+      source_url_to_check: https://www.sc.com/sg/terms-and-conditions/beyond-credit-card-tnc/
+  - category: priority_private_overseas_dining
+    rate:
+      value: 8.0
+      source_url: https://www.sc.com/sg/terms-and-conditions/beyond-credit-card-tnc/
+      quote: Every S$1 Foreign Currency Spend on Overseas Dining Rewards Points (Miles equivalent) 20.0 (7.5 + 12.5) (8.0)
+      source_type: issuer
+      last_verified: '2026-12-29'
+      unit: mpd
+      note: Priority Private / Private Banking only. Overseas dining MCCs 5811, 5812, 5813 and 5814.
+    cap:
+      value: none
+      source_url: https://www.sc.com/sg/credit-cards/beyond-credit-card/
+      quote: The Beyond Credit Card offers miles (rewarded in Rewards Points) with no earning cap - delivering unparalleled rewards.
+      source_type: issuer
+      last_verified: '2026-12-29'
+    min_spend:
+      value: null
+      null_reason: No minimum-spend condition extracted with a quote; check T&C.
+      source_url_to_check: https://www.sc.com/sg/terms-and-conditions/beyond-credit-card-tnc/
+  exclusions:
+  - value: no_rewards
+    source_url: https://www.sc.com/sg/terms-and-conditions/cc-retail-transaction-exclusions/
+    quote: 4829 Money Transfer 4900* Utilities - Electric, Gas, Water, and Sanitary 5047* Medical, Dental, Ophthalmic and Hospital Equipment and Supplies 5199* Nondurable Goods (Not Elsewhere Classified) 6012 Financial Institutions - Merchandise, Services, and Debt Repayment
+    source_type: issuer
+    last_verified: '2026-12-29'
+    category: money transfer, utilities, medical supplies, nondurable goods, financial institutions
+    mccs:
+    - '4829'
+    - '4900'
+    - '5047'
+    - '5199'
+    - '6012'
+    note: SC retail transaction exclusions page, which Beyond T&C clause 23 points to. Asterisked MCCs are marked '*Effective 3 September 2024'.
+  - value: no_rewards
+    source_url: https://www.sc.com/sg/terms-and-conditions/cc-retail-transaction-exclusions/
+    quote: '6050* Quasi Cash - Financial institutions, Merchandise, Services 6051 Non-Financial Institutions - Foreign Currency, Non-Fiat Currency (for example: Cryptocurrency), Money Orders (Not Money Transfer), Travelers Cheques, and Debt Repayment 6540 Non-Financial Institutions - Stored Value Card Purchase/Load 6211 Security Brokers/Dealers 6513 Real Estate Agents and Managers'
+    source_type: issuer
+    last_verified: '2026-12-29'
+    category: quasi-cash, foreign currency, stored value, brokers, rentals
+    mccs:
+    - '6050'
+    - '6051'
+    - '6540'
+    - '6211'
+    - '6513'
+    note: SC retail transaction exclusions page, which Beyond T&C clause 23 points to. Asterisked MCCs are marked '*Effective 3 September 2024'.
+  - value: no_rewards
+    source_url: https://www.sc.com/sg/terms-and-conditions/cc-retail-transaction-exclusions/
+    quote: 6529* Quasi Cash - Remote Stored Value Load - Financial Institute 6530* Quasi Cash - Remote Stored Value Load - Merchant 6534* Quasi Cash - Money Transfer - Member Financial Institution 7299* Other Services - Not Elsewhere Classified 7349 Cleaning, Maintenance and Janitorial Services 7511* Quasi Cash - Truck Stop Transactions 7523 Parking Lots, Parking Meters and Garages
+    source_type: issuer
+    last_verified: '2026-12-29'
+    category: wallet loads, other services, cleaning, truck stops, parking
+    mccs:
+    - '6529'
+    - '6530'
+    - '6534'
+    - '7299'
+    - '7349'
+    - '7511'
+    - '7523'
+    note: SC retail transaction exclusions page, which Beyond T&C clause 23 points to. Asterisked MCCs are marked '*Effective 3 September 2024'.
+  - value: no_rewards
+    source_url: https://www.sc.com/sg/terms-and-conditions/cc-retail-transaction-exclusions/
+    quote: 8062* Hospitals 8211 Elementary and Secondary Schools 8220 Colleges, Universities, Professional Schools, and Junior Colleges 8241 Correspondence Schools 8244 Business and Secretarial Schools 8249 Vocational and Trade Schools 8299 Schools and Educational Services (Not Elsewhere Classified)
+    source_type: issuer
+    last_verified: '2026-12-29'
+    category: hospitals and education
+    mccs:
+    - '8062'
+    - '8211'
+    - '8220'
+    - '8241'
+    - '8244'
+    - '8249'
+    - '8299'
+    note: SC retail transaction exclusions page, which Beyond T&C clause 23 points to. Asterisked MCCs are marked '*Effective 3 September 2024'.
+  - value: no_rewards
+    source_url: https://www.sc.com/sg/terms-and-conditions/cc-retail-transaction-exclusions/
+    quote: 8398 Charitable Social Service Organizations 8651 Political Organizations 8661 Religious Organizations 8999* Professional Services (Not Elsewhere Classified) 9211 Court Costs, Including Alimony and Child Support 9222 Fines 9223 Bail and Bond Payments 9311 Tax Payments 9399 Government Services (Not Elsewhere Classified) 9402 Postal Services - Government Only 9405 U.S. Federal Government Agencies or Departments
+    source_type: issuer
+    last_verified: '2026-12-29'
+    category: charities, political and religious organisations, professional services, government
+    mccs:
+    - '8398'
+    - '8651'
+    - '8661'
+    - '8999'
+    - '9211'
+    - '9222'
+    - '9223'
+    - '9311'
+    - '9399'
+    - '9402'
+    - '9405'
+    note: SC retail transaction exclusions page, which Beyond T&C clause 23 points to. Asterisked MCCs are marked '*Effective 3 September 2024'.
+  - category: overseas dining MCC whitelist for the Priority Private 8 mpd rate
+    value: bonus_category_mcc_whitelist
+    source_url: https://www.sc.com/sg/terms-and-conditions/beyond-credit-card-tnc/
+    quote: Caterers (5811);b. Restaurants and eating places (5812);c. Pubs & bars (5813); ord. Fast Food Restaurants (5814).
+    source_type: issuer
+    last_verified: '2026-12-29'
+    mccs:
+    - '5811'
+    - '5812'
+    - '5813'
+    - '5814'
+    note: 'Not an exclusion: MCC whitelist for overseas dining at the Priority Private / Private Banking 8 mpd rate. Includes fast food (5814).'
+  - value: no_rewards
+    source_url: https://www.sc.com/sg/terms-and-conditions/cc-retail-transaction-exclusions/
+    quote: any top-ups or payment of funds to any prepaid cards and any prepaid accounts including without limitation, any top-ups or payment of funds to he following accounts
+    source_type: issuer
+    last_verified: '2026-12-29'
+    category: prepaid card and transit top-ups, AXS/SAM, insurance, betting
+    mccs: []
+    note: Also excludes AXS, SAM or ATM transactions, insurance premiums, and betting. EZ-Link, SimplyGo and Transit Link descriptors are listed on the same page.
+  conversion:
+    ratio:
+      value: 25,000 Reward Points = 10,000 KrisFlyer miles
+      source_url: https://www.sc.com/sg/credit-cards/beyond-credit-card/
+      quote: The current conversion will be every 25,000 Reward Points can be converted into 10,000 Singapore Airlines KrisFlyer miles.
+      source_type: issuer
+      last_verified: '2026-12-29'
+    fee_sgd:
+      value: 27.25
+      source_url: https://www.sc.com/sg/pricing-guide/
+      quote: KrisFlyer Miles - S$27.25 (including 9% GST)
+      source_type: issuer
+      last_verified: '2026-12-29'
+      unit: sgd_incl_gst_per_transfer
+      note: Pricing guide Transfer Fee row.
+pending_changes: []
+notes:
+- 'Product page FAQ: a Personal Banking client may apply. Eligibility is age 21+ and minimum annual income S$200,000; foreigners must hold a Singapore Employment Pass.'
+- 'Earn rates depend on the principal cardholder''s banking relationship and AUM. Base rates apply without that uplift. Priority Private AUM band: product page ''at least S$1.5 million''; T&C ''Above S$1,500,000''.'
+- Beyond A Million Miles welcome promotion is time-limited and is not recorded as a standing earn rate.
