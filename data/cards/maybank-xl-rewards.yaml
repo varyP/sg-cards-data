@@ -15,6 +15,10 @@ facts:
     quote: S$30,000 for Singapore Citizens or Singapore Permanent Residents
     source_type: issuer
     last_verified: 2026-12-01
+  min_income_foreigner_sgd:
+    value: null
+    null_reason: 'Not re-read: Maybank''s page did not answer agents on 2026-12-29. A quote that covers only Singaporeans and PRs does not show that foreigners are refused. Manual queue.'
+    source_url_to_check: https://www.maybank2u.com.sg/en/personal/cards/credit/maybank-xl-card.page
   eligibility_age:
     value: 21_to_39
     unit: years_of_age

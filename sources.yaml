@@ -74,6 +74,7 @@ fetch_rules:
   - {prefix: "https://www.dbs.com.sg/personal/cards/credit-cards/", method: headless}
   - {prefix: "https://trustbank.sg/freedom-credit-card/", method: headless}
   - {prefix: "https://trustbank.sg/link-credit-card/", method: headless}
+  - {prefix: "https://trustbank.sg/faqs/", method: headless}
   - {prefix: "https://www.maybank2u.com.sg/", method: manual}
   - {prefix: "https://www.americanexpress.com/", method: manual}
   - {prefix: "https://www.hsbc.com.sg/content/dam/", method: manual}   # robots: Disallow /*.pdf$

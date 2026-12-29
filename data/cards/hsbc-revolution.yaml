@@ -17,6 +17,14 @@ facts:
     quote: Singaporean / Singapore permanent residents (salaried employees) SGD30,000 SGD65,000 SGD65,000
     source_type: issuer
     last_verified: 2026-12-28
+  min_income_foreigner_sgd:
+    value: 65000
+    unit: sgd_per_year
+    note: 'Table columns: existing customer with TRB >= SGD50,000 | existing below that | new customer. The same figure for all three.'
+    source_url: https://www.hsbc.com.sg/credit-cards/products/revolution/
+    quote: Foreigners SGD65,000 SGD65,000 SGD65,000
+    source_type: issuer
+    last_verified: 2026-12-29
   fees:
     annual_fee_sgd:
       value: null

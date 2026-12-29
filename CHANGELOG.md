@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-29: minimum income for foreigners (data)
+- New optional fact `min_income_foreigner_sgd` on every card, with its own quote. Before, the figure was only in the text of
+  `min_income_sgd` on 13 cards, so apps had to pick it out of the wording.
+- 20 cards have a figure. New to the data: HSBC Live+, Revolution and TravelOne (S$65,000), Standard Chartered Journey and
+  Smart (S$90,000, Employment Pass required), Trust Freedom and Link (S$60,000, valid work pass).
+- 10 are null, with the reason: DBS Vantage and Woman's World give one figure without saying who it is for, American Express
+  gives none, and the OCBC and Maybank pages could not be read by an agent.
+- Filled in `min_income_sgd` (S$30,000) for SC Journey, Trust Freedom and Trust Link, which were null.
+- No existing value, quote or date changed.
+
 ## 2026-12-29: add POSB Everyday (data)
 - New card `posb-everyday`, from the Cash Rebates Programme T&C (updated 4 March 2026), the product page and the DBS Credit Card Agreement.
 - Issuer is recorded as DBS, because POSB is a DBS brand and the schema has no separate POSB issuer.
