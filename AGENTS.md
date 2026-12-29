@@ -41,11 +41,13 @@ So a wrong value reaches users quickly and in three places. Accuracy rules below
   row; `posb-everyday` is the example. The site will pick rates from it, so a card needs no code of its own there.
   - Every condition in an entry must hold; a row's entries are alternatives. Conditions: `shops`, `categories`,
     `mccs`, `currencies` (left out: Singapore dollars only), `paid_by` and `except`.
-  - `everything_else: true` marks the base row: every purchase, in any currency, that no other row pays for.
+  - `everything_else: true` marks the base row: every purchase, in any currency, that no other row pays for
+    and no exclusion leaves out.
   - Shop names and MCCs must be in the rate's `quote`, or in the entry's own `quote` with its source and date.
   - When the issuer doesn't say it outright, add `basis: our_reading` and say in `note` how you got there. Never use
     it for a number, a shop or an MCC.
-  - Two rows may cover the same purchase when the issuer pays both, as POSB does for dining in ringgit. Quote where it says so.
+  - A purchase must match one row only: the site picks a row and never adds rows up. When the issuer pays from two, as POSB
+    does for dining in ringgit, use `except` on one of them and say in `note` what is left out.
   - If no category fits, propose one in the PR; the site needs to learn it too.
 - **Payments the issuer leaves out by their name on the statement** (Amaze, AXS) go in an exclusion row's
   `statement_names`, spelled as the issuer does.

@@ -252,6 +252,9 @@ facts:
     - currencies:
       - MYR
       paid_by: in_store
+      except:
+      - dining
+      note: 'This row pays 9.7% on other in-store spend. Dining in ringgit gets 5% here and 5% under dining, so it is matched to the dining row only, which shows less than the 10% total.'
     rate:
       value: 9.7
       unit: pct_cashback_bonus

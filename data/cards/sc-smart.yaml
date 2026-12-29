@@ -11,10 +11,11 @@ facts:
   min_income_sgd:
     value: 30000
     unit: sgd_per_year
+    applies_to: Singapore Citizens/PR
     source_url: https://www.sc.com/sg/credit-cards/smart-credit-card/
     quote: 'Minimum annual income: S$30,000'
     source_type: issuer
-    last_verified: 2026-12-28
+    last_verified: 2026-12-29
   min_income_foreigner_sgd:
     value: 90000
     unit: sgd_per_year
