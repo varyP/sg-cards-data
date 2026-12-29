@@ -55,7 +55,7 @@ facts:
       value: 20
       unit: sgd_cashback
       period: calendar_month
-      note: 'Daily$20; Daily$1 converts to S$1.'
+      note: 'Daily$20 cap shared across dining and online food delivery; Daily$1 converts to S$1.'
       source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
       quote: 'Online food delivery 9.7% bonus rebates Offline dining 4.7% bonus cash rebates Crediting Date Minimum Spend Requirement Monthly Cap on Cash Rebates cash Upon successful sales settlement No Min. Spend No Cap cash Within 60 days of the end of each calendar month Min. S$800 Qualified Spend Daily$20'
       source_type: issuer
@@ -82,7 +82,7 @@ facts:
       value: 20
       unit: sgd_cashback
       period: calendar_month
-      note: 'Daily$20; Daily$1 converts to S$1.'
+      note: 'Daily$20 cap shared across dining and online food delivery; Daily$1 converts to S$1.'
       source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
       quote: 'Online food delivery 9.7% bonus rebates Offline dining 4.7% bonus cash rebates Crediting Date Minimum Spend Requirement Monthly Cap on Cash Rebates cash Upon successful sales settlement No Min. Spend No Cap cash Within 60 days of the end of each calendar month Min. S$800 Qualified Spend Daily$20'
       source_type: issuer
