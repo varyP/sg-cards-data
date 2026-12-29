@@ -55,7 +55,7 @@ facts:
       unit: pct_cashback_bonus
       note: 'On top of the 0.3% base = 10% total. Foodpanda and GrabFood only, MCCs 5811 to 5814. The Daily$20 cap is shared with dining (page: "Bonus cash rebates are capped at Daily$20 per calendar month").'
       source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
-      quote: 'Online food delivery 9.7% bonus rebates'
+      quote: 'Online food delivery 9.7% bonus cash rebates'
       source_type: issuer
       last_verified: 2026-12-29
     cap:
@@ -143,7 +143,7 @@ facts:
       value: 20
       unit: sgd_cashback
       period: calendar_month
-      note: 'Daily$20; Daily$1 converts to S$1.'
+      note: 'Daily$20; Daily$1 converts to S$1. Unclear from the T&C whether the online shops and POPULAR share one cap.'
       source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
       quote: '4.7% bonus cash rebates Within 60 days of the end of each calendar month Min. S$800 Qualified Spend Daily$20 Online shopping at Amazon.sg, Lazada, Shopee, RedMart, Taobao and TikTok Shop'
       source_type: issuer
@@ -319,6 +319,15 @@ facts:
     quote: '4784 Toll and Bridge Fees 4829 Money Transfer 4900 Utilities – Electric, Gas, Water, Sanitary'
     source_type: issuer
     last_verified: 2026-12-29
+  - category: medical equipment, non-durable goods
+    value: no_rewards
+    mccs:
+    - '5047'
+    - '5199'
+    source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+    quote: '5047 Dental/Laboratory/Medical/Ophthalmic Hospital Equipment and Supplies* 5199 Non-Durable Goods – Not Elsewhere Classified*'
+    source_type: issuer
+    last_verified: 2026-12-29
   - category: direct-marketing insurance, tobacco, quasi-cash
     value: no_rewards
     mccs:
@@ -330,6 +339,15 @@ facts:
     - '6050'
     source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
     quote: '5960 Direct Marketing – Insurance Services* 5993 Cigar Stores and Stands* 6010 Financial Institutions – Manual Cash Disbursements 6011 Financial Institutions – Automated Cash Disbursements 6012 Financial Institutions – Merchandise, Services and Debt Repayment 6050 Quasi Cash – Financial institutions, Merchandise, Services*'
+    source_type: issuer
+    last_verified: 2026-12-29
+  - category: foreign currency, crypto, money orders, securities
+    value: no_rewards
+    mccs:
+    - '6051'
+    - '6211'
+    source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+    quote: '6051 Non-Financial Institutions – Foreign Currency, Liquid and Cryptocurrency Assets, Money Orders (not Money Transfer), Account Funding (not Stored Value Load), Travelers Cheques, and Debt Repayment 6211 Security Brokers/Dealers'
     source_type: issuer
     last_verified: 2026-12-29
   - category: insurance
@@ -355,6 +373,14 @@ facts:
     - '7523'
     source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
     quote: '6513 Real Estate Agents and Managers – Rentals* 6529 Quasi Cash – Remote Stored Value Load – Financial Institute* 6530 Quasi Cash – Remote Stored Value Load – Merchant* 6534 Quasi Cash – Money Transfer – Member Financial Institution* 6540 Non-Financial Institutions – Stored Value Card Purchase/Load 7349 Cleaning and Maintenance, Janitorial Services* 7511 Quasi Cash – Truck Stop Transactions* 7523 Parking Lots, Parking Meters and Garages'
+    source_type: issuer
+    last_verified: 2026-12-29
+  - category: betting, lottery, casino
+    value: no_rewards
+    mccs:
+    - '7995'
+    source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+    quote: '7995 Betting including Lottery Tickets, Casino Gaming Chips, Off-track Betting, Wagers at Race Tracks and games of chance to win prizes of monetary value'
     source_type: issuer
     last_verified: 2026-12-29
   - category: hospitals, education
@@ -390,7 +416,6 @@ facts:
     quote: '8398 Charitable and Social Service Organizations 8651 Political Organizations* 8661 Religious Organizations 8699 Membership Organizations – Not Elsewhere Classified* 8999 Professional Services (Not Elsewhere Classified)* 9211 Court Costs, Including Alimony and Child Support 9222 Fines 9223 Bail and Bond Payments 9311 Tax Payments 9399 Government Services (Not Elsewhere Classified) 9402 Postal Services – Government Only 9405 Intra-Government Purchases – Government Only'
     source_type: issuer
     last_verified: 2026-12-29
-    note: 'T&C Table 1 also lists 5047, 5199, 6051, 6211 and 7995.'
   conversion:
     ratio:
       value: null
