@@ -137,9 +137,11 @@ def main() -> int:
              "fresh": 0, "warn_30d": 0, "stale_60d": 0, "pending_changes": 0}
     aging, pending = [], []
     ids = set()
+    loaded_docs = []
 
     for path in card_files(args.cards_dir):
         doc = load_yaml(path)
+        loaded_docs.append((path, doc))
         cid = path.stem
         stats["cards"] += 1
         if doc.get("id") != cid:
@@ -217,7 +219,7 @@ def main() -> int:
                 errors.append(f"{cid}: pending change on {pc.get('field')} took effect {eff}: open a PR that applies new_value and removes the pending entry")
 
     # 5) generated card index (data/index.json) must match the card files (repo run only)
-    if not args.cards_dir and not index_is_current():
+    if not args.cards_dir and not index_is_current(docs=loaded_docs):
         errors.append("data/index.json is missing or out of date: run python scripts/build_index.py and commit it")
 
     verified = stats["verified"] or 1
