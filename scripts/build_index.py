@@ -27,10 +27,10 @@ from sgcards_lib import ROOT, card_files, load_yaml  # noqa: E402
 INDEX_FILE = ROOT / "data" / "index.json"
 
 
-def build_index(cards_dir=None) -> str:
+def build_index(cards_dir=None, docs=None) -> str:
     cards = []
-    for path in card_files(cards_dir):
-        doc = load_yaml(path)
+    items = docs if docs is not None else ((path, load_yaml(path)) for path in card_files(cards_dir))
+    for path, doc in items:
         cards.append({
             "id": doc.get("id") or path.stem,
             "issuer": doc.get("issuer"),
@@ -48,8 +48,8 @@ def build_index(cards_dir=None) -> str:
     return json.dumps(index, indent=1, ensure_ascii=False) + "\n"
 
 
-def index_is_current() -> bool:
-    return INDEX_FILE.exists() and INDEX_FILE.read_text() == build_index()
+def index_is_current(docs=None) -> bool:
+    return INDEX_FILE.exists() and INDEX_FILE.read_text() == build_index(docs=docs)
 
 
 def main() -> int:
