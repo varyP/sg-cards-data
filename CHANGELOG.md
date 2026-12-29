@@ -3,6 +3,13 @@
 ## 2026-12-30: OCBC foreign currency fee re-quoted (data)
 - OCBC 365, OCBC 90°N and OCBC Rewards: the FX fee quote no longer appeared in OCBC's Fees & Charges for Credit Cards PDF, which was reworded (version date 22 December 2026). Re-quoted from the new wording, which states the 3.25% fee directly, so `derived` is dropped. The fee is still 3.25%. `last_verified` 2026-12-30. Fixes #274, #275 and #276.
 
+## 2026-12-29: banking relationship on an earn row (schema, tooling)
+- New optional `relationship` on earn rows: the banking relationship a rate applies to, in the issuer's wording.
+  Leave it out when the row applies regardless of relationship. Rows with different values may claim the same
+  purchases in `counts_for`; rows with the same value, or with none, still clash.
+- `validate.py` uses `relationship` in that clash check. Existing cards have no `relationship` and validate unchanged.
+- No card data changed. The site, iOS app and bot need to read the new field before they pick a rate.
+
 ## 2026-12-29: add Citi Prestige and OCBC VOYAGE (data)
 - New cards `citi-prestige` and `ocbc-voyage`, from each issuer's product page and T&Cs, checked 2026-12-29 (SGT).
 - Citi Prestige earn is recorded in ThankYou Points (3.25 local, 5 overseas), quoted from the product page, with conversion 25,000 points = 10,000 KrisFlyer miles. The annual fee is S$651.82 inclusive of GST; the Prestige Program T&C still says S$598 plus GST. The first-year fee is not waived. A Citigold Private Client waiver promotion runs to 31 December 2026 and is noted, not recorded as the standing value. Spend-based waiver is null: none is stated.

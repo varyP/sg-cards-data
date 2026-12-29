@@ -49,6 +49,11 @@ So a wrong value reaches users quickly and in three places. Accuracy rules below
   - A purchase must match one row only: the site picks a row and never adds rows up. When the issuer pays from two, as POSB
     does for dining in ringgit, use `except` on one of them and say in `note` what is left out.
   - If no category fits, propose one in the PR; the site needs to learn it too.
+  - When the same purchases earn different rates only because of the cardholder's banking relationship, set optional
+    `relationship` on each earn row that applies to one named relationship, using the issuer's wording (for example
+    `Priority Banking`). Leave it out on the base row. Put the AUM or eligibility condition in the rate `note`. Rows with
+    different `relationship` values do not clash in the `counts_for` check; rows with the same value, or with none, still
+    clash. The site, iOS app and bot must read this field before they pick a rate.
 - **Payments the issuer leaves out by their name on the statement** (Amaze, AXS) go in an exclusion row's
   `statement_names`, spelled as the issuer does.
 - **Dates move forward only.** Re-verify bumps `last_verified` only where the exact quote is still on the
@@ -71,6 +76,14 @@ So a wrong value reaches users quickly and in three places. Accuracy rules below
   note it in the PR.
 - **Card-level `notes` and fact-level `note` text are read by the engine**, so
   a wording change there counts as `material` downstream. Keep those notes factual and short.
+
+## Performance & scalability guardrails
+
+Keep CI validation fast and weekly/daily fetches scalable as the dataset grows from 30 → 100+ cards:
+
+- **Use `load_yaml()` from `scripts/sgcards_lib.py`** (backed by libyaml `CSafeLoader` with `SafeLoader` fallback) — never call pure-Python `yaml.safe_load` in pipeline loops, and never parse all card YAMLs twice in one run (pass already-loaded `(path, doc)` pairs into `index_is_current(docs=...)`).
+- **Concurrent per-host-polite fetching:** Network scripts (`reverify.py`, `scan_feeds.py`) must use `fetch_urls_concurrent()` / per-host politeness locks and `_http_session()` connection reuse rather than sequential cross-host requests. Never weaken the 3 s per-host politeness delay or failure isolation (a failed fetch must never bump `last_verified`).
+- **Pre-compile regexes & memoize hashes:** In `scan_repo.py` and feed scanners, compile regex patterns once at module/startup scope and cache repeated token SHA-256 checks so scan time scales sub-linearly with repeated YAML keys and boilerplate.
 
 ## Verify before opening a PR
 
