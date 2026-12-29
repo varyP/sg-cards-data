@@ -158,6 +158,34 @@ class TestValidatorRejects(unittest.TestCase):
                 errors = self._posb_errors(mutate)
                 self.assertTrue(any(message in e for e in errors), errors)
 
+    def _posb_with_relationship_rows(self, base_relationship, extra_relationship):
+        d = Path(tempfile.mkdtemp())
+        doc = load_yaml(ROOT / "data/cards/posb-everyday.yaml")
+        rows = {row["category"]: row for row in doc["facts"]["earn"]}
+        if base_relationship is not None:
+            rows["all_spend_base"]["relationship"] = base_relationship
+        extra = copy.deepcopy(rows["all_spend_base"])
+        extra["category"] = "all_spend_relationship"
+        if extra_relationship is None:
+            extra.pop("relationship", None)
+        else:
+            extra["relationship"] = extra_relationship
+        doc["facts"]["earn"].append(extra)
+        (d / "posb-everyday.yaml").write_text(yaml.safe_dump(doc, sort_keys=False, allow_unicode=True))
+        return run_validate(d)[1]["errors"]
+
+    def test_relationship_same_or_missing_still_clashes(self):
+        for base, extra in ((None, None), ("Priority Banking", "Priority Banking")):
+            with self.subTest(base=base, extra=extra):
+                errors = self._posb_with_relationship_rows(base, extra)
+                self.assertTrue(any("everything_else is already in earn[all_spend_base]" in e for e in errors), errors)
+
+    def test_relationship_different_values_do_not_clash(self):
+        for base, extra in ((None, "Priority Banking"),
+                            ("Priority Banking", "Priority Private")):
+            with self.subTest(base=base, extra=extra):
+                self.assertEqual(self._posb_with_relationship_rows(base, extra), [])
+
     def test_reverify_checks_counts_for_quotes(self):
         from reverify import provenance_targets
         keys = [k for k, _ in provenance_targets(load_yaml(ROOT / "data/cards/posb-everyday.yaml"))]

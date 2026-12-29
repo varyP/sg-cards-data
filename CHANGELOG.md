@@ -3,6 +3,13 @@
 ## 2026-12-30: OCBC foreign currency fee re-quoted (data)
 - OCBC 365, OCBC 90°N and OCBC Rewards: the FX fee quote no longer appeared in OCBC's Fees & Charges for Credit Cards PDF, which was reworded (version date 22 December 2026). Re-quoted from the new wording, which states the 3.25% fee directly, so `derived` is dropped. The fee is still 3.25%. `last_verified` 2026-12-30. Fixes #274, #275 and #276.
 
+## 2026-12-29: banking relationship on an earn row (schema, tooling)
+- New optional `relationship` on earn rows: the banking relationship a rate applies to, in the issuer's wording.
+  Leave it out when the row applies regardless of relationship. Rows with different values may claim the same
+  purchases in `counts_for`; rows with the same value, or with none, still clash.
+- `validate.py` uses `relationship` in that clash check. Existing cards have no `relationship` and validate unchanged.
+- No card data changed. The site, iOS app and bot need to read the new field before they pick a rate.
+
 ## 2026-12-29: which purchases a rate pays for (schema, data)
 - New optional `counts_for` on earn rows: the shops, kinds of spend, MCCs, currencies and way of paying that a row pays for.
   Until now this was only in notes, so the site needed its own code for each card. `validate.py` checks it against the quotes.
