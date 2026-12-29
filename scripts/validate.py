@@ -7,6 +7,9 @@ FAILS (exit 1) on:
   * a pending change whose effective_date has passed (apply it via a reviewed PR)
   * last_verified in the future
   * a bonus MCC list with a code that is not in its own quote
+  * a counts_for entry with a shop or MCC that is not in the quote it rests on, two entries for the same
+    purchase, or a card where only some earn rows have counts_for
+  * a statement name that is not in its own quote
   * data/index.json missing or out of date (regenerate with scripts/build_index.py)
 WARNS on:
   * facts older than 30 days (warn) / 60 days (stale: bot must not state as current)
@@ -24,7 +27,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from sgcards_lib import ROOT, as_date, card_files, iter_facts, load_yaml, today  # noqa: E402
+from sgcards_lib import ROOT, as_date, card_files, iter_facts, load_yaml, norm, today  # noqa: E402
 from build_index import index_is_current  # noqa: E402
 
 import jsonschema  # noqa: E402
@@ -73,6 +76,50 @@ def number_variants(v: float) -> list[str]:
 def value_in_quote(v, quote: str) -> bool:
     q = quote.replace("S$", " ").replace("SGD", " ")
     return any(re.search(rf"(?<![\d.]){re.escape(s)}(?![\d])", q) for s in number_variants(v))
+
+
+def missing_codes(mccs, quote: str) -> list[str]:
+    return [m for m in mccs if not all(c in quote for c in str(m).split("-"))]
+
+
+def counts_for_problems(earn: list) -> list[str]:
+    """What is wrong with a card's counts_for entries (schema errors aside)."""
+    out, seen = [], {}
+    without = [row.get("category") for row in earn if not row.get("counts_for")]
+    if len(without) == len(earn):
+        return out
+    if without:
+        out.append(f"earn rows without counts_for: {', '.join(map(str, without))} (fill in every row or none)")
+    for row in earn:
+        for i, entry in enumerate(row.get("counts_for") or []):
+            where = f"earn[{row.get('category')}].counts_for[{i}]"
+            rate = row.get("rate") or {}
+            quote = entry.get("quote") or rate.get("quote") or ""
+            shops = [s for s in entry.get("shops") or [] if norm(s).lower() not in norm(quote).lower()]
+            if shops:
+                out.append(f"{where}: shops not in the quote: {shops}")
+            codes = missing_codes(entry.get("mccs") or [], quote)
+            if codes:
+                out.append(f"{where}: MCCs not in the quote: {codes}")
+            others = [k for k in ("shops", "categories", "mccs", "currencies", "paid_by") if k in entry]
+            if entry.get("everything_else") and others:
+                out.append(f"{where}: everything_else can't be combined with {', '.join(others)}")
+            if not entry.get("quote") and rate.get("value") is None:
+                out.append(f"{where}: needs its own quote, because the rate has none")
+            # The same purchase must not have two rows to choose from. Rows that differ in how the card is paid,
+            # in currency or in dates don't clash.
+            how = (json.dumps(entry.get("currencies"), sort_keys=True), entry.get("paid_by"),
+                   str(rate.get("effective_date")), str(rate.get("effective_to")))
+            names = [("shop", norm(s).lower()) for s in entry.get("shops") or []]
+            if entry.get("everything_else"):
+                names = [("everything_else", "")]
+            elif not names:
+                names = [("category", c) for c in entry.get("categories") or []]
+            for name in names:
+                first = seen.setdefault((name, how), row.get("category"))
+                if first != row.get("category"):
+                    out.append(f"{where}: {' '.join(name).strip()} is already in earn[{first}]")
+    return out
 
 
 def main() -> int:
@@ -135,9 +182,12 @@ def main() -> int:
             else:
                 stats["fresh"] += 1
             if fact.get("value") == "bonus_category_mcc_whitelist":
-                missing = [m for m in fact.get("mccs") or [] if not all(c in fact.get("quote", "") for c in str(m).split("-"))]
+                missing = missing_codes(fact.get("mccs") or [], fact.get("quote", ""))
                 if missing or not fact.get("mccs"):
                     errors.append(f"{cid}: {fpath}: bonus MCCs not in the quote: {missing or 'none listed'}")
+            unnamed = [n for n in fact.get("statement_names") or [] if n not in fact.get("quote", "")]
+            if unnamed:
+                errors.append(f"{cid}: {fpath}: statement names not in the quote: {unnamed}")
             v = fact.get("value")
             if isinstance(v, (int, float)) and not isinstance(v, bool) and not fact.get("derived"):
                 if not value_in_quote(v, fact.get("quote", "")):
@@ -148,7 +198,16 @@ def main() -> int:
             if et and et < now:
                 warnings.append(f"{cid}: {fpath}: promo expired on {et}; remove or update via PR")
 
-        # 3) pending changes
+        # 3) which purchases each earn row pays for
+        earn = (doc.get("facts") or {}).get("earn") or []
+        errors += [f"{cid}: {problem}" for problem in counts_for_problems(earn)]
+        for row in earn:
+            for entry in row.get("counts_for") or []:
+                lv = as_date(entry.get("last_verified"))
+                if lv and lv > now:
+                    errors.append(f"{cid}: earn[{row.get('category')}].counts_for: last_verified {lv} is in the future")
+
+        # 4) pending changes
         for pc in doc.get("pending_changes", []):
             stats["pending_changes"] += 1
             eff = as_date(pc.get("effective_date"))
@@ -157,7 +216,7 @@ def main() -> int:
             if eff and eff <= now:
                 errors.append(f"{cid}: pending change on {pc.get('field')} took effect {eff}: open a PR that applies new_value and removes the pending entry")
 
-    # 4) generated card index (data/index.json) must match the card files (repo run only)
+    # 5) generated card index (data/index.json) must match the card files (repo run only)
     if not args.cards_dir and not index_is_current():
         errors.append("data/index.json is missing or out of date: run python scripts/build_index.py and commit it")
 

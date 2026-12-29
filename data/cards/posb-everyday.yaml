@@ -50,6 +50,19 @@ facts:
       last_verified: 2026-12-29
   earn:
   - category: online_food_delivery
+    counts_for:
+    - shops:
+      - Foodpanda
+      - GrabFood
+      mccs:
+      - '5811'
+      - '5812'
+      - '5813'
+      - '5814'
+      source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+      quote: 'a. Foodpanda and GrabFood transactions made under Merchant Category Codes ("MCC") 5811, 5812, 5813, 5814; and b. all other dining transactions classified under Merchant Category Codes ("MCC") 5811, 5812, 5813'
+      source_type: issuer
+      last_verified: 2026-12-29
     rate:
       value: 9.7
       unit: pct_cashback_bonus
@@ -77,6 +90,33 @@ facts:
       source_type: issuer
       last_verified: 2026-12-29
   - category: dining
+    counts_for:
+    - categories:
+      - dining
+      mccs:
+      - '5811'
+      - '5812'
+      - '5813'
+      paid_by: in_store
+      except:
+      - fast_food
+      source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+      quote: 'a. Foodpanda and GrabFood transactions made under Merchant Category Codes ("MCC") 5811, 5812, 5813, 5814; and b. all other dining transactions classified under Merchant Category Codes ("MCC") 5811, 5812, 5813'
+      source_type: issuer
+      last_verified: 2026-12-29
+    - categories:
+      - dining
+      currencies:
+      - MYR
+      paid_by: in_store
+      except:
+      - fast_food
+      basis: our_reading
+      note: 'The ringgit clause does not mention fast food. We leave it out because the T&C defines dining as MCCs 5811 to 5813, without 5814.'
+      source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+      quote: 'Offline dining spend in Malaysian Ringgit will be awarded 5% cash rebates under in-store spend in Malaysian Ringgit and 5% cash rebates under Dining.'
+      source_type: issuer
+      last_verified: 2026-12-29
     rate:
       value: 4.7
       unit: pct_cashback_bonus
@@ -104,6 +144,17 @@ facts:
       source_type: issuer
       last_verified: 2026-12-29
   - category: simplygo
+    counts_for:
+    - categories:
+      - public_transport
+      except:
+      - top_ups
+      basis: our_reading
+      note: 'The T&C only says SimplyGo. We read that as bus and train fares, which SimplyGo charges.'
+      source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+      quote: '*Awarding for SimplyGo excludes Top-Up transactions'
+      source_type: issuer
+      last_verified: 2026-12-29
     rate:
       value: 9.7
       unit: pct_cashback_bonus
@@ -131,6 +182,15 @@ facts:
       source_type: issuer
       last_verified: 2026-12-29
   - category: online_shopping_selected_merchants
+    counts_for:
+    - shops:
+      - Amazon.sg
+      - Lazada
+      - Shopee
+      - RedMart
+      - Taobao
+      - TikTok Shop
+      paid_by: online
     rate:
       value: 4.7
       unit: pct_cashback_bonus
@@ -158,6 +218,9 @@ facts:
       source_type: issuer
       last_verified: 2026-12-29
   - category: popular_bookstore
+    counts_for:
+    - shops:
+      - Popular
     rate:
       value: 4.7
       unit: pct_cashback_bonus
@@ -185,6 +248,13 @@ facts:
       source_type: issuer
       last_verified: 2026-12-29
   - category: in_store_overseas_myr
+    counts_for:
+    - currencies:
+      - MYR
+      paid_by: in_store
+      except:
+      - dining
+      note: 'This row pays 9.7% on other in-store spend. Dining in ringgit gets 5% here and 5% under dining, so it is matched to the dining row only, which shows less than the 10% total.'
     rate:
       value: 9.7
       unit: pct_cashback_bonus
@@ -212,6 +282,9 @@ facts:
       source_type: issuer
       last_verified: 2026-12-29
   - category: sheng_siong
+    counts_for:
+    - shops:
+      - Sheng Siong
     rate:
       value: 5
       unit: pct_cashback
@@ -236,6 +309,9 @@ facts:
       source_type: issuer
       last_verified: 2026-12-29
   - category: fuel_spc
+    counts_for:
+    - shops:
+      - SPC
     rate:
       value: 6
       unit: pct_cashback
@@ -257,6 +333,10 @@ facts:
       source_type: issuer
       last_verified: 2026-12-29
   - category: pet_lovers_centre
+    counts_for:
+    - shops:
+      - Pet Lovers Centre
+      paid_by: in_store
     rate:
       value: 3
       unit: pct_cashback
@@ -280,6 +360,8 @@ facts:
       source_type: issuer
       last_verified: 2026-12-29
   - category: all_spend_base
+    counts_for:
+    - everything_else: true
     rate:
       value: 0.3
       unit: pct_cashback
@@ -414,6 +496,34 @@ facts:
     - '9405'
     source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
     quote: '8398 Charitable and Social Service Organizations 8651 Political Organizations* 8661 Religious Organizations 8699 Membership Organizations – Not Elsewhere Classified* 8999 Professional Services (Not Elsewhere Classified)* 9211 Court Costs, Including Alimony and Child Support 9222 Fines 9223 Bail and Bond Payments 9311 Tax Payments 9399 Government Services (Not Elsewhere Classified) 9402 Postal Services – Government Only 9405 Intra-Government Purchases – Government Only'
+    source_type: issuer
+    last_verified: 2026-12-29
+  - category: payments listed by name, such as Amaze, AXS, SAM, EZ-Link, ShopeePay and YouTrip
+    value: no_rewards
+    statement_names:
+    - 'AMAZE'
+    - 'AXS*'
+    - 'AXS BizPay'
+    - 'AXS PTE LTD'
+    - 'BAGUS'
+    - 'CANTINE'
+    - 'EZLINK'
+    - 'EZ-LINK'
+    - 'PAYPAL AXS PTE LTD'
+    - 'RAZERPAY'
+    - 'SAM –'
+    - 'SAM PAYMENTS'
+    - 'SEDAP'
+    - 'Sgebiz'
+    - 'SGeBiz'
+    - 'SINGTEL DASH'
+    - 'Singapore E-Business'
+    - 'SHOPEEPAY'
+    - 'SmoovPay*'
+    - 'TRANSIT 3'
+    - 'YOUTRIP'
+    source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+    quote: 'Table 2 AMAZE AXS* AXS BizPay AXS PTE LTD BAGUS CANTINE EZLINK EZ-LINK PAYPAL AXS PTE LTD RAZERPAY SAM – SAM PAYMENTS SEDAP Sgebiz SGeBiz SINGTEL DASH Singapore E-Business SHOPEEPAY SmoovPay* TRANSIT 3 YOUTRIP'
     source_type: issuer
     last_verified: 2026-12-29
   conversion:

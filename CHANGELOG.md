@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-29: which purchases a rate pays for (schema, data)
+- New optional `counts_for` on earn rows: the shops, kinds of spend, MCCs, currencies and way of paying that a row pays for.
+  Until now this was only in notes, so the site needed its own code for each card. `validate.py` checks it against the quotes.
+- Where the issuer doesn't say it outright, the entry is marked `basis: our_reading`, with the reason.
+- New optional `statement_names` on exclusion rows, for payments an issuer leaves out by name.
+- POSB Everyday: filled in for every row. Added the 21 names in Table 2 of the T&C (Amaze, AXS, SAM, EZ-Link, ShopeePay,
+  YouTrip and others), which earn nothing.
+- No other card changes. No rate, cap, minimum spend, quote or date changes.
+
+## 2026-12-29: who the SC Smart minimum income is for (data)
+- `min_income_sgd` (S$30,000) now has `applies_to: Singapore Citizens/PR`, as SC Journey already does. The bank lists it under
+  "Singaporean Citizens & PR", which the quote alone doesn't show. The value and quote are unchanged.
+
 ## 2026-12-29: minimum income for foreigners (data)
 - New optional fact `min_income_foreigner_sgd` on every card, with its own quote. Before, the figure was only in the text of
   `min_income_sgd` on 13 cards, so apps had to pick it out of the wording.
