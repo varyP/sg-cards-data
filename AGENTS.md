@@ -77,6 +77,14 @@ So a wrong value reaches users quickly and in three places. Accuracy rules below
 - **Card-level `notes` and fact-level `note` text are read by the engine**, so
   a wording change there counts as `material` downstream. Keep those notes factual and short.
 
+## Performance & scalability guardrails
+
+Keep CI validation fast and weekly/daily fetches scalable as the dataset grows from 30 → 100+ cards:
+
+- **Use `load_yaml()` from `scripts/sgcards_lib.py`** (backed by libyaml `CSafeLoader` with `SafeLoader` fallback) — never call pure-Python `yaml.safe_load` in pipeline loops, and never parse all card YAMLs twice in one run (pass already-loaded `(path, doc)` pairs into `index_is_current(docs=...)`).
+- **Concurrent per-host-polite fetching:** Network scripts (`reverify.py`, `scan_feeds.py`) must use `fetch_urls_concurrent()` / per-host politeness locks and `_http_session()` connection reuse rather than sequential cross-host requests. Never weaken the 3 s per-host politeness delay or failure isolation (a failed fetch must never bump `last_verified`).
+- **Pre-compile regexes & memoize hashes:** In `scan_repo.py` and feed scanners, compile regex patterns once at module/startup scope and cache repeated token SHA-256 checks so scan time scales sub-linearly with repeated YAML keys and boilerplate.
+
 ## Verify before opening a PR
 
 ```bash
