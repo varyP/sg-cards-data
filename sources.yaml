@@ -122,7 +122,6 @@ card_aliases:
   hsbc-liveplus: ["HSBC Live+", "Live+ Credit Card", "HSBC Live Plus"]
   sc-smart: ["StanChart Smart", "SC Smart", "Smart Credit Card"]
   sc-journey: ["StanChart Journey", "SC Journey", "Journey Credit Card"]
-  sc-beyond: ["Beyond Credit Card", "SC Beyond", "StanChart Beyond"]
   trust-freedom: ["Trust Freedom", "Trust Cashback"]
   trust-link: ["Trust Link", "Trust card", "Trust Bank"]
   maybank-horizon-visa-signature: ["Maybank Horizon", "Horizon Visa Signature"]
