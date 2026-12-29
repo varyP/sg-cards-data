@@ -14,7 +14,7 @@ facts:
     source_url: https://www.citibank.com.sg/credit-cards/travel/premiermiles-card
     quote: Minimum income per year S$30,000 (SG/PR) or S$42,000 (Foreigner)
     source_type: issuer
-    last_verified: 2026-12-21
+    last_verified: 2026-12-28
   min_income_foreigner_sgd:
     value: 42000
     unit: sgd_per_year
@@ -29,14 +29,14 @@ facts:
       source_url: https://www.citibank.com.sg/credit-cards/travel/premiermiles-card
       quote: Basic fee of S$196.20, inclusive of 9% GST
       source_type: issuer
-      last_verified: 2026-12-21
+      last_verified: 2026-12-28
     first_year_waiver:
       value: only_via_alternative_welcome_offer
       note: 'New-to-Citi sign-up has two options (both quoted): 30,000 bonus Citi Miles with the first-year fee charged, OR a first-year fee waiver with 8,000 bonus Citi Miles; both need S$800 spend in 2 months. Not a standing waiver. Page footnote: ''Promotion valid till 31 March 2027.'''
       source_url: https://www.citibank.com.sg/credit-cards/travel/premiermiles-card
       quote: Receive 30,000 Bonus Citi Miles* when you apply and spend S$800 in 2 months (1st year annual fee applies). *T&Cs apply. Select OR Receive first year annual fee waiver, 8,000 Bonus Citi Miles* when you apply & spend S$800 in 2 months.
       source_type: issuer
-      last_verified: 2026-12-21
+      last_verified: 2026-12-28
       effective_to: 2027-03-31
     spend_based_waiver:
       value: renewal_bonus_not_waiver
@@ -44,14 +44,14 @@ facts:
       source_url: https://www.citibank.com.sg/credit-cards/travel/premiermiles-card
       quote: Renewal bonus of 10,000 Citi Miles ^ for Annual Fee payment
       source_type: issuer
-      last_verified: 2026-12-21
+      last_verified: 2026-12-28
     fx_fee_pct:
       value: 3.25
       unit: pct_up_to
       source_url: https://www.citibank.com.sg/credit-cards/travel/premiermiles-card/pdf/information-sheet.pdf
       quote: subject to an administrative fee of up to 3.25% on the converted Singapore dollar amount if processed by VISA or Mastercard International
       source_type: issuer
-      last_verified: 2026-12-21
+      last_verified: 2026-12-28
   earn:
   - category: local
     rate:
@@ -60,7 +60,7 @@ facts:
       source_url: https://www.citibank.com.sg/credit-cards/travel/premiermiles-card
       quote: '1.2 Citi Miles # for every S$1 local spent'
       source_type: issuer
-      last_verified: 2026-12-21
+      last_verified: 2026-12-28
     cap:
       value: null
       null_reason: No cap statement extracted with a quote yet; do not assume uncapped.
@@ -74,7 +74,7 @@ facts:
       source_url: https://www.citibank.com.sg/credit-cards/travel/premiermiles-card
       quote: '2.2 Citi Miles # for every S$1 foreign currency spent'
       source_type: issuer
-      last_verified: 2026-12-21
+      last_verified: 2026-12-28
     cap:
       value: null
       null_reason: No cap statement extracted with a quote yet; do not assume uncapped.
@@ -91,7 +91,7 @@ facts:
       source_url: https://www.citibank.com.sg/credit-cards/travel/premiermiles-card
       quote: Kaligo Earn 10 Citi Miles for every S$1 spent on kaligo.com/bonus-miles Valid till 31 December 2026.
       source_type: issuer
-      last_verified: 2026-12-21
+      last_verified: 2026-12-28
     cap:
       value: null
       null_reason: No promotion cap stated on the product page; check the promotion T&C.
@@ -108,7 +108,7 @@ facts:
       source_url: https://www.citibank.com.sg/credit-cards/travel/premiermiles-card
       quote: Agoda Earn up to 7.2 Citi Miles for every S$1 spent on hotel bookings worldwide on agoda.com/bonusmiles Valid for bookings made now till 31 December 2026 and for stays until 30 April 2027.
       source_type: issuer
-      last_verified: 2026-12-21
+      last_verified: 2026-12-28
     cap:
       value: null
       null_reason: No promotion cap stated on the product page; check the promotion T&C.
@@ -130,18 +130,18 @@ facts:
     source_url: https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf
     quote: MCC 5199 MCC 5960 MCC 6012 MCC 8241 MCC 8244 MCC 8249 MCC 8299 MCC 8398 MCC 8062**
     source_type: issuer
-    last_verified: 2026-12-21
+    last_verified: 2026-12-28
     note: PDF table; asterisks mark card-specific footnotes. Read the PDF before quoting a specific MCC.
-  - category: 'nondurable goods'
+  - category: nondurable goods
     value: no_rewards
     mccs:
     - '5199'
     source_url: https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf
-    quote: 'MCC 5199'
+    quote: MCC 5199
     source_type: issuer
-    last_verified: 2026-12-26
-    note: 'Citi-wide rewards exclusion list (Updated November 2024. With effect from 16 December 2024.), which names Citi PremierMiles Card. Already in the quote of the row above, but missing from its MCC list.'
-  - category: 'quasi-cash, wallet loads, parking, betting, money transfer, utilities'
+    last_verified: 2026-12-28
+    note: Citi-wide rewards exclusion list (Updated November 2024. With effect from 16 December 2024.), which names Citi PremierMiles Card. Already in the quote of the row above, but missing from its MCC list.
+  - category: quasi-cash, wallet loads, parking, betting, money transfer, utilities
     value: no_rewards
     mccs:
     - '6529'
@@ -156,11 +156,11 @@ facts:
     - '4829'
     - '4900'
     source_url: https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf
-    quote: 'MCC 6529 MCC 6530 MCC 6534 MCC 6540 MCC 7349 MCC 7511 MCC 7523 MCC 7800 MCC 7995 MCC 4829 MCC 4900*'
+    quote: MCC 6529 MCC 6530 MCC 6534 MCC 6540 MCC 7349 MCC 7511 MCC 7523 MCC 7800 MCC 7995 MCC 4829 MCC 4900*
     source_type: issuer
-    last_verified: 2026-12-26
-    note: 'Citi-wide rewards exclusion list (Updated November 2024. With effect from 16 December 2024.), which names Citi PremierMiles Card. The 4900 asterisk exempts only Citi business, corporate, purchasing and travel account cards.'
-  - category: 'insurance, brokers, rentals, schools, cigar stores'
+    last_verified: 2026-12-28
+    note: Citi-wide rewards exclusion list (Updated November 2024. With effect from 16 December 2024.), which names Citi PremierMiles Card. The 4900 asterisk exempts only Citi business, corporate, purchasing and travel account cards.
+  - category: insurance, brokers, rentals, schools, cigar stores
     value: no_rewards
     mccs:
     - '6211'
@@ -170,21 +170,21 @@ facts:
     - '8220'
     - '5993'
     source_url: https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf
-    quote: 'MCC 6211 MCC 6300 MCC 6513 MCC 8211 MCC 8220 MCC 5993'
+    quote: MCC 6211 MCC 6300 MCC 6513 MCC 8211 MCC 8220 MCC 5993
     source_type: issuer
-    last_verified: 2026-12-26
-    note: 'Citi-wide rewards exclusion list (Updated November 2024. With effect from 16 December 2024.), which names Citi PremierMiles Card.'
-  - category: 'financial institutions, foreign currency, money orders, debt repayment'
+    last_verified: 2026-12-28
+    note: Citi-wide rewards exclusion list (Updated November 2024. With effect from 16 December 2024.), which names Citi PremierMiles Card.
+  - category: financial institutions, foreign currency, money orders, debt repayment
     value: no_rewards
     mccs:
     - '6050'
     - '6051'
     source_url: https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf
-    quote: 'MCC 6050 MCC 6051'
+    quote: MCC 6050 MCC 6051
     source_type: issuer
-    last_verified: 2026-12-26
-    note: 'Citi-wide rewards exclusion list (Updated November 2024. With effect from 16 December 2024.), which names Citi PremierMiles Card.'
-  - category: 'political and religious organisations, government services, fines, state lotteries'
+    last_verified: 2026-12-28
+    note: Citi-wide rewards exclusion list (Updated November 2024. With effect from 16 December 2024.), which names Citi PremierMiles Card.
+  - category: political and religious organisations, government services, fines, state lotteries
     value: no_rewards
     mccs:
     - '8651'
@@ -198,18 +198,18 @@ facts:
     - '9405'
     - '9754'
     source_url: https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf
-    quote: 'MCC 8651 Political Organizations MCC 8661 Religious Organizations MCC 9211 MCC 9222 MCC 9223 MCC 9311 MCC 9399 MCC 9402 MCC 9405 MCC 9754'
+    quote: MCC 8651 Political Organizations MCC 8661 Religious Organizations MCC 9211 MCC 9222 MCC 9223 MCC 9311 MCC 9399 MCC 9402 MCC 9405 MCC 9754
     source_type: issuer
-    last_verified: 2026-12-26
-    note: 'Citi-wide rewards exclusion list (Updated November 2024. With effect from 16 December 2024.), which names Citi PremierMiles Card.'
-  - category: 'Singapore public transit (BUS/MRT)'
+    last_verified: 2026-12-28
+    note: Citi-wide rewards exclusion list (Updated November 2024. With effect from 16 December 2024.), which names Citi PremierMiles Card.
+  - category: Singapore public transit (BUS/MRT)
     value: no_rewards
     mccs: []
     source_url: https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf
-    quote: 'iv. BUS/MRT^ v. AMAZE* BUS/MRT vi. EZ-link'
+    quote: iv. BUS/MRT^ v. AMAZE* BUS/MRT vi. EZ-link
     source_type: issuer
-    last_verified: 2026-12-26
-    note: 'Citi-wide rewards exclusion list (Updated November 2024. With effect from 16 December 2024.), which names Citi PremierMiles Card. Paragraph 3 excludes transactions by merchant description, and also names SIMPLYGO*, TRANSIT and Transit Link. The BUS/MRT footnote exempts only the Citi SMRT Card.'
+    last_verified: 2026-12-28
+    note: Citi-wide rewards exclusion list (Updated November 2024. With effect from 16 December 2024.), which names Citi PremierMiles Card. Paragraph 3 excludes transactions by merchant description, and also names SIMPLYGO*, TRANSIT and Transit Link. The BUS/MRT footnote exempts only the Citi SMRT Card.
   conversion:
     ratio:
       value: null
@@ -221,6 +221,6 @@ facts:
       source_url: https://www.citibank.com.sg/credit-cards/privileges-programs/credit-card-rewards-redemption/points-transfer.html
       quote: An administrative fee of SGD27.25 (inclusive of GST) is charged for each Points Transfer. This fee is waived for transfers from a Citi ULTIMA Card.
       source_type: issuer
-      last_verified: 2026-12-21
+      last_verified: 2026-12-28
 pending_changes: []
 notes: []

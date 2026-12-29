@@ -35,6 +35,10 @@
   "sha256": "e881287aef946c004efa00acfdcf262d227477a676d2f24d51a47aaaa8366de7",
   "url": "https://www1.citibank.com.sg/credit-cards/cashback/citi-cash-back-card"
  },
+ "citi-cash-back:facts.exclusions[Singapore public transit (BUS/MRT)]": {
+  "sha256": "05129e2e81a301bcbf8272a5343dac96d4e39af1b89404ad9f0eeeed0a0a4e24",
+  "url": "https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf"
+ },
  "citi-cash-back:facts.exclusions[card is covered by Citi's rewards exclusion list]": {
   "sha256": "6eefbd19b1ccc581d3d3604442f8f4b2211630740a4989187e57d976a77bf58a",
   "url": "https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf"
@@ -51,6 +55,10 @@
   "sha256": "5425a31c3bdbcb4f51a46d2a71eb3eecf6e05e48f5ece2180bfbf307ee6d3c08",
   "url": "https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf"
  },
+ "citi-cash-back:facts.exclusions[financial institutions, foreign currency, money orders, debt repayment]": {
+  "sha256": "6e820704aca5b56f75b1817495948fb8d3d6b827f2ebdac0e7ca346dd8ce4f89",
+  "url": "https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf"
+ },
  "citi-cash-back:facts.exclusions[insurance, brokers, rentals, schools, cigar stores]": {
   "sha256": "7b2f42bdfe6d3ff7a554bd819d45d503f7b5e772a9d382f3a1864d97fd78bd97",
   "url": "https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf"
@@ -62,6 +70,10 @@
  "citi-cash-back:facts.exclusions[not counted towards the S$800 minimum spend: transit]": {
   "sha256": "f43748702b1a6e44a6ba9845a534a4866f10e232bfc2662da572ba81ef57c112",
   "url": "https://www.citibank.com.sg/credit-cards/cashback/citi-cash-back-card/pdf/frequently-asked-questions.pdf"
+ },
+ "citi-cash-back:facts.exclusions[political and religious organisations, government services, fines, state lotteries]": {
+  "sha256": "9d68a406f82b006655f916b13ae945da137976e03e1a81d2ccbfebd76ea5c6aa",
+  "url": "https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf"
  },
  "citi-cash-back:facts.exclusions[quasi-cash, wallet loads, parking, betting, money transfer, utilities]": {
   "sha256": "ea353d0e6c9c811e68feeea533298c61b36c1d487fbe040b7065dee3eec573d1",
@@ -107,6 +119,30 @@
   "sha256": "5425a31c3bdbcb4f51a46d2a71eb3eecf6e05e48f5ece2180bfbf307ee6d3c08",
   "url": "https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf"
  },
+ "citi-premiermiles:facts.exclusions[Singapore public transit (BUS/MRT)]": {
+  "sha256": "05129e2e81a301bcbf8272a5343dac96d4e39af1b89404ad9f0eeeed0a0a4e24",
+  "url": "https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf"
+ },
+ "citi-premiermiles:facts.exclusions[financial institutions, foreign currency, money orders, debt repayment]": {
+  "sha256": "6e820704aca5b56f75b1817495948fb8d3d6b827f2ebdac0e7ca346dd8ce4f89",
+  "url": "https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf"
+ },
+ "citi-premiermiles:facts.exclusions[insurance, brokers, rentals, schools, cigar stores]": {
+  "sha256": "7b2f42bdfe6d3ff7a554bd819d45d503f7b5e772a9d382f3a1864d97fd78bd97",
+  "url": "https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf"
+ },
+ "citi-premiermiles:facts.exclusions[nondurable goods]": {
+  "sha256": "89ba66b38d18c9ab3c3e638d0067c0162d7e26da996443bd3439692fda1a4574",
+  "url": "https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf"
+ },
+ "citi-premiermiles:facts.exclusions[political and religious organisations, government services, fines, state lotteries]": {
+  "sha256": "9d68a406f82b006655f916b13ae945da137976e03e1a81d2ccbfebd76ea5c6aa",
+  "url": "https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf"
+ },
+ "citi-premiermiles:facts.exclusions[quasi-cash, wallet loads, parking, betting, money transfer, utilities]": {
+  "sha256": "ea353d0e6c9c811e68feeea533298c61b36c1d487fbe040b7065dee3eec573d1",
+  "url": "https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf"
+ },
  "citi-premiermiles:facts.fees.annual_fee_sgd": {
   "sha256": "76fd3312391e31d4bd694a68c1366dafbc8649122ea89e31895fb3c3a4803634",
   "url": "https://www.citibank.com.sg/credit-cards/travel/premiermiles-card"
@@ -139,6 +175,26 @@
   "sha256": "ee4d23816faca766eac020a842763e9489f0f60b2b35368ee1ecd29206f8fd7c",
   "url": "https://www.citibank.com.sg/credit-cards/rewards/citi-rewards-card/"
  },
+ "citi-rewards:facts.earn[other].cap": {
+  "sha256": "93cbb8f7ee4c2cc88a1b6b2798f5cd0ff86544b9646b520c5698e2887f5e8eed",
+  "url": "https://www.citibank.com.sg/credit-cards/rewards/citi-rewards-card/pdf/10x-rewards-promotion-terms-and-conditions-2020.pdf"
+ },
+ "citi-rewards:facts.earn[other].rate": {
+  "sha256": "271ce32a348ca3755e61c6b04219477b11a46e0b73f353274d161a6b78c93524",
+  "url": "https://www.citibank.com.sg/credit-cards/rewards/citi-rewards-card/pdf/10x-rewards-promotion-terms-and-conditions-2020.pdf"
+ },
+ "citi-rewards:facts.exclusions[Singapore public transit (BUS/MRT)]": {
+  "sha256": "1b4ed59cb10d64222b255fc44bec9a356143bc8513517dc3591c05246b0344b3",
+  "url": "https://www.citibank.com.sg/credit-cards/rewards/citi-rewards-card/pdf/10x-rewards-promotion-terms-and-conditions-2020.pdf"
+ },
+ "citi-rewards:facts.exclusions[direct-marketing insurance, education, charities, hospitals]": {
+  "sha256": "5425a31c3bdbcb4f51a46d2a71eb3eecf6e05e48f5ece2180bfbf307ee6d3c08",
+  "url": "https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf"
+ },
+ "citi-rewards:facts.exclusions[financial institutions, foreign currency, money orders, debt repayment]": {
+  "sha256": "6e820704aca5b56f75b1817495948fb8d3d6b827f2ebdac0e7ca346dd8ce4f89",
+  "url": "https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf"
+ },
  "citi-rewards:facts.exclusions[insurance, brokers, rentals, schools, cigar stores]": {
   "sha256": "7b2f42bdfe6d3ff7a554bd819d45d503f7b5e772a9d382f3a1864d97fd78bd97",
   "url": "https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf"
@@ -146,6 +202,14 @@
  "citi-rewards:facts.exclusions[mobile wallet and travel excluded from online bonus]": {
   "sha256": "e5d004a7a8ad9bd017c1389f5e53c9f42215f20a3c0899dc6ea55837ce818258",
   "url": "https://www.citibank.com.sg/credit-cards/rewards/citi-rewards-card/pdf/10x-rewards-promotion-terms-and-conditions-2020.pdf"
+ },
+ "citi-rewards:facts.exclusions[political and religious organisations, government services, fines, state lotteries]": {
+  "sha256": "9d68a406f82b006655f916b13ae945da137976e03e1a81d2ccbfebd76ea5c6aa",
+  "url": "https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf"
+ },
+ "citi-rewards:facts.exclusions[quasi-cash, wallet loads, parking, betting, money transfer, utilities]": {
+  "sha256": "ea353d0e6c9c811e68feeea533298c61b36c1d487fbe040b7065dee3eec573d1",
+  "url": "https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf"
  },
  "citi-rewards:facts.exclusions[travel MCCs excluded from 10X]": {
   "sha256": "984593e530e937c57962aa4dcd4cec503e8fcc6261b5af3fac5908b20fc6a326",
@@ -208,7 +272,7 @@
   "url": "https://www.dbs.com.sg/i-bank/cards/credit-cards/dbs-altitude-cards"
  },
  "dbs-altitude-visa:facts.fees.first_year_waiver": {
-  "sha256": "11dc36648a3f042a4697c61558590c4a10696b76768c595cef68e8312210ad1c",
+  "sha256": "5173bc21e408312974f98f1c43a6f9d2b43978f9dd10efd2bb0261b3bd3d886b",
   "url": "https://www.dbs.com.sg/i-bank/cards/credit-cards/dbs-altitude-cards"
  },
  "dbs-altitude-visa:facts.fees.fx_fee_pct": {
@@ -294,6 +358,14 @@
  "dbs-live-fresh:facts.exclusions[utilities, money transfer, tolls]": {
   "sha256": "d4fd7075cc94c4299b59c20ab36568cecb2b34d4ffd40a43fc401616e306cad7",
   "url": "https://www.dbs.com.sg/iwov-resources/media/pdf/cards/live-fresh-cashback-tnc.pdf"
+ },
+ "dbs-live-fresh:facts.fees.annual_fee_sgd": {
+  "sha256": "619b0c373d0eb58ab013f5fdc01f20eaf25a3213b2694e7410274481762d0503",
+  "url": "https://www.dbs.com.sg/i-bank/cards/credit-cards/live-fresh-dbs-visa-paywave-platinum-card"
+ },
+ "dbs-live-fresh:facts.fees.first_year_waiver": {
+  "sha256": "f6121b94f2c7bb051a91c212674081dad11692e8c0d437379bae4ec289c3b342",
+  "url": "https://www.dbs.com.sg/i-bank/cards/credit-cards/live-fresh-dbs-visa-paywave-platinum-card"
  },
  "dbs-live-fresh:facts.fees.fx_fee_pct": {
   "sha256": "70c6f19b96d292644a1830c2b2c875bad84bd20f8975df1b9f5f67fa5377892c",
@@ -388,7 +460,7 @@
   "url": "https://www.dbs.com.sg/i-bank/cards/credit-cards/dbs-woman-mastercard-card"
  },
  "dbs-womans-world:facts.conversion.ratio": {
-  "sha256": "e7ac3c3242bb2b1aa788ef8efa79de261f99c48690223a4d8f763357c77c21d2",
+  "sha256": "c262a81c962accf8eae9e5c9c762efb26ac53199ee31a435411f5e6973d2c19c",
   "url": "https://www.dbs.com.sg/i-bank/cards/credit-cards/dbs-woman-mastercard-card"
  },
  "dbs-womans-world:facts.earn[online].cap": {
@@ -396,19 +468,19 @@
   "url": "https://www.dbs.com.sg/iwov-resources/pdf/cards/rewards_programme_tnc.pdf"
  },
  "dbs-womans-world:facts.earn[online].min_spend": {
-  "sha256": "aa46844479f1e010322d660f1239d0dc84cc5641b23fdd59fa3de6fdb855f691",
+  "sha256": "f68b7c303c14f11543615e43e7d3b8f046b402d96d8dd1b6bdeecade1fe542b7",
   "url": "https://www.dbs.com.sg/i-bank/cards/credit-cards/dbs-woman-mastercard-card"
  },
  "dbs-womans-world:facts.earn[online].rate": {
-  "sha256": "aa46844479f1e010322d660f1239d0dc84cc5641b23fdd59fa3de6fdb855f691",
+  "sha256": "f68b7c303c14f11543615e43e7d3b8f046b402d96d8dd1b6bdeecade1fe542b7",
   "url": "https://www.dbs.com.sg/i-bank/cards/credit-cards/dbs-woman-mastercard-card"
  },
  "dbs-womans-world:facts.earn[other].rate": {
-  "sha256": "71676495db7899516d9643dfd3bfe488006e4a0b5e50e778a6d98145793215b9",
-  "url": "https://www.dbs.com.sg/i-bank/cards/credit-cards/dbs-woman-mastercard-card"
+  "sha256": "876b9e7bedd975a964f928dcf7b0e425ffc11a5999fe7ffdf9f697264bb6d27d",
+  "url": "https://www.dbs.com.sg/iwov-resources/media/pdf/cards/dbs-womans-card-tnc.pdf"
  },
  "dbs-womans-world:facts.earn[overseas_fcy].rate": {
-  "sha256": "b0d25aa888b39916d482a10dcb4c27aa842b5fcbbab54ac615da400792d68095",
+  "sha256": "f68b7c303c14f11543615e43e7d3b8f046b402d96d8dd1b6bdeecade1fe542b7",
   "url": "https://www.dbs.com.sg/i-bank/cards/credit-cards/dbs-woman-mastercard-card"
  },
  "dbs-womans-world:facts.exclusions[bill payments, AXS/SAM, fees]": {
@@ -436,7 +508,7 @@
   "url": "https://www.dbs.com.sg/iwov-resources/pdf/cards/rewards_programme_tnc.pdf"
  },
  "dbs-womans-world:facts.fees.annual_fee_sgd": {
-  "sha256": "f5754bf998bf920490edf3f40dbc6bd2625aa22a6681ba1f1f2965dde59c12f3",
+  "sha256": "87f9963d162d99844d3c239ff591887e8a8b44b9a3b04eb6bfffe12317628f88",
   "url": "https://www.dbs.com.sg/i-bank/cards/credit-cards/dbs-woman-mastercard-card"
  },
  "dbs-womans-world:facts.fees.first_year_waiver": {
@@ -452,7 +524,7 @@
   "url": "https://www.dbs.com.sg/i-bank/cards/credit-cards/dbs-woman-mastercard-card"
  },
  "dbs-womans-world:facts.min_income_sgd": {
-  "sha256": "b7520093608c291def9451d4ef7bb2489e02b81d2371f63be5ba167a22ce377a",
+  "sha256": "7bd314c3434231f234ff456d0c5ad315ad6b79991de2278da85c59efc23b83d2",
   "url": "https://www.dbs.com.sg/i-bank/cards/credit-cards/dbs-woman-mastercard-card"
  },
  "dbs-womans-world:facts.overseas_processed_sgd_fee_pct": {
@@ -480,11 +552,11 @@
   "url": "https://www.dbs.com.sg/iwov-resources/media/pdf/cards/promotions/dbs-yuu-cards/dbs-yuu-card-promotion-tncs.pdf"
  },
  "dbs-yuu-visa:facts.earn[yuu_participating_merchants].rate": {
-  "sha256": "753986f86fc384a5a2b36d3cedd3fd4df40fd226cce8e6ee671271fcf9acceec",
+  "sha256": "27ae4c031089e8bcbc4e396006309bd21d05ee416c803d60e637d6c64f1379a6",
   "url": "https://www.dbs.com.sg/personal/cards/credit-cards/dbs-yuu-cards"
  },
  "dbs-yuu-visa:facts.fees.annual_fee_sgd": {
-  "sha256": "f7dfc5895411af569f8da1efa1dac15a7f206e2fb5bca2ee41789b5262dfe5a5",
+  "sha256": "4db39f4c60c8dcea4fc30ed4760568aff872ea864e288528ec1ca62c140e1a3c",
   "url": "https://www.dbs.com.sg/personal/cards/credit-cards/dbs-yuu-cards"
  },
  "dbs-yuu-visa:facts.fees.first_year_waiver": {
@@ -563,6 +635,34 @@
   "sha256": "09889df2d143873fad571dc90b83936613ea41a0251266018d6dd57df81bcf76",
   "url": "https://www.hsbc.com.sg/credit-cards/products/revolution/"
  },
+ "hsbc-revolution:facts.exclusions[category definitions are MCC-based (Department and retail stores, clothing and electronics)]": {
+  "sha256": "b6f15c275190b81f781ba16d4a3b1388987f7cfa011ff67d0a05768f4241270d",
+  "url": "https://www.hsbc.com.sg/credit-cards/products/revolution/"
+ },
+ "hsbc-revolution:facts.exclusions[category definitions are MCC-based (Department and retail stores, direct marketing and other)]": {
+  "sha256": "4ff2c3d2bcca070f9d663b6a5bcc40f9d83b9918b23f02a73f5254caab106c59",
+  "url": "https://www.hsbc.com.sg/credit-cards/products/revolution/"
+ },
+ "hsbc-revolution:facts.exclusions[category definitions are MCC-based (Department and retail stores, general)]": {
+  "sha256": "a62538080f49332f19f4ad6bad4e8856b4d7e464acf4977931108e40dab1e5e4",
+  "url": "https://www.hsbc.com.sg/credit-cards/products/revolution/"
+ },
+ "hsbc-revolution:facts.exclusions[category definitions are MCC-based (Department and retail stores, specialty)]": {
+  "sha256": "531072a46a8e143782efd2ca8e22c293387c089294abae0cc467135fdd5ace7b",
+  "url": "https://www.hsbc.com.sg/credit-cards/products/revolution/"
+ },
+ "hsbc-revolution:facts.exclusions[category definitions are MCC-based (Dining)]": {
+  "sha256": "5d423ca2cd17662a1a213c2f303e38fa5b409ee645854b0c3151b1952c05bec6",
+  "url": "https://www.hsbc.com.sg/credit-cards/products/revolution/"
+ },
+ "hsbc-revolution:facts.exclusions[category definitions are MCC-based (Transportation and membership clubs)]": {
+  "sha256": "ba36c7cd2f374bcc670e60ed3ab7e2b60ae56f16698f57289c8a425354f78713",
+  "url": "https://www.hsbc.com.sg/credit-cards/products/revolution/"
+ },
+ "hsbc-revolution:facts.exclusions[category definitions are MCC-based (Travel)]": {
+  "sha256": "5b0e2ff6f8a72dfb6894d8129f78c6a0ae1f3caccbf2a46393d76fbfec31f411",
+  "url": "https://www.hsbc.com.sg/credit-cards/products/revolution/"
+ },
  "hsbc-revolution:facts.fees.first_year_waiver": {
   "sha256": "fcabd210f954fcf9fc05486a50d7f643919742030754302023c46de1beb844c4",
   "url": "https://www.hsbc.com.sg/credit-cards/products/revolution/"
@@ -607,17 +707,53 @@
   "sha256": "ba6ff73acf39e7f07599638e6eb7e7efb5a21a86162194174f99f04c8b39bf03",
   "url": "https://www.ocbc.com/personal-banking/cards/365-cashback-credit-card"
  },
+ "ocbc-365:facts.earn[fuel].cap": {
+  "sha256": "e3c0c2ce6994bfa29ba1bc913a85616e9690abd0c7d5dffd5579fe6624df1c7c",
+  "url": "https://www.ocbc.com/personal-banking/cards/365-cashback-credit-card"
+ },
+ "ocbc-365:facts.earn[fuel].min_spend": {
+  "sha256": "3245b48e05233f44e95345e3d86fcb181c3109d5ee0351eeb3376e593451b746",
+  "url": "https://www.ocbc.com/personal-banking/cards/365-cashback-credit-card"
+ },
  "ocbc-365:facts.earn[fuel].rate": {
   "sha256": "2e6200019916dd40e9751548dfdf76a4699766754b34471f1f36936d81948231",
+  "url": "https://www.ocbc.com/personal-banking/cards/365-cashback-credit-card"
+ },
+ "ocbc-365:facts.earn[groceries].cap": {
+  "sha256": "e3c0c2ce6994bfa29ba1bc913a85616e9690abd0c7d5dffd5579fe6624df1c7c",
+  "url": "https://www.ocbc.com/personal-banking/cards/365-cashback-credit-card"
+ },
+ "ocbc-365:facts.earn[groceries].min_spend": {
+  "sha256": "3245b48e05233f44e95345e3d86fcb181c3109d5ee0351eeb3376e593451b746",
   "url": "https://www.ocbc.com/personal-banking/cards/365-cashback-credit-card"
  },
  "ocbc-365:facts.earn[groceries].rate": {
   "sha256": "ba6ff73acf39e7f07599638e6eb7e7efb5a21a86162194174f99f04c8b39bf03",
   "url": "https://www.ocbc.com/personal-banking/cards/365-cashback-credit-card"
  },
+ "ocbc-365:facts.earn[land_transport].cap": {
+  "sha256": "e3c0c2ce6994bfa29ba1bc913a85616e9690abd0c7d5dffd5579fe6624df1c7c",
+  "url": "https://www.ocbc.com/personal-banking/cards/365-cashback-credit-card"
+ },
+ "ocbc-365:facts.earn[land_transport].min_spend": {
+  "sha256": "3245b48e05233f44e95345e3d86fcb181c3109d5ee0351eeb3376e593451b746",
+  "url": "https://www.ocbc.com/personal-banking/cards/365-cashback-credit-card"
+ },
  "ocbc-365:facts.earn[land_transport].rate": {
   "sha256": "ba6ff73acf39e7f07599638e6eb7e7efb5a21a86162194174f99f04c8b39bf03",
   "url": "https://www.ocbc.com/personal-banking/cards/365-cashback-credit-card"
+ },
+ "ocbc-365:facts.earn[other].min_spend": {
+  "sha256": "41a871abb58ae45be01e9ac28d1715086454bbd5159bf0918aeaba00ae2cb5c5",
+  "url": "https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/tncs-governing-365-cc-cashback-programme-wef1nov26.pdf"
+ },
+ "ocbc-365:facts.earn[other].rate": {
+  "sha256": "581e83b47814e81760a241dc2c787c6e56cb6c44cfd2a1f58528c10589ff0ba4",
+  "url": "https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/tncs-governing-365-cc-cashback-programme-wef1nov26.pdf"
+ },
+ "ocbc-365:facts.earn[utilities_streaming_ev_telco].min_spend": {
+  "sha256": "41a871abb58ae45be01e9ac28d1715086454bbd5159bf0918aeaba00ae2cb5c5",
+  "url": "https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/tncs-governing-365-cc-cashback-programme-wef1nov26.pdf"
  },
  "ocbc-365:facts.earn[utilities_streaming_ev_telco].rate": {
   "sha256": "4a882d5878dec791a3561e13e34582c4a61a838f82c6ceaa88a37ccdfbafcad4",
@@ -625,6 +761,10 @@
  },
  "ocbc-365:facts.exclusions[OCBC general rewards exclusion MCCs (insurance 6300, utilities 4900, money transfer 4829, etc.)]": {
   "sha256": "cc02f98b51e5d1779f89f3d59558e94e5c834e0bbdffcb46395fda94b5a0483b",
+  "url": "https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/ocbc-cards-rewards-transaction-exclusion-list.pdf"
+ },
+ "ocbc-365:facts.exclusions[hospitals, education, charities, membership organisations, government services and fines]": {
+  "sha256": "038dca3c1948bdd37be9711d1326177d7523cfeffc6b7c431e0ced38b1c4be93",
   "url": "https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/ocbc-cards-rewards-transaction-exclusion-list.pdf"
  },
  "ocbc-365:facts.fees.annual_fee_sgd": {
@@ -652,8 +792,8 @@
   "url": "https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/ocbc-90degree-n-card-faqs.pdf"
  },
  "ocbc-90n-visa:facts.conversion.ratio": {
-  "sha256": "67416ea1951f65befcee761a053efc6a8f47101136f73e01dd4dde0ae2ed0e37",
-  "url": "https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/ocbc-90degree-n-card-faqs.pdf"
+  "sha256": "013748829518f6ae579f0ddc3ddf4f016b768ac9c0e6eca32a05f38c2cd0c141",
+  "url": "https://www.ocbc.com/personal-banking/cards/90-degrees-travel-credit-card"
  },
  "ocbc-90n-visa:facts.earn[local].cap": {
   "sha256": "29064aba2caf6a23737203997177048a13a6e4ee2ccedc82f996636c93f488b5",
@@ -675,6 +815,18 @@
   "sha256": "a311ff479f1346d2060dcdd7557c0a22fe1e3a3848d9e94cb369143671038d54",
   "url": "https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/ocbc-cards-rewards-transaction-exclusion-list.pdf"
  },
+ "ocbc-90n-visa:facts.exclusions[foreign currency and stored value, brokers, insurance, rentals, wallet top-ups, parking, betting]": {
+  "sha256": "6205b24ed70c6e66940fd573d42390d1b1a9fc83967c914ad1bd52deed1105df",
+  "url": "https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/ocbc-cards-rewards-transaction-exclusion-list.pdf"
+ },
+ "ocbc-90n-visa:facts.exclusions[hospitals, education, charities, membership organisations, government services and fines]": {
+  "sha256": "038dca3c1948bdd37be9711d1326177d7523cfeffc6b7c431e0ced38b1c4be93",
+  "url": "https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/ocbc-cards-rewards-transaction-exclusion-list.pdf"
+ },
+ "ocbc-90n-visa:facts.exclusions[public transport and buses, except the listed taxi and ride-hail operators]": {
+  "sha256": "95bc56010e4292769bf3641fbdbe2655d46758be47f7b6b2e5971b28f44fdd2b",
+  "url": "https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/ocbc-cards-rewards-transaction-exclusion-list.pdf"
+ },
  "ocbc-90n-visa:facts.fees.annual_fee_sgd": {
   "sha256": "9389cfbe1112b45ce27f28d4163625f0fafe763a0304ad8731af2fec2a1f4449",
   "url": "https://www.ocbc.com/personal-banking/cards/90-degrees-travel-credit-card.page"
@@ -691,6 +843,14 @@
   "sha256": "4a11f76e65f25e54a7777cc2d92fb391341a62ac57d487c83023a42ab88baa1e",
   "url": "https://www.ocbc.com/personal-banking/cards/90-degrees-travel-credit-card.page"
  },
+ "ocbc-rewards:facts.earn[other].cap": {
+  "sha256": "17ac7251fe396f9df38c21fe8b3df3fc38efad0850ce385ce7c493ca44b1c72c",
+  "url": "https://www.ocbc.com/personal-banking/cards/rewards-card"
+ },
+ "ocbc-rewards:facts.earn[other].rate": {
+  "sha256": "3d37bede7bb164f49d1a698a1a0f0234e7f74b94d9b6c77469e7f6b8e2f84323",
+  "url": "https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/tnc-ocbc-rewards-card-and-titanium-rewards-creditcard-programme-wef-1nov23.pdf"
+ },
  "ocbc-rewards:facts.earn[promo_watsons_lazada_shopee_taobao_tiktok].rate": {
   "sha256": "24d1d5250749dca4f6a8221df408e2c8e6240eaae45b6d86d95d72117da5e22e",
   "url": "https://www.ocbc.com/personal-banking/cards/rewards-card"
@@ -705,6 +865,10 @@
  },
  "ocbc-rewards:facts.exclusions[OCBC general rewards exclusion MCCs (insurance 6300, utilities 4900, money transfer 4829, etc.)]": {
   "sha256": "cc02f98b51e5d1779f89f3d59558e94e5c834e0bbdffcb46395fda94b5a0483b",
+  "url": "https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/ocbc-cards-rewards-transaction-exclusion-list.pdf"
+ },
+ "ocbc-rewards:facts.exclusions[hospitals, education, charities, membership organisations, government services and fines]": {
+  "sha256": "038dca3c1948bdd37be9711d1326177d7523cfeffc6b7c431e0ced38b1c4be93",
   "url": "https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/ocbc-cards-rewards-transaction-exclusion-list.pdf"
  },
  "ocbc-rewards:facts.fees.annual_fee_sgd": {
@@ -794,6 +958,22 @@
  "trust-freedom:facts.conversion.ratio": {
   "sha256": "a5b25049b5898db5635732e7fdb4f4e9bc11fd452bdcf6d067fe7b8ae394ea06",
   "url": "https://trustbank.sg/legal/trust-miles-redemption-terms-and-conditions/"
+ },
+ "trust-freedom:facts.earn[stockback_mode_foreign].cap": {
+  "sha256": "3d7c7b4a547687770964e471dd5210bc8aae0b05418745807965c73dd0810717",
+  "url": "https://trustbank.sg/freedom-credit-card/"
+ },
+ "trust-freedom:facts.earn[stockback_mode_foreign].rate": {
+  "sha256": "a440b5a1b67f671e105671a1938580ae6dbb25a693a13b696b4af5d8d88850ee",
+  "url": "https://trustbank.sg/freedom-credit-card/"
+ },
+ "trust-freedom:facts.earn[stockback_mode_local].cap": {
+  "sha256": "3d7c7b4a547687770964e471dd5210bc8aae0b05418745807965c73dd0810717",
+  "url": "https://trustbank.sg/freedom-credit-card/"
+ },
+ "trust-freedom:facts.earn[stockback_mode_local].rate": {
+  "sha256": "a440b5a1b67f671e105671a1938580ae6dbb25a693a13b696b4af5d8d88850ee",
+  "url": "https://trustbank.sg/freedom-credit-card/"
  },
  "trust-freedom:facts.earn[stockback_mode_local_and_foreign].cap": {
   "sha256": "3d7c7b4a547687770964e471dd5210bc8aae0b05418745807965c73dd0810717",
