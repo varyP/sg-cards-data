@@ -13,11 +13,15 @@ import json
 import os
 import re
 import subprocess
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from urllib.parse import urlparse
 
 import yaml
+
+_YAML_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 
 ROOT = Path(__file__).resolve().parent.parent
 CARDS_DIR = ROOT / "data" / "cards"
@@ -35,11 +39,12 @@ _TRANS = str.maketrans({
     "\u00a0": " ", "\u2019": "'", "\u2018": "'", "\u201c": '"', "\u201d": '"',
     "\u2013": "-", "\u2014": "-", "\u200b": "", "\u00ad": "",
 })
+_WS_RE = re.compile(r"\s+")
 
 
 def norm(text: str) -> str:
     """Canonical normalisation used for quotes AND fetched text. Keep in sync."""
-    return re.sub(r"\s+", " ", (text or "").translate(_TRANS)).strip()
+    return _WS_RE.sub(" ", (text or "").translate(_TRANS)).strip()
 
 
 def today() -> dt.date:
@@ -61,14 +66,38 @@ class FetchError(Exception):
 
 
 _last_hit: dict[str, float] = {}
+_host_locks: dict[str, threading.Lock] = {}
+_host_locks_guard = threading.Lock()
+_thread_local = threading.local()
+
+
+def _host_lock(host: str) -> threading.Lock:
+    with _host_locks_guard:
+        lock = _host_locks.get(host)
+        if lock is None:
+            lock = threading.Lock()
+            _host_locks[host] = lock
+        return lock
+
+
+def _http_session():
+    session = getattr(_thread_local, "session", None)
+    if session is None:
+        import requests
+
+        session = requests.Session()
+        session.headers.update({"User-Agent": UA, "Accept-Language": "en-SG,en;q=0.9"})
+        _thread_local.session = session
+    return session
 
 
 def _polite_wait(url: str, delay: float) -> None:
     host = urlparse(url).netloc
-    wait = _last_hit.get(host, 0) + delay - time.time()
-    if wait > 0:
-        time.sleep(wait)
-    _last_hit[host] = time.time()
+    with _host_lock(host):
+        wait = _last_hit.get(host, 0) + delay - time.time()
+        if wait > 0:
+            time.sleep(wait)
+        _last_hit[host] = time.time()
 
 
 def html_to_text(html: bytes | str) -> str:
@@ -112,9 +141,7 @@ def fetch_text(url: str, method: str = "static", delay: float = 3.0, cache_dir: 
                 raise FetchError(f"headless fetch failed rc={proc.returncode} bytes={len(proc.stdout)}")
             text = html_to_text(proc.stdout)
         else:
-            import requests
-
-            r = requests.get(url, headers={"User-Agent": UA, "Accept-Language": "en-SG,en;q=0.9"}, timeout=45)
+            r = _http_session().get(url, timeout=45)
             if r.status_code != 200:
                 raise FetchError(f"HTTP {r.status_code}")
             ctype = r.headers.get("content-type", "")
@@ -134,6 +161,37 @@ def fetch_text(url: str, method: str = "static", delay: float = 3.0, cache_dir: 
     return text
 
 
+def fetch_urls_concurrent(
+    url_methods: dict[str, str],
+    cache_dir: str | None = None,
+    delay: float = 3.0,
+    max_workers: int = 6,
+) -> tuple[dict[str, str], dict[str, str]]:
+    """Fetch unique URLs concurrently across distinct hosts while enforcing per-host politeness."""
+    text_by_url: dict[str, str] = {}
+    failures: dict[str, str] = {}
+    if not url_methods:
+        return text_by_url, failures
+    workers = max(1, min(max_workers, len(url_methods)))
+
+    def _one(item: tuple[str, str]) -> tuple[str, str | None, str | None]:
+        url, method = item
+        try:
+            return url, fetch_text(url, method=method, delay=delay, cache_dir=cache_dir), None
+        except FetchError as e:
+            return url, None, str(e)
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futs = [pool.submit(_one, item) for item in url_methods.items()]
+        for fut in as_completed(futs):
+            url, text, err = fut.result()
+            if err is not None:
+                failures[url] = err
+            else:
+                text_by_url[url] = text or ""
+    return text_by_url, failures
+
+
 def section_fingerprint(text: str, quote: str, radius: int = 400) -> str | None:
     """sha256 of the normalised window around the quote (the 'section')."""
     q = norm(quote)
@@ -148,7 +206,7 @@ def section_fingerprint(text: str, quote: str, radius: int = 400) -> str | None:
 # ---------------------------------------------------------------- data model
 def load_yaml(path: Path):
     with open(path) as f:
-        return yaml.safe_load(f)
+        return yaml.load(f, Loader=_YAML_LOADER)
 
 
 CARD_HEADER = "# Information only, not financial advice. Every fact cites its source; check the issuer T&C.\n"
