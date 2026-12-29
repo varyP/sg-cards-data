@@ -105,6 +105,44 @@ class TestValidatorRejects(unittest.TestCase):
         _, res = run_validate(self._mutated(lambda d: m(d, "4511")))
         self.assertFalse(any("bonus MCCs" in e for e in res["errors"]), res["errors"])
 
+    def _posb_errors(self, mutate):
+        d = Path(tempfile.mkdtemp())
+        doc = load_yaml(ROOT / "data/cards/posb-everyday.yaml")
+        mutate({row["category"]: row for row in doc["facts"]["earn"]}, doc)
+        (d / "posb-everyday.yaml").write_text(yaml.safe_dump(doc, sort_keys=False, allow_unicode=True))
+        return run_validate(d)[1]["errors"]
+
+    def test_counts_for_as_recorded_passes(self):
+        self.assertEqual(self._posb_errors(lambda rows, doc: None), [])
+
+    def test_counts_for_mistakes_fail(self):
+        def entry(category, i=0):
+            return lambda rows: rows[category]["counts_for"][i]
+        cases = {
+            "shops not in the quote: ['Esso']": lambda r, d: entry("fuel_spc")(r)["shops"].append("Esso"),
+            "MCCs not in the quote: ['5411']": lambda r, d: entry("dining")(r)["mccs"].append("5411"),
+            "shop spc is already in earn[fuel_spc]": lambda r, d: r["all_spend_base"].update(
+                counts_for=[{"shops": ["SPC"], **{k: r["fuel_spc"]["rate"][k] for k in ("source_url", "quote", "source_type", "last_verified")}}]),
+            "everything_else is already in earn[fuel_spc]": lambda r, d: r["fuel_spc"].update(counts_for=[{"everything_else": True}]),
+            "everything_else can't be combined with paid_by": lambda r, d: entry("all_spend_base")(r).update(paid_by="online"),
+            "earn rows without counts_for: sheng_siong": lambda r, d: r["sheng_siong"].pop("counts_for"),
+            "'note' is a dependency of 'basis'": lambda r, d: entry("simplygo")(r).pop("note"),
+            "'last_verified' is a dependency of 'quote'": lambda r, d: entry("simplygo")(r).pop("last_verified"),
+            "'takeaway' is not one of": lambda r, d: entry("dining")(r)["categories"].append("takeaway"),
+            "last_verified 2999-01-01 is in the future": lambda r, d: entry("dining")(r).update(last_verified="2999-01-01"),
+            "statement names not in the quote: ['GOJEK']": lambda r, d: d["facts"]["exclusions"][-1]["statement_names"].append("GOJEK"),
+        }
+        for message, mutate in cases.items():
+            with self.subTest(message):
+                errors = self._posb_errors(mutate)
+                self.assertTrue(any(message in e for e in errors), errors)
+
+    def test_reverify_checks_counts_for_quotes(self):
+        from reverify import provenance_targets
+        keys = [k for k, _ in provenance_targets(load_yaml(ROOT / "data/cards/posb-everyday.yaml"))]
+        self.assertIn("facts.earn[dining].counts_for[0]", keys)
+        self.assertEqual(len(keys), len(set(keys)))
+
     def test_expired_pending_change_fails(self):
         def m(doc):
             pc = copy.deepcopy(load_yaml(ROOT / "data/cards/trust-freedom.yaml")["pending_changes"][0])

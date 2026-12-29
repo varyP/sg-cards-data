@@ -43,7 +43,8 @@
               "description": {"type": "string"},
               "rate": {"$ref": "#/$defs/fact"},
               "cap": {"$ref": "#/$defs/fact"},
-              "min_spend": {"$ref": "#/$defs/fact"}
+              "min_spend": {"$ref": "#/$defs/fact"},
+              "counts_for": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/counts_for"}}
             }
           }
         },
@@ -53,7 +54,8 @@
             "allOf": [{"$ref": "#/$defs/fact"}],
             "properties": {
               "category": {"type": "string"},
-              "mccs": {"type": "array", "items": {"type": "string", "pattern": "^[0-9]{4}(-[0-9]{4})?$"}}
+              "mccs": {"$ref": "#/$defs/mccs"},
+              "statement_names": {"$ref": "#/$defs/names"}
             }
           }
         },
@@ -93,6 +95,44 @@
     "notes": {"type": "array", "items": {"type": "string"}}
   },
   "$defs": {
+    "mccs": {"type": "array", "items": {"type": "string", "pattern": "^[0-9]{4}(-[0-9]{4})?$"}},
+    "names": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 2}},
+    "purchase_category": {"enum": ["dining", "fast_food", "food_delivery", "groceries", "petrol", "shopping", "taxi", "ride_hailing", "public_transport", "travel", "airlines", "top_ups"]},
+    "counts_for": {
+      "description": "One kind of purchase an earn row pays for. Every condition given must hold; a row's entries are alternatives. AGENTS.md says how to fill it in.",
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "everything_else": {"const": true},
+        "shops": {"$ref": "#/$defs/names"},
+        "categories": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/purchase_category"}},
+        "mccs": {"$ref": "#/$defs/mccs", "minItems": 1},
+        "currencies": {
+          "description": "Left out: Singapore dollars only.",
+          "oneOf": [
+            {"enum": ["any", "foreign"]},
+            {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^[A-Z]{3}$"}}
+          ]
+        },
+        "paid_by": {"enum": ["in_store", "online", "contactless"]},
+        "except": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/purchase_category"}},
+        "basis": {"description": "Left out: the issuer says so. our_reading: we worked it out, and `note` says how.", "enum": ["our_reading"]},
+        "note": {"type": "string", "minLength": 5},
+        "source_url": {"$ref": "#/$defs/url"},
+        "quote": {"$ref": "#/$defs/quote"},
+        "source_type": {"const": "issuer"},
+        "last_verified": {"$ref": "#/$defs/date"}
+      },
+      "anyOf": [{"required": ["everything_else"]}, {"required": ["shops"]}, {"required": ["categories"]}, {"required": ["mccs"]}, {"required": ["currencies"]}, {"required": ["paid_by"]}],
+      "dependentRequired": {
+        "basis": ["note"],
+        "quote": ["source_url", "source_type", "last_verified"],
+        "source_url": ["quote"],
+        "source_type": ["quote"],
+        "last_verified": ["quote"]
+      }
+    },
     "url": {"type": "string", "pattern": "^https://"},
     "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
     "quote": {"type": "string", "minLength": 8, "maxLength": 600},
@@ -118,7 +158,8 @@
             "effective_date": {"$ref": "#/$defs/date"},
             "effective_to": {"$ref": "#/$defs/date"},
             "category": {"type": "string"},
-            "mccs": {"type": "array"}
+            "mccs": {"type": "array"},
+            "statement_names": {"type": "array"}
           },
           "additionalProperties": false
         },
