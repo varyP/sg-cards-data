@@ -15,6 +15,10 @@ facts:
     quote: Minimum income S$120,000 p.a.
     source_type: issuer
     last_verified: 2026-12-21
+  min_income_foreigner_sgd:
+    value: null
+    null_reason: Page gives one figure, S$120,000 p.a., without saying who it applies to.
+    source_url_to_check: https://www.dbs.com.sg/i-bank/cards/credit-cards/dbs-vantage-visa-infinite-card
   fees:
     annual_fee_sgd:
       value: 599.5

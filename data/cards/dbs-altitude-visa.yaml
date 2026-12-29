@@ -16,6 +16,13 @@ facts:
     quote: 'Minimum income Singaporeans/PR: S$30,000 p.a. (≤55 years old) or S$15,000 p.a. (56 years and above) Foreigners: S$45,000 p.a.'
     source_type: issuer
     last_verified: 2026-12-15
+  min_income_foreigner_sgd:
+    value: 45000
+    unit: sgd_per_year
+    source_url: https://www.dbs.com.sg/i-bank/cards/credit-cards/dbs-altitude-cards
+    quote: 'Foreigners: S$45,000 p.a.'
+    source_type: issuer
+    last_verified: 2026-12-29
   fees:
     annual_fee_sgd:
       value: 196.2

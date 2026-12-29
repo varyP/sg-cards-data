@@ -16,6 +16,10 @@ facts:
     quote: S$80,000 p.a.
     source_type: issuer
     last_verified: 2026-12-24
+  min_income_foreigner_sgd:
+    value: null
+    null_reason: The World card's section gives one figure, S$80,000 p.a., without saying who it applies to. The S$45,000 for foreigners on the same page is for the DBS Woman's Card.
+    source_url_to_check: https://www.dbs.com.sg/i-bank/cards/credit-cards/dbs-woman-mastercard-card
   fees:
     annual_fee_sgd:
       value: 196.2

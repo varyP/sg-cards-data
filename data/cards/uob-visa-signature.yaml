@@ -16,6 +16,13 @@ facts:
     quote: 'Minimum Income: Singaporeans/PR: S$30,000 p.a. (55 years old and below)'
     source_type: issuer
     last_verified: 2026-12-21
+  min_income_foreigner_sgd:
+    value: 40000
+    unit: sgd_per_year
+    source_url: https://www.uob.com.sg/personal/cards/rewards/visa-signature-card.page
+    quote: Foreigners S$40,000 p.a.
+    source_type: issuer
+    last_verified: 2026-12-29
   fees:
     annual_fee_sgd:
       value: 218

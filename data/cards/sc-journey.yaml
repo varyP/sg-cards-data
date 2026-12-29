@@ -9,8 +9,21 @@ status: active
 product_url: https://www.sc.com/sg/credit-cards/journey-credit-card/
 facts:
   min_income_sgd:
-    value: null
-    null_reason: Not on the fetched landing page; T&C PDF on av.sc.com is robots-disallowed. Manual queue.
+    value: 30000
+    unit: sgd_per_year
+    applies_to: Singapore Citizens/PR
+    source_url: https://www.sc.com/sg/credit-cards/journey-credit-card/
+    quote: 'Minimum Annual Income: S$30,000'
+    source_type: issuer
+    last_verified: 2026-12-29
+  min_income_foreigner_sgd:
+    value: 90000
+    unit: sgd_per_year
+    applies_to: Foreigners holding a Singapore Employment Pass
+    source_url: https://www.sc.com/sg/credit-cards/journey-credit-card/
+    quote: 'Minimum Annual Income: S$90,000 Must hold a Singapore Employment Pass'
+    source_type: issuer
+    last_verified: 2026-12-29
   fees:
     annual_fee_sgd:
       value: null

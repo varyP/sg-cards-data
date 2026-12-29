@@ -9,8 +9,21 @@ status: active
 product_url: https://trustbank.sg/freedom-credit-card/
 facts:
   min_income_sgd:
-    value: null
-    null_reason: Not extracted from KFS/product page.
+    value: 30000
+    unit: sgd_per_year
+    applies_to: Singapore Citizens/PR aged 21 to 55 (S$15,000 if above 55)
+    source_url: https://trustbank.sg/faqs/credit-card/
+    quote: Have an annual income of S$30,000 if Singaporean citizen or permanent resident
+    source_type: issuer
+    last_verified: 2026-12-29
+  min_income_foreigner_sgd:
+    value: 60000
+    unit: sgd_per_year
+    applies_to: Foreigners with a valid work pass
+    source_url: https://trustbank.sg/faqs/credit-card/
+    quote: Have an annual income of S$60,000 if foreigner with a valid work pass
+    source_type: issuer
+    last_verified: 2026-12-29
   fees:
     annual_fee_sgd:
       value: 0
