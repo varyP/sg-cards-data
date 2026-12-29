@@ -29,6 +29,12 @@
 - Merchant-only rates (Sheng Siong, SPC, POPULAR, Pet Lovers Centre, six online shops) have their own rows, so a site rule must not apply them to a whole category.
 - Dining and online food delivery share one Daily$20 cap, and their cap notes say so in the wording the site reads as one shared cap.
 
+## 2026-12-29: POSB Everyday exclusion MCCs, quote and cap note (data)
+- Table 1 MCCs 5047, 5199, 6051, 6211 and 7995 now sit in exclusion `mccs` rows, with quotes from the Cash Rebates Programme T&C. They were only in a note.
+- The online food delivery rate quote now reads `9.7% bonus cash rebates`, matching the T&C.
+- The online shopping cap note now says it is unclear from the T&C whether the online shops and POPULAR share one cap.
+- No rate, cap, minimum spend or date changed.
+
 ## 2026-12-28: HSBC Revolution bonus MCC list (data)
 - Recorded the 51 MCCs and MCC ranges that earn the contactless and online bonus, quoted from the FAQ on HSBC's product page.
   The earlier null said the list was only in a PDF scripts may not fetch; the same list is on the page itself.
