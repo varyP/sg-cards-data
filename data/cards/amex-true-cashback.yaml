@@ -11,6 +11,10 @@ facts:
   min_income_sgd:
     value: null
     null_reason: Page says only 'regulatory minimum income requirement'.
+  min_income_foreigner_sgd:
+    value: null
+    null_reason: Page says only 'regulatory minimum income requirement'.
+    source_url_to_check: https://www.americanexpress.com/sg/credit-cards/true-cashback-card/
   fees:
     annual_fee_sgd:
       value: 174.4

@@ -15,6 +15,14 @@ facts:
     quote: 'Minimum annual income: S$30,000'
     source_type: issuer
     last_verified: 2026-12-28
+  min_income_foreigner_sgd:
+    value: 90000
+    unit: sgd_per_year
+    applies_to: Foreigners holding a Singapore Employment Pass
+    source_url: https://www.sc.com/sg/credit-cards/smart-credit-card/
+    quote: 'Minimum annual income: S$90,000 Must hold a Singapore Employment Pass'
+    source_type: issuer
+    last_verified: 2026-12-29
   fees:
     annual_fee_sgd:
       value: 91
