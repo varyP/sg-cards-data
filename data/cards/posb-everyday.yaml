@@ -1,0 +1,404 @@
+# Information only, not financial advice. Every fact cites its source; check the issuer T&C.
+schema_version: 1
+id: posb-everyday
+issuer: DBS
+name: POSB Everyday Card
+type: cashback
+network: Mastercard
+status: active
+product_url: https://www.posb.com.sg/personal/cards/credit-cards/posb-everyday-card
+facts:
+  min_income_sgd:
+    value: 30000
+    unit: sgd_per_year
+    applies_to: Singapore Citizens/PR aged 55 and below (S$15,000 if 56+; foreigners S$45,000)
+    source_url: https://www.posb.com.sg/personal/cards/credit-cards/posb-everyday-card
+    quote: 'Minimum income Singaporeans/PR: S$30,000 p.a. (≤ 55 years old) or S$15,000 p.a. (56 years and above) Foreigners: S$45,000 p.a.'
+    source_type: issuer
+    last_verified: 2026-12-29
+  min_income_foreigner_sgd:
+    value: 45000
+    unit: sgd_per_year
+    source_url: https://www.posb.com.sg/personal/cards/credit-cards/posb-everyday-card
+    quote: 'Foreigners: S$45,000 p.a.'
+    source_type: issuer
+    last_verified: 2026-12-29
+  fees:
+    annual_fee_sgd:
+      value: 196.2
+      unit: sgd_incl_gst
+      source_url: https://www.posb.com.sg/personal/cards/credit-cards/posb-everyday-card
+      quote: 'Principal Card: S$196.20'
+      source_type: issuer
+      last_verified: 2026-12-29
+    first_year_waiver:
+      value: waived_1_year
+      source_url: https://www.posb.com.sg/personal/cards/credit-cards/posb-everyday-card
+      quote: 'Annual fee waiver 1 year'
+      source_type: issuer
+      last_verified: 2026-12-29
+    spend_based_waiver:
+      value: null
+      null_reason: No spend-based waiver stated.
+    fx_fee_pct:
+      value: 3.25
+      unit: pct_of_converted_amount
+      note: 'DBS Credit Card Agreement clause 9.1.5 (last updated 30 June 2026).'
+      source_url: https://www.dbs.com.sg/iwov-resources/pdf/cards/dbs-agreement-2019.pdf
+      quote: 'Total administrative fee 3.25%, on top of the prevailing foreign exchange rate determined by respective card associations'
+      source_type: issuer
+      last_verified: 2026-12-29
+  earn:
+  - category: online_food_delivery
+    rate:
+      value: 9.7
+      unit: pct_cashback_bonus
+      note: 'On top of the 0.3% base = 10% total. Foodpanda and GrabFood only, MCCs 5811 to 5814. The Daily$20 cap is shared with dining (page: "Bonus cash rebates are capped at Daily$20 per calendar month").'
+      source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+      quote: 'Online food delivery 9.7% bonus rebates'
+      source_type: issuer
+      last_verified: 2026-12-29
+    cap:
+      value: 20
+      unit: sgd_cashback
+      period: calendar_month
+      note: 'Daily$20 cap shared across dining and online food delivery; Daily$1 converts to S$1.'
+      source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+      quote: 'Online food delivery 9.7% bonus rebates Offline dining 4.7% bonus cash rebates Crediting Date Minimum Spend Requirement Monthly Cap on Cash Rebates cash Upon successful sales settlement No Min. Spend No Cap cash Within 60 days of the end of each calendar month Min. S$800 Qualified Spend Daily$20'
+      source_type: issuer
+      last_verified: 2026-12-29
+    min_spend:
+      value: 800
+      unit: sgd_per_month
+      period: calendar_month
+      note: 'Retail transactions posted in the calendar month; exclusions in T&C Tables 1 and 2.'
+      source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+      quote: 'Online food delivery 9.7% bonus rebates Offline dining 4.7% bonus cash rebates Crediting Date Minimum Spend Requirement Monthly Cap on Cash Rebates cash Upon successful sales settlement No Min. Spend No Cap cash Within 60 days of the end of each calendar month Min. S$800 Qualified Spend Daily$20'
+      source_type: issuer
+      last_verified: 2026-12-29
+  - category: dining
+    rate:
+      value: 4.7
+      unit: pct_cashback_bonus
+      note: 'On top of the 0.3% base = 5% total. MCCs 5811, 5812 and 5813, so fast food (5814) is left out. The Daily$20 cap is shared with online food delivery.'
+      source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+      quote: 'Offline dining 4.7% bonus cash rebates'
+      source_type: issuer
+      last_verified: 2026-12-29
+    cap:
+      value: 20
+      unit: sgd_cashback
+      period: calendar_month
+      note: 'Daily$20 cap shared across dining and online food delivery; Daily$1 converts to S$1.'
+      source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+      quote: 'Online food delivery 9.7% bonus rebates Offline dining 4.7% bonus cash rebates Crediting Date Minimum Spend Requirement Monthly Cap on Cash Rebates cash Upon successful sales settlement No Min. Spend No Cap cash Within 60 days of the end of each calendar month Min. S$800 Qualified Spend Daily$20'
+      source_type: issuer
+      last_verified: 2026-12-29
+    min_spend:
+      value: 800
+      unit: sgd_per_month
+      period: calendar_month
+      note: 'Retail transactions posted in the calendar month; exclusions in T&C Tables 1 and 2.'
+      source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+      quote: 'Online food delivery 9.7% bonus rebates Offline dining 4.7% bonus cash rebates Crediting Date Minimum Spend Requirement Monthly Cap on Cash Rebates cash Upon successful sales settlement No Min. Spend No Cap cash Within 60 days of the end of each calendar month Min. S$800 Qualified Spend Daily$20'
+      source_type: issuer
+      last_verified: 2026-12-29
+  - category: simplygo
+    rate:
+      value: 9.7
+      unit: pct_cashback_bonus
+      note: 'On top of the 0.3% base = 10% total. Bus and train fares; SimplyGo top-ups are excluded.'
+      source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+      quote: 'SimplyGo 0.3% base cash rebates Upon successful sales settlement No Min. Spend No Cap 9.7% bonus cash rebates'
+      source_type: issuer
+      last_verified: 2026-12-29
+    cap:
+      value: 20
+      unit: sgd_cashback
+      period: calendar_month
+      note: 'Daily$20; Daily$1 converts to S$1.'
+      source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+      quote: 'SimplyGo 0.3% base cash rebates Upon successful sales settlement No Min. Spend No Cap 9.7% bonus cash rebates Within 60 days of the end of each calendar month Min. S$800 Qualified Spend Daily$20'
+      source_type: issuer
+      last_verified: 2026-12-29
+    min_spend:
+      value: 800
+      unit: sgd_per_month
+      period: calendar_month
+      note: 'Retail transactions posted in the calendar month; exclusions in T&C Tables 1 and 2.'
+      source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+      quote: 'SimplyGo 0.3% base cash rebates Upon successful sales settlement No Min. Spend No Cap 9.7% bonus cash rebates Within 60 days of the end of each calendar month Min. S$800 Qualified Spend Daily$20'
+      source_type: issuer
+      last_verified: 2026-12-29
+  - category: online_shopping_selected_merchants
+    rate:
+      value: 4.7
+      unit: pct_cashback_bonus
+      note: 'On top of the 0.3% base = 5% total. Only Amazon.sg, Lazada, Shopee, RedMart, Taobao and TikTok Shop.'
+      source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+      quote: '4.7% bonus cash rebates Within 60 days of the end of each calendar month Min. S$800 Qualified Spend Daily$20 Online shopping at Amazon.sg, Lazada, Shopee, RedMart, Taobao and TikTok Shop'
+      source_type: issuer
+      last_verified: 2026-12-29
+    cap:
+      value: 20
+      unit: sgd_cashback
+      period: calendar_month
+      note: 'Daily$20; Daily$1 converts to S$1.'
+      source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+      quote: '4.7% bonus cash rebates Within 60 days of the end of each calendar month Min. S$800 Qualified Spend Daily$20 Online shopping at Amazon.sg, Lazada, Shopee, RedMart, Taobao and TikTok Shop'
+      source_type: issuer
+      last_verified: 2026-12-29
+    min_spend:
+      value: 800
+      unit: sgd_per_month
+      period: calendar_month
+      note: 'Retail transactions posted in the calendar month; exclusions in T&C Tables 1 and 2.'
+      source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+      quote: '4.7% bonus cash rebates Within 60 days of the end of each calendar month Min. S$800 Qualified Spend Daily$20 Online shopping at Amazon.sg, Lazada, Shopee, RedMart, Taobao and TikTok Shop'
+      source_type: issuer
+      last_verified: 2026-12-29
+  - category: popular_bookstore
+    rate:
+      value: 4.7
+      unit: pct_cashback_bonus
+      note: 'On top of the 0.3% base = 5% total. POPULAR only. The T&C lists its Daily$20 beside this row and doesn''t say if it is shared with online shopping.'
+      source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+      quote: 'Popular 0.3% base cash rebates Upon successful sales settlement No Min. Spend No Cap 4.7% bonus cash rebates Within 60 days of the end of each calendar month Min. S$800 Qualified Spend Daily$20'
+      source_type: issuer
+      last_verified: 2026-12-29
+    cap:
+      value: 20
+      unit: sgd_cashback
+      period: calendar_month
+      note: 'Daily$20; Daily$1 converts to S$1.'
+      source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+      quote: 'Popular 0.3% base cash rebates Upon successful sales settlement No Min. Spend No Cap 4.7% bonus cash rebates Within 60 days of the end of each calendar month Min. S$800 Qualified Spend Daily$20'
+      source_type: issuer
+      last_verified: 2026-12-29
+    min_spend:
+      value: 800
+      unit: sgd_per_month
+      period: calendar_month
+      note: 'Retail transactions posted in the calendar month; exclusions in T&C Tables 1 and 2.'
+      source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+      quote: 'Popular 0.3% base cash rebates Upon successful sales settlement No Min. Spend No Cap 4.7% bonus cash rebates Within 60 days of the end of each calendar month Min. S$800 Qualified Spend Daily$20'
+      source_type: issuer
+      last_verified: 2026-12-29
+  - category: in_store_overseas_myr
+    rate:
+      value: 9.7
+      unit: pct_cashback_bonus
+      note: 'On top of the 0.3% base = 10% total, except dining, which is 5% here plus 5% under dining.'
+      source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+      quote: 'Other in-store spend in Malaysian Ringgit 9.7% bonus cash rebates Within 90 days of the end of each calendar month Min. S$800 Qualified Spend'
+      source_type: issuer
+      last_verified: 2026-12-29
+    cap:
+      value: 20
+      unit: sgd_cashback
+      period: calendar_month
+      note: 'Daily$20; Daily$1 converts to S$1.'
+      source_url: https://www.posb.com.sg/personal/cards/credit-cards/posb-everyday-card
+      quote: 'There is a Daily$20 cap per calendar month for in-store spend in Malaysian Ringgit.'
+      source_type: issuer
+      last_verified: 2026-12-29
+    min_spend:
+      value: 800
+      unit: sgd_per_month
+      period: calendar_month
+      note: 'Retail transactions posted in the calendar month; exclusions in T&C Tables 1 and 2.'
+      source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+      quote: 'Other in-store spend in Malaysian Ringgit 9.7% bonus cash rebates Within 90 days of the end of each calendar month Min. S$800 Qualified Spend'
+      source_type: issuer
+      last_verified: 2026-12-29
+  - category: sheng_siong
+    rate:
+      value: 5
+      unit: pct_cashback
+      note: 'Sheng Siong only. Other supermarkets earn the base rate.'
+      source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+      quote: 'Sheng Siong 5% cash rebates Upfront crediting* No Min. Spend Daily$20'
+      source_type: issuer
+      last_verified: 2026-12-29
+    cap:
+      value: 20
+      unit: sgd_cashback
+      period: calendar_month
+      note: 'Daily$20; Daily$1 converts to S$1.'
+      source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+      quote: 'Sheng Siong 5% cash rebates Upfront crediting* No Min. Spend Daily$20'
+      source_type: issuer
+      last_verified: 2026-12-29
+    min_spend:
+      value: none
+      source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+      quote: 'Sheng Siong 5% cash rebates Upfront crediting* No Min. Spend Daily$20'
+      source_type: issuer
+      last_verified: 2026-12-29
+  - category: fuel_spc
+    rate:
+      value: 6
+      unit: pct_cashback
+      note: 'SPC only, on the final charge after station discounts. Other petrol stations earn the base rate.'
+      source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+      quote: 'SPC 6% cash rebates a Upfront crediting No Min. Spend No Cap'
+      source_type: issuer
+      last_verified: 2026-12-29
+    cap:
+      value: none
+      source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+      quote: 'SPC 6% cash rebates a Upfront crediting No Min. Spend No Cap'
+      source_type: issuer
+      last_verified: 2026-12-29
+    min_spend:
+      value: none
+      source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+      quote: 'SPC 6% cash rebates a Upfront crediting No Min. Spend No Cap'
+      source_type: issuer
+      last_verified: 2026-12-29
+  - category: pet_lovers_centre
+    rate:
+      value: 3
+      unit: pct_cashback
+      note: 'Listed Pet Lovers Centre outlets; excludes services, online, live animals and vouchers.'
+      source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+      quote: 'Pet Lovers Centre 3% cash rebatesa Upfront crediting Min. S$15 Spend on regular-priced items No Cap'
+      source_type: issuer
+      last_verified: 2026-12-29
+    cap:
+      value: none
+      source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+      quote: 'Pet Lovers Centre 3% cash rebatesa Upfront crediting Min. S$15 Spend on regular-priced items No Cap'
+      source_type: issuer
+      last_verified: 2026-12-29
+    min_spend:
+      value: 15
+      unit: sgd_per_transaction
+      note: 'S$15 per purchase, on regular-priced items.'
+      source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+      quote: 'Pet Lovers Centre 3% cash rebatesa Upfront crediting Min. S$15 Spend on regular-priced items No Cap'
+      source_type: issuer
+      last_verified: 2026-12-29
+  - category: all_spend_base
+    rate:
+      value: 0.3
+      unit: pct_cashback
+      source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+      quote: 'All other eligible spend will be awarded 0.3% cash rebates with no Minimum Spend Requirement and no monthly cap.'
+      source_type: issuer
+      last_verified: 2026-12-29
+    cap:
+      value: none
+      source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+      quote: 'All other eligible spend will be awarded 0.3% cash rebates with no Minimum Spend Requirement and no monthly cap.'
+      source_type: issuer
+      last_verified: 2026-12-29
+    min_spend:
+      value: none
+      source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+      quote: 'All other eligible spend will be awarded 0.3% cash rebates with no Minimum Spend Requirement and no monthly cap.'
+      source_type: issuer
+      last_verified: 2026-12-29
+  overseas_processed_sgd_fee_pct:
+    value: 1
+    unit: pct
+    applies_to: SGD transactions processed outside Singapore
+    note: 'DBS Credit Card Agreement clause 9.3, last updated 30 June 2026.'
+    source_url: https://www.dbs.com.sg/iwov-resources/pdf/cards/dbs-agreement-2019.pdf
+    quote: 'All card transactions processed outside Singapore but charged in Singapore dollar (i.e. without any currency conversion) (including refunds and reversals) will be subject to an administrative fee of 1% by Visa or MasterCard, which shall be payable by you and debited from your Card account.'
+    source_type: issuer
+    last_verified: 2026-12-29
+  exclusions:
+  - category: tolls, money transfer, utilities
+    value: no_rewards
+    mccs:
+    - '4784'
+    - '4829'
+    - '4900'
+    source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+    quote: '4784 Toll and Bridge Fees 4829 Money Transfer 4900 Utilities – Electric, Gas, Water, Sanitary'
+    source_type: issuer
+    last_verified: 2026-12-29
+  - category: direct-marketing insurance, tobacco, quasi-cash
+    value: no_rewards
+    mccs:
+    - '5960'
+    - '5993'
+    - '6010'
+    - '6011'
+    - '6012'
+    - '6050'
+    source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+    quote: '5960 Direct Marketing – Insurance Services* 5993 Cigar Stores and Stands* 6010 Financial Institutions – Manual Cash Disbursements 6011 Financial Institutions – Automated Cash Disbursements 6012 Financial Institutions – Merchandise, Services and Debt Repayment 6050 Quasi Cash – Financial institutions, Merchandise, Services*'
+    source_type: issuer
+    last_verified: 2026-12-29
+  - category: insurance
+    value: no_rewards
+    mccs:
+    - '6300'
+    - '6381'
+    - '6399'
+    source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+    quote: '6300 Insurance Sales, Underwriting, and Premiums 6381 Insurance Premiums 6399 Insurance, Not Elsewhere Classified'
+    source_type: issuer
+    last_verified: 2026-12-29
+  - category: rentals, wallet top-ups, cleaning, parking
+    value: no_rewards
+    mccs:
+    - '6513'
+    - '6529'
+    - '6530'
+    - '6534'
+    - '6540'
+    - '7349'
+    - '7511'
+    - '7523'
+    source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+    quote: '6513 Real Estate Agents and Managers – Rentals* 6529 Quasi Cash – Remote Stored Value Load – Financial Institute* 6530 Quasi Cash – Remote Stored Value Load – Merchant* 6534 Quasi Cash – Money Transfer – Member Financial Institution* 6540 Non-Financial Institutions – Stored Value Card Purchase/Load 7349 Cleaning and Maintenance, Janitorial Services* 7511 Quasi Cash – Truck Stop Transactions* 7523 Parking Lots, Parking Meters and Garages'
+    source_type: issuer
+    last_verified: 2026-12-29
+  - category: hospitals, education
+    value: no_rewards
+    mccs:
+    - '8062'
+    - '8211'
+    - '8220'
+    - '8241'
+    - '8244'
+    - '8249'
+    - '8299'
+    source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+    quote: '8062 Hospitals 8211 Elementary and Secondary Schools 8220 Colleges, Universities, Professional Schools, and Junior Colleges 8241 Correspondence Schools 8244 Business and Secretarial Schools 8249 Vocational Schools and Trade Schools 8299 Schools and Educational Services (Not Elsewhere Classified)'
+    source_type: issuer
+    last_verified: 2026-12-29
+  - category: charity, membership, professional services, government
+    value: no_rewards
+    mccs:
+    - '8398'
+    - '8651'
+    - '8661'
+    - '8699'
+    - '8999'
+    - '9211'
+    - '9222'
+    - '9223'
+    - '9311'
+    - '9399'
+    - '9402'
+    - '9405'
+    source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
+    quote: '8398 Charitable and Social Service Organizations 8651 Political Organizations* 8661 Religious Organizations 8699 Membership Organizations – Not Elsewhere Classified* 8999 Professional Services (Not Elsewhere Classified)* 9211 Court Costs, Including Alimony and Child Support 9222 Fines 9223 Bail and Bond Payments 9311 Tax Payments 9399 Government Services (Not Elsewhere Classified) 9402 Postal Services – Government Only 9405 Intra-Government Purchases – Government Only'
+    source_type: issuer
+    last_verified: 2026-12-29
+    note: 'T&C Table 1 also lists 5047, 5199, 6051, 6211 and 7995.'
+  conversion:
+    ratio:
+      value: null
+      null_reason: 'Not extracted: cashback card. Daily$1 converts to S$1.'
+    fee_sgd:
+      value: null
+      null_reason: 'Not applicable: cashback card.'
+pending_changes: []
+notes:
+- 'Rates from the POSB Everyday Card Cash Rebates Programme T&C (updated 4 March 2026).'
+- 'Cash rebates are paid as Daily$, which convert at Daily$1 to S$1 and do not expire.'
