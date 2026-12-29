@@ -2,11 +2,11 @@
 
 ## 2026-12-29: add Citi Prestige, OCBC VOYAGE and Standard Chartered Beyond (data)
 - New cards `citi-prestige`, `ocbc-voyage` and `sc-beyond`, from each issuer's product page and T&Cs, checked 2026-12-29 (SGT).
-- Citi Prestige earn is recorded in ThankYou Points (3.25 local, 5 overseas), quoted from the product page, with conversion 25,000 points = 10,000 KrisFlyer miles. The annual fee is S$651.82 inclusive of GST; the Prestige Program T&C still says S$598 plus GST. First-year fee is not a standing waiver; the page offers a one-time waiver only as a Citigold Private Client Accredited Investor alternative.
+- Citi Prestige earn is recorded in ThankYou Points (3.25 local, 5 overseas), quoted from the product page, with conversion 25,000 points = 10,000 KrisFlyer miles. The annual fee is S$651.82 inclusive of GST; the Prestige Program T&C still says S$598 plus GST. The first-year fee is not waived. A Citigold Private Client waiver promotion runs to 31 December 2026 and is noted, not recorded as the standing value. Spend-based waiver is null: none is stated.
 - OCBC VOYAGE is the base card only. Premier, Premier Private Client and Bank of Singapore VOYAGE stay out: OCBC says those applications are by invitation only. Annual fee S$498; listing pages still show S$492.50.
 - SC Beyond rates depend on Priority Banking or Priority Private relationship and AUM. Base rates are 1.5 mpd local and 3 mpd foreign. Annual fee S$1,500 excluding GST, not waivable.
 - `#290` is now merged, so each card has `min_income_foreigner_sgd`. SC Beyond foreigners: S$200,000 with an Employment Pass. Citi Prestige and OCBC VOYAGE stay null: each page gives one figure without saying who it is for.
-- Citi Prestige and OCBC VOYAGE earn rows now say which purchases they pay for in `counts_for`. SC Beyond rows do not: Priority tiers pay different rates on the same purchases, which `counts_for` cannot express.
+- Citi Prestige and OCBC VOYAGE earn rows say which purchases they pay for in `counts_for`. SC Beyond rows still do not: the three local tier rows would each be `everything_else`, and `validate.py` rejects that overlap.
 
 ## 2026-12-29: which purchases a rate pays for (schema, data)
 - New optional `counts_for` on earn rows: the shops, kinds of spend, MCCs, currencies and way of paying that a row pays for.
