@@ -49,6 +49,34 @@ facts:
       last_verified: 2026-12-28
   earn:
   - category: chosen_bonus_category
+    counts_for:
+    - chosen_group: dining
+      categories:
+      - dining
+      - food_delivery
+      currencies: any
+    - chosen_group: transport
+      categories:
+      - taxi
+      - ride_hailing
+      - public_transport
+      - petrol
+      currencies: any
+    - chosen_group: travel
+      categories:
+      - travel
+      - airlines
+      except:
+      - ota
+      currencies: any
+    - chosen_group: fashion
+      categories:
+      - shopping
+      currencies: any
+    - chosen_group: family
+      categories:
+      - groceries
+      currencies: any
     rate:
       value: 4
       unit: mpd
@@ -72,6 +100,8 @@ facts:
       source_type: issuer
       last_verified: 2026-12-28
   - category: other
+    counts_for:
+    - everything_else: true
     rate:
       value: 0.4
       unit: mpd

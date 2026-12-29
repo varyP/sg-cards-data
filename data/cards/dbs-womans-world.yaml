@@ -53,6 +53,8 @@ facts:
       last_verified: 2026-12-28
   earn:
   - category: online
+    counts_for:
+    - paid_by: online
     rate:
       value: 4
       unit: mpd
@@ -76,6 +78,8 @@ facts:
       source_type: issuer
       last_verified: 2026-12-28
   - category: overseas_fcy
+    counts_for:
+    - currencies: foreign
     rate:
       value: 1.2
       unit: mpd
@@ -90,6 +94,8 @@ facts:
       value: null
       null_reason: No minimum-spend condition extracted with a quote; check T&C.
   - category: other
+    counts_for:
+    - everything_else: true
     rate:
       value: 0.4
       unit: mpd

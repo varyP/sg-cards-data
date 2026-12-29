@@ -85,8 +85,9 @@ def missing_codes(mccs, quote: str) -> list[str]:
 def counts_for_problems(earn: list) -> list[str]:
     """What is wrong with a card's counts_for entries (schema errors aside)."""
     out, seen = [], {}
-    without = [row.get("category") for row in earn if not row.get("counts_for")]
-    if len(without) == len(earn):
+    verified = [row for row in earn if (row.get("rate") or {}).get("value") is not None]
+    without = [row.get("category") for row in verified if not row.get("counts_for")]
+    if len(without) == len(verified):
         return out
     if without:
         out.append(f"earn rows without counts_for: {', '.join(map(str, without))} (fill in every row or none)")
@@ -101,14 +102,15 @@ def counts_for_problems(earn: list) -> list[str]:
             codes = missing_codes(entry.get("mccs") or [], quote)
             if codes:
                 out.append(f"{where}: MCCs not in the quote: {codes}")
-            others = [k for k in ("shops", "categories", "mccs", "currencies", "paid_by") if k in entry]
+            others = [k for k in ("shops", "categories", "mccs", "currencies", "paid_by", "chosen_group") if k in entry]
             if entry.get("everything_else") and others:
                 out.append(f"{where}: everything_else can't be combined with {', '.join(others)}")
             if not entry.get("quote") and rate.get("value") is None:
                 out.append(f"{where}: needs its own quote, because the rate has none")
             # The same purchase must not have two rows to choose from. Rows that differ in how the card is paid,
-            # in currency or in dates don't clash.
+            # in currency, in extra requirements, in user-chosen group or in dates don't clash.
             how = (json.dumps(entry.get("currencies"), sort_keys=True), entry.get("paid_by"),
+                   entry.get("requires"), entry.get("chosen_group"),
                    str(rate.get("effective_date")), str(rate.get("effective_to")))
             names = [("shop", norm(s).lower()) for s in entry.get("shops") or []]
             if entry.get("everything_else"):

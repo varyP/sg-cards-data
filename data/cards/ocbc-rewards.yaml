@@ -47,6 +47,9 @@ facts:
       last_verified: 2026-12-21
   earn:
   - category: selected_shopping_instore_online
+    counts_for:
+    - categories:
+      - shopping
     rate:
       value: 4
       unit: mpd
@@ -68,6 +71,14 @@ facts:
       value: null
       null_reason: No minimum-spend condition extracted with a quote; check T&C.
   - category: promo_watsons_lazada_shopee_taobao_tiktok
+    counts_for:
+    - shops:
+      - Watsons
+      - Lazada
+      - Shopee
+      - Taobao
+      - TikTok Shop
+      currencies: any
     rate:
       value: 6
       unit: mpd
@@ -83,6 +94,8 @@ facts:
       value: null
       null_reason: No minimum-spend condition extracted with a quote; check T&C.
   - category: other
+    counts_for:
+    - everything_else: true
     rate:
       value: 0.4
       unit: mpd

@@ -39,6 +39,8 @@ facts:
       last_verified: 2026-12-01
   earn:
   - category: local_and_overseas_other
+    counts_for:
+    - everything_else: true
     rate:
       value: 1.5
       unit: mpd
@@ -57,6 +59,16 @@ facts:
       value: null
       null_reason: No minimum-spend condition extracted with a quote; check T&C.
   - category: sia_scoot_krisshop_pelago
+    counts_for:
+    - shops:
+      - Singapore Airlines
+      - Scoot
+      - KrisShop
+      - Pelago
+    - categories:
+      - airlines
+      basis: our_reading
+      note: Applies to Singapore Airlines and Scoot flights; matched to airline queries so flight lookups show the 2 mpd rate.
     rate:
       value: 2
       unit: mpd
@@ -74,6 +86,13 @@ facts:
       value: null
       null_reason: No minimum-spend condition extracted with a quote; check T&C.
   - category: grab_sg
+    counts_for:
+    - shops:
+      - Grab
+    - categories:
+      - ride_hailing
+      basis: our_reading
+      note: Matched to ride-hailing queries in Singapore because Grab is the primary ride-hailing service.
     rate:
       value: 2
       unit: mpd

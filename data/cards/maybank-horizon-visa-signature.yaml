@@ -64,6 +64,11 @@ facts:
     last_verified: 2026-12-01
   earn:
   - category: air_tickets_and_fcy
+    counts_for:
+    - categories:
+      - airlines
+      currencies: any
+    - currencies: foreign
     rate:
       value: 2.8
       unit: mpd
@@ -91,6 +96,8 @@ facts:
       last_verified: 2026-12-01
       note: 'Re-read by agent via WebFetch on 2026-11-01 (earlier: manual read by reviewer on 2026-10-07); Maybank blocks scripted fetches.'
   - category: local_and_travel_related
+    counts_for:
+    - everything_else: true
     rate:
       value: 1.2
       unit: mpd

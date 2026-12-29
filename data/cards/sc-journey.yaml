@@ -45,6 +45,13 @@ facts:
       last_verified: 2026-12-28
   earn:
   - category: transport_food_delivery_online_selected
+    counts_for:
+    - categories:
+      - taxi
+      - ride_hailing
+      - public_transport
+      - food_delivery
+    - paid_by: online
     rate:
       value: 3
       unit: mpd
@@ -59,6 +66,8 @@ facts:
       value: null
       null_reason: No minimum-spend condition extracted with a quote; check T&C.
   - category: overseas_fcy
+    counts_for:
+    - currencies: foreign
     rate:
       value: 2
       unit: mpd
@@ -76,6 +85,8 @@ facts:
       value: null
       null_reason: No minimum-spend condition extracted with a quote; check T&C.
   - category: local
+    counts_for:
+    - everything_else: true
     rate:
       value: 1.2
       unit: mpd

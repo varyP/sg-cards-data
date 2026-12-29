@@ -50,6 +50,9 @@ facts:
       last_verified: 2026-12-28
   earn:
   - category: quarterly_tier_1
+    counts_for:
+    - everything_else: true
+      requires: S$600/month x 3 months with 10+ transactions
     rate:
       value: 60
       unit: sgd_per_quarter
@@ -70,6 +73,9 @@ facts:
       source_type: issuer
       last_verified: 2026-12-28
   - category: quarterly_tier_3
+    counts_for:
+    - everything_else: true
+      requires: S$2,000/month x 3 months with 10+ transactions
     rate:
       value: 200
       unit: sgd_per_quarter
@@ -89,6 +95,9 @@ facts:
       source_type: issuer
       last_verified: 2026-12-28
   - category: headline_up_to
+    counts_for:
+    - everything_else: true
+      requires: quarterly cashback plus partner merchant bonuses
     rate:
       value: 10
       unit: pct_cashback_up_to

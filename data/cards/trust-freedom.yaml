@@ -54,6 +54,8 @@ facts:
       last_verified: 2026-12-28
   earn:
   - category: stockback_mode_local_and_foreign
+    counts_for:
+    - currencies: any
     rate:
       value: 3
       unit: pct_stockback
@@ -75,6 +77,9 @@ facts:
       null_reason: No minimum-spend condition extracted with a quote; check T&C.
   - category: stockback_mode_local
     description: Stockback mode on Local Eligible Spend from 1 Jan 2027
+    counts_for:
+    - currencies:
+      - SGD
     rate:
       value: 2
       unit: pct_stockback
@@ -97,6 +102,8 @@ facts:
       null_reason: No minimum-spend condition extracted with a quote; check T&C.
   - category: stockback_mode_foreign
     description: Stockback mode on Foreign Eligible Spend from 1 Jan 2027
+    counts_for:
+    - currencies: foreign
     rate:
       value: 0.5
       unit: pct_stockback

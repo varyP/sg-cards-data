@@ -51,6 +51,10 @@ facts:
       last_verified: 2026-12-21
   earn:
   - category: dining
+    counts_for:
+    - categories:
+      - dining
+      - food_delivery
     rate:
       value: 6
       unit: pct_cashback
@@ -77,6 +81,9 @@ facts:
       source_type: issuer
       last_verified: 2026-12-28
   - category: groceries
+    counts_for:
+    - categories:
+      - groceries
     rate:
       value: 6
       unit: pct_cashback
@@ -103,6 +110,11 @@ facts:
       source_type: issuer
       last_verified: 2026-12-28
   - category: land_transport
+    counts_for:
+    - categories:
+      - taxi
+      - ride_hailing
+      - public_transport
     rate:
       value: 6
       unit: pct_cashback
@@ -129,6 +141,9 @@ facts:
       source_type: issuer
       last_verified: 2026-12-28
   - category: utilities_streaming_ev_telco
+    counts_for:
+    - categories:
+      - utilities
     rate:
       value: 0.25
       unit: pct_cashback
@@ -149,6 +164,9 @@ facts:
       source_type: issuer
       last_verified: 2026-12-28
   - category: fuel
+    counts_for:
+    - categories:
+      - petrol
     rate:
       value: 6
       unit: pct_cashback
@@ -174,6 +192,8 @@ facts:
       source_type: issuer
       last_verified: 2026-12-28
   - category: other
+    counts_for:
+    - everything_else: true
     rate:
       value: 0.25
       unit: pct_cashback

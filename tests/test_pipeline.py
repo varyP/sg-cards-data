@@ -125,6 +125,7 @@ class TestValidatorRejects(unittest.TestCase):
                 counts_for=[{"shops": ["SPC"], **{k: r["fuel_spc"]["rate"][k] for k in ("source_url", "quote", "source_type", "last_verified")}}]),
             "everything_else is already in earn[fuel_spc]": lambda r, d: r["fuel_spc"].update(counts_for=[{"everything_else": True}]),
             "everything_else can't be combined with paid_by": lambda r, d: entry("all_spend_base")(r).update(paid_by="online"),
+            "everything_else can't be combined with chosen_group": lambda r, d: entry("all_spend_base")(r).update(chosen_group="dining"),
             "earn rows without counts_for: sheng_siong": lambda r, d: r["sheng_siong"].pop("counts_for"),
             "'note' is a dependency of 'basis'": lambda r, d: entry("simplygo")(r).pop("note"),
             "'last_verified' is a dependency of 'quote'": lambda r, d: entry("simplygo")(r).pop("last_verified"),
@@ -136,6 +137,22 @@ class TestValidatorRejects(unittest.TestCase):
             with self.subTest(message):
                 errors = self._posb_errors(mutate)
                 self.assertTrue(any(message in e for e in errors), errors)
+
+    def test_counts_for_requires_and_chosen_group_avoid_clashes(self):
+        # A gated row with `requires` may share everything_else without clashing with the base row.
+        def add_gated(rows, doc):
+            gated = copy.deepcopy(rows["all_spend_base"])
+            gated["category"] = "welcome_promo"
+            gated["counts_for"] = [{"everything_else": True, "requires": "first 6 months welcome promo"}]
+            doc["facts"]["earn"].append(gated)
+        self.assertEqual(self._posb_errors(add_gated), [])
+
+    def test_all_cards_have_counts_for(self):
+        for p in card_files():
+            doc = load_yaml(p)
+            verified = [r for r in doc["facts"]["earn"] if (r.get("rate") or {}).get("value") is not None]
+            missing = [r["category"] for r in verified if not r.get("counts_for")]
+            self.assertEqual(missing, [], f"{p.stem} missing counts_for on {missing}")
 
     def test_reverify_checks_counts_for_quotes(self):
         from reverify import provenance_targets

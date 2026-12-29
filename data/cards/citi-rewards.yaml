@@ -49,6 +49,16 @@ facts:
       last_verified: 2026-12-28
   earn:
   - category: online_and_selected_shopping
+    counts_for:
+    - categories:
+      - shopping
+      - food_delivery
+      - ride_hailing
+      except:
+      - travel
+    - paid_by: online
+      except:
+      - travel
     rate:
       value: 10
       unit: citi_points_per_sgd
@@ -69,6 +79,8 @@ facts:
       value: null
       null_reason: No minimum-spend condition extracted with a quote; check T&C.
   - category: other
+    counts_for:
+    - everything_else: true
     rate:
       value: 1
       unit: citi_points_per_sgd

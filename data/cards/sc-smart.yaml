@@ -53,6 +53,15 @@ facts:
       last_verified: 2026-12-28
   earn:
   - category: bonus_merchants_tier_800
+    counts_for:
+    - categories:
+      - dining
+      - food_delivery
+      - taxi
+      - ride_hailing
+      - public_transport
+      basis: our_reading
+      note: Matched to dining, food delivery and transport as representative bonus merchant categories; full eligibility is merchant-specific.
     rate:
       value: 8
       unit: pct_cashback
@@ -76,6 +85,16 @@ facts:
       source_type: issuer
       last_verified: 2026-12-28
   - category: bonus_merchants_tier_1500
+    counts_for:
+    - categories:
+      - dining
+      - food_delivery
+      - taxi
+      - ride_hailing
+      - public_transport
+      requires: S$1,500 monthly spend tier
+      basis: our_reading
+      note: Higher spend tier for the same bonus merchants; applied automatically when monthly spend reaches S$1,500.
     rate:
       value: 10
       unit: pct_cashback

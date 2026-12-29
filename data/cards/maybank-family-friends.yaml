@@ -59,6 +59,21 @@ facts:
     last_verified: 2026-12-01
   earn:
   - category: five_chosen_categories_tier2
+    counts_for:
+    - chosen_group: selected
+      categories:
+      - dining
+      - groceries
+      - shopping
+      - taxi
+      - ride_hailing
+      - public_transport
+      - petrol
+      - travel
+      currencies: any
+    - chosen_group: selected
+      paid_by: online
+      currencies: any
     rate:
       value: 8
       unit: pct_cashback_up_to
@@ -86,6 +101,23 @@ facts:
       last_verified: 2026-12-01
       note: 'Re-read by agent via WebFetch on 2026-11-01 (earlier: manual read by reviewer on 2026-10-07); Maybank blocks scripted fetches.'
   - category: five_chosen_categories_tier1
+    counts_for:
+    - chosen_group: selected
+      categories:
+      - dining
+      - groceries
+      - shopping
+      - taxi
+      - ride_hailing
+      - public_transport
+      - petrol
+      - travel
+      currencies: any
+      requires: S$800 monthly spend tier
+    - chosen_group: selected
+      paid_by: online
+      currencies: any
+      requires: S$800 monthly spend tier
     rate:
       value: 6
       unit: pct_cashback_up_to
@@ -113,6 +145,8 @@ facts:
       last_verified: 2026-12-01
       note: 'Re-read by agent via WebFetch on 2026-11-01 (earlier: manual read by reviewer on 2026-10-07); Maybank blocks scripted fetches.'
   - category: other
+    counts_for:
+    - everything_else: true
     rate:
       value: 0.22
       unit: pct_cashback

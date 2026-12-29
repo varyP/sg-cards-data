@@ -37,10 +37,14 @@ So a wrong value reaches users quickly and in three places. Accuracy rules below
   what the issuer leaves out. Never record which MCC a shop uses: blogs, HeyMax and users' statements are leads
   to check, not sources. The site does not read these lists to pick a rate, so when one is added or changes,
   also check that card's `counts_for`, and its rule in the site repo (`fe/src/lib/engine/match.ts`) and link that PR.
-- **Say which purchases a row pays for in `counts_for`**, not only in `note`. A new card fills it in for every earn
-  row; `posb-everyday` is the example. The site will pick rates from it, so a card needs no code of its own there.
+- **Say which purchases a row pays for in `counts_for`**, not only in `note`. Every card fills it in for every verified
+  earn row (`rate.value` non-null); `posb-everyday` is the reference example. The site picks rates from it, so cards need
+  no hardcoded matching rules there.
   - Every condition in an entry must hold; a row's entries are alternatives. Conditions: `shops`, `categories`,
-    `mccs`, `currencies` (left out: Singapore dollars only), `paid_by` and `except`.
+    `mccs`, `currencies` (left out: Singapore dollars only), `paid_by`, `except`, `chosen_group` (user-selected
+    category group for cards where the holder picks categories each period), and `requires` (extra condition outside
+    the purchase itself—portal booking, registration, welcome window, deposits, higher spend tier, or alternate mode—so
+    the row is not picked by default).
   - `everything_else: true` marks the base row: every purchase, in any currency, that no other row pays for
     and no exclusion leaves out.
   - Shop names and MCCs must be in the rate's `quote`, or in the entry's own `quote` with its source and date.

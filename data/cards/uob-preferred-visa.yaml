@@ -49,6 +49,8 @@ facts:
       last_verified: 2026-12-28
   earn:
   - category: mobile_contactless
+    counts_for:
+    - paid_by: contactless
     rate:
       value: 4
       unit: mpd
@@ -70,6 +72,9 @@ facts:
       value: null
       null_reason: No minimum-spend condition extracted with a quote; check T&C.
   - category: selected_online
+    counts_for:
+    - categories:
+      - shopping
     rate:
       value: 4
       unit: mpd

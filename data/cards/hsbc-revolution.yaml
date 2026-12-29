@@ -32,7 +32,7 @@ facts:
       source_url: https://www.hsbc.com.sg/credit-cards/compare.revolution-credit-card/
       quote: No annual fee
       derived: true
-      note: "No annual fee means S$0. HSBC's March 2026 fee tariff also lists the Revolution main-card annual fee as Nil. An older HSBC waiver document describes a two-year waiver."
+      note: No annual fee means S$0. HSBC's March 2026 fee tariff also lists the Revolution main-card annual fee as Nil. An older HSBC waiver document describes a two-year waiver.
       source_type: issuer
       last_verified: 2026-12-29
     first_year_waiver:
@@ -54,6 +54,24 @@ facts:
       last_verified: 2026-12-01
   earn:
   - category: contactless_and_online_selected_mccs
+    counts_for:
+    - categories:
+      - dining
+      - shopping
+      - travel
+      - taxi
+      - ride_hailing
+      except:
+      - ota
+      - fast_food
+      - food_delivery
+      - public_transport
+    - paid_by: online
+      except:
+      - ota
+      - fast_food
+      - food_delivery
+      - public_transport
     rate:
       value: 4
       unit: mpd
@@ -74,6 +92,26 @@ facts:
       value: null
       null_reason: No minimum-spend condition extracted with a quote; check T&C.
   - category: contactless_and_online_with_50k_deposits
+    counts_for:
+    - categories:
+      - dining
+      - shopping
+      - travel
+      - taxi
+      - ride_hailing
+      except:
+      - ota
+      - fast_food
+      - food_delivery
+      - public_transport
+      requires: SGD 50,000+ Everyday Global Account ADB
+    - paid_by: online
+      except:
+      - ota
+      - fast_food
+      - food_delivery
+      - public_transport
+      requires: SGD 50,000+ Everyday Global Account ADB
     rate:
       value: 8
       unit: mpd
@@ -94,6 +132,8 @@ facts:
       value: null
       null_reason: No minimum-spend condition extracted with a quote; check T&C.
   - category: all_other
+    counts_for:
+    - everything_else: true
     rate:
       value: 1x base points
       source_url: https://www.hsbc.com.sg/credit-cards/products/revolution/

@@ -50,6 +50,11 @@ facts:
       last_verified: 2026-12-28
   earn:
   - category: yuu_participating_merchants
+    counts_for:
+    - categories:
+      - groceries
+      basis: our_reading
+      note: Matched to groceries as the primary yuu partner category; non-yuu grocers earn the base rate.
     rate:
       value: 10
       unit: mpd
@@ -75,6 +80,8 @@ facts:
       source_type: issuer
       last_verified: 2026-12-28
   - category: non_yuu_merchants
+    counts_for:
+    - everything_else: true
     rate:
       value: 0.25
       unit: pct_cash_rebate

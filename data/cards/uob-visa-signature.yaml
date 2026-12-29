@@ -50,6 +50,8 @@ facts:
   earn:
   - category: overseas_foreign_currency
     description: Foreign-currency spend overseas or online. SGD transactions made overseas, and online spend at merchants with a Singapore payment gateway, earn the base UNI$1 per S$5.
+    counts_for:
+    - currencies: foreign
     rate:
       value: 10
       unit: uni_dollars_per_sgd5
@@ -76,6 +78,10 @@ facts:
       source_type: issuer
       last_verified: 2026-12-28
   - category: petrol_and_contactless
+    counts_for:
+    - categories:
+      - petrol
+    - paid_by: contactless
     rate:
       value: 10
       unit: uni_dollars_per_sgd5
@@ -102,6 +108,8 @@ facts:
       source_type: issuer
       last_verified: 2026-12-28
   - category: other
+    counts_for:
+    - everything_else: true
     rate:
       value: 1
       unit: uni_dollars_per_sgd5

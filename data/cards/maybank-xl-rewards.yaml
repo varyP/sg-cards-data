@@ -63,6 +63,12 @@ facts:
   earn:
   - category: dine_shop_travel_play_and_fcy
     description: Dine, Shop, Travel and Play categories, and foreign-currency spend.
+    counts_for:
+    - categories:
+      - dining
+      - shopping
+      - travel
+    - currencies: foreign
     rate:
       value: 4
       unit: mpd
@@ -90,6 +96,8 @@ facts:
       source_type: issuer
       last_verified: 2026-12-01
   - category: other
+    counts_for:
+    - everything_else: true
     rate:
       value: 5
       unit: treats_points_per_sgd5

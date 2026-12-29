@@ -42,6 +42,8 @@ facts:
       last_verified: 2026-12-01
   earn:
   - category: all_eligible
+    counts_for:
+    - everything_else: true
     rate:
       value: 1.5
       unit: pct_cashback
@@ -62,6 +64,9 @@ facts:
       source_type: issuer
       last_verified: 2026-12-01
   - category: welcome_first_6_months
+    counts_for:
+    - everything_else: true
+      requires: first 6 months welcome promo
     rate:
       value: 3
       unit: pct_cashback

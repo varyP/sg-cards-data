@@ -54,6 +54,8 @@ facts:
       last_verified: 2026-12-28
   earn:
   - category: local
+    counts_for:
+    - everything_else: true
     rate:
       value: 1.2
       unit: mpd
@@ -68,6 +70,8 @@ facts:
       value: null
       null_reason: No minimum-spend condition extracted with a quote; check T&C.
   - category: overseas_fcy
+    counts_for:
+    - currencies: foreign
     rate:
       value: 2.2
       unit: mpd
@@ -83,6 +87,13 @@ facts:
       null_reason: No minimum-spend condition extracted with a quote; check T&C.
   - category: kaligo_portal_hotels
     description: Hotel bookings via the dedicated Kaligo link (promotion)
+    counts_for:
+    - shops:
+      - Kaligo
+      categories:
+      - travel
+      currencies: any
+      requires: booking via kaligo.com/bonus-miles
     rate:
       value: 10
       unit: mpd
@@ -100,6 +111,13 @@ facts:
       null_reason: No minimum-spend condition stated for this promotion; check the promotion T&C.
   - category: agoda_portal_hotels
     description: Hotel bookings via the dedicated Agoda link (promotion)
+    counts_for:
+    - shops:
+      - Agoda
+      categories:
+      - travel
+      currencies: any
+      requires: booking via agoda.com/bonusmiles
     rate:
       value: 7.2
       unit: mpd
