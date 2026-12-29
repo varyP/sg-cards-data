@@ -111,6 +111,8 @@ facts:
       paid_by: in_store
       except:
       - fast_food
+      basis: our_reading
+      note: 'The ringgit clause does not mention fast food. We leave it out because the T&C defines dining as MCCs 5811 to 5813, without 5814.'
       source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
       quote: 'Offline dining spend in Malaysian Ringgit will be awarded 5% cash rebates under in-store spend in Malaysian Ringgit and 5% cash rebates under Dining.'
       source_type: issuer
@@ -467,32 +469,7 @@ facts:
     quote: '8398 Charitable and Social Service Organizations 8651 Political Organizations* 8661 Religious Organizations 8699 Membership Organizations – Not Elsewhere Classified* 8999 Professional Services (Not Elsewhere Classified)* 9211 Court Costs, Including Alimony and Child Support 9222 Fines 9223 Bail and Bond Payments 9311 Tax Payments 9399 Government Services (Not Elsewhere Classified) 9402 Postal Services – Government Only 9405 Intra-Government Purchases – Government Only'
     source_type: issuer
     last_verified: 2026-12-29
-  - category: medical equipment, non-durable goods
-    value: no_rewards
-    mccs:
-    - '5047'
-    - '5199'
-    source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
-    quote: '5047 Dental/Laboratory/Medical/Ophthalmic Hospital Equipment and Supplies* 5199 Non-Durable Goods – Not Elsewhere Classified*'
-    source_type: issuer
-    last_verified: 2026-12-29
-  - category: foreign currency, crypto, money orders, securities
-    value: no_rewards
-    mccs:
-    - '6051'
-    - '6211'
-    source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
-    quote: '6211 Non-Financial Institutions – Foreign Currency, Liquid and Cryptocurrency Assets, Money Orders (not Money Transfer), Account Funding (not Stored Value Load), Travelers Cheques, and Debt Repayment Security Brokers/Dealers 6300 Insurance Sales, Underwriting, and Premiums 6381 Insurance Premiums 6399 Insurance, Not Elsewhere Classified 6051'
-    source_type: issuer
-    last_verified: 2026-12-29
-  - category: betting, lottery, casino
-    value: no_rewards
-    mccs:
-    - '7995'
-    source_url: https://www.posb.com.sg/iwov-resources/media/pdf/cards/posb-everyday-card-tncs.pdf
-    quote: 'Betting including Lottery Tickets, Casino Gaming Chips, Off-track Betting, Wagers at Race Tracks and games of chance to win prizes of monetary value 7995'
-    source_type: issuer
-    last_verified: 2026-12-29
+    note: 'T&C Table 1 also lists 5047, 5199, 6051, 6211 and 7995.'
   - category: payments listed by name, such as Amaze, AXS, SAM, EZ-Link, ShopeePay and YouTrip
     value: no_rewards
     statement_names:

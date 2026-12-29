@@ -6,7 +6,7 @@
 - Where the issuer doesn't say it outright, the entry is marked `basis: our_reading`, with the reason.
 - New optional `statement_names` on exclusion rows, for payments an issuer leaves out by name.
 - POSB Everyday: filled in for every row. Added the 21 names in Table 2 of the T&C (Amaze, AXS, SAM, EZ-Link, ShopeePay,
-  YouTrip and others), which earn nothing, and the five MCCs of Table 1 that were only in a note (5047, 5199, 6051, 6211, 7995).
+  YouTrip and others), which earn nothing.
 - No other card changes. No rate, cap, minimum spend, quote or date changes.
 
 ## 2026-12-29: minimum income for foreigners (data)

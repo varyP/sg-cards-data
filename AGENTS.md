@@ -45,6 +45,7 @@ So a wrong value reaches users quickly and in three places. Accuracy rules below
   - Shop names and MCCs must be in the rate's `quote`, or in the entry's own `quote` with its source and date.
   - When the issuer doesn't say it outright, add `basis: our_reading` and say in `note` how you got there. Never use
     it for a number, a shop or an MCC.
+  - Two rows may cover the same purchase when the issuer pays both, as POSB does for dining in ringgit. Quote where it says so.
   - If no category fits, propose one in the PR; the site needs to learn it too.
 - **Payments the issuer leaves out by their name on the statement** (Amaze, AXS) go in an exclusion row's
   `statement_names`, spelled as the issuer does.
