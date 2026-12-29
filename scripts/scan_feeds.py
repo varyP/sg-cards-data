@@ -20,12 +20,13 @@ import hashlib
 import json
 import re
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gh_issues import ensure_issue, safe_excerpt  # noqa: E402
-from sgcards_lib import ROOT, FetchError, fetch_text, load_sources, norm  # noqa: E402
+from sgcards_lib import ROOT, FetchError, _http_session, fetch_text, load_sources, norm  # noqa: E402
 
 LOOKBACK_DAYS = 4
 
@@ -42,16 +43,15 @@ def card_hits(text: str, aliases: dict) -> list[str]:
 
 def blacklisted(url: str, title: str, blacklist: list) -> str | None:
     for rule in blacklist:
-        if re.search(rule["pattern"], url) or re.search(rule["pattern"], title or ""):
+        pat = rule.get("_re") or rule["pattern"]
+        if (pat.search(url) or pat.search(title or "")) if isinstance(pat, re.Pattern) else (re.search(pat, url) or re.search(pat, title or "")):
             return rule["reason"]
     return None
 
 
 def scan_rss(src, cfg, seen, now):
     import feedparser
-    import requests
-    from sgcards_lib import UA as USER_AGENT
-    r = requests.get(src["url"], headers={"User-Agent": USER_AGENT}, timeout=30)
+    r = _http_session().get(src["url"], timeout=30)
     r.raise_for_status()
     feed = feedparser.parse(r.content)
     if not feed.entries:
@@ -106,23 +106,33 @@ def main() -> int:
     ap.add_argument("--skip-manual", action="store_true", default=True)
     args = ap.parse_args()
     cfg = load_sources()
+    for rule in cfg.get("blacklist", []):
+        rule["_re"] = re.compile(rule["pattern"])
     tiers = cfg["tiers"]
     state_dir = Path(args.state_dir)
     state_dir.mkdir(parents=True, exist_ok=True)
     seen_file = state_dir / "seen.json"
     seen = json.loads(seen_file.read_text()) if seen_file.exists() else {}
     now = dt.datetime.now(dt.timezone.utc)
-    signals, failures = [], []
-    for src in cfg["sources"]:
-        if src.get("fetch") == "manual" or src.get("kind") == "reference":
-            continue
+    active = [s for s in cfg["sources"] if s.get("fetch") != "manual" and s.get("kind") != "reference"]
+
+    def _run_source(src):
+        local_seen = dict(seen) if src["kind"] == "rss" else None
         try:
             if src["kind"] == "rss":
-                signals += scan_rss(src, cfg, seen, now)
-            else:
-                signals += scan_page(src, cfg, state_dir)
+                sigs = scan_rss(src, cfg, local_seen, now)
+                return sigs, None, {k: v for k, v in local_seen.items() if k not in seen}
+            return scan_page(src, cfg, state_dir), None, {}
         except Exception as e:  # noqa: BLE001  (record and continue; health report surfaces it)
-            failures.append({"source": src["id"], "url": src["url"], "error": f"{type(e).__name__}: {e}"[:300]})
+            return [], {"source": src["id"], "url": src["url"], "error": f"{type(e).__name__}: {e}"[:300]}, {}
+
+    signals, failures = [], []
+    with ThreadPoolExecutor(max_workers=max(1, min(6, len(active)))) as pool:
+        for sigs, err, seen_delta in pool.map(_run_source, active):
+            signals.extend(sigs)
+            if err:
+                failures.append(err)
+            seen.update(seen_delta)
     seen_file.write_text(json.dumps(seen))
     day = now.astimezone(ZoneInfo("Asia/Singapore")).date().isoformat()  # report dates in SGT
 

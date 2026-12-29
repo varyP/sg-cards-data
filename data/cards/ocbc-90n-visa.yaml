@@ -40,12 +40,11 @@ facts:
     fx_fee_pct:
       value: 3.25
       unit: pct_of_foreign_amount
-      derived: true
-      note: 3.25 = 1% network charge + 2.25% OCBC admin fee, both in the quote.
+      note: 3.25 = 1% card association charge + 2.25% OCBC fee, both in the quote. OCBC reworded this fees PDF (version date 22 December 2026); the fee is unchanged.
       source_url: https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/cards-fee-charge.pdf
-      quote: all foreign currency transactions are subjected to a currency conversion charge imposed by the respective card associations (1%) and a bank administrative fee (2.25%) of the foreign transaction amount.
+      quote: 'administrative fee of 3.25% on the converted SGD amount, comprising: (i) 1% imposed by the relevant card association; and (ii) 2.25% imposed by us.'
       source_type: issuer
-      last_verified: 2026-12-21
+      last_verified: 2026-12-30
   earn:
   - category: local
     rate:

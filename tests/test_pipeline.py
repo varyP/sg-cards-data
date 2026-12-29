@@ -39,6 +39,27 @@ class TestData(unittest.TestCase):
         self.assertEqual(method_for("https://www.dbs.com.sg/personal/cards/credit-cards/vantage", s), "headless")
         self.assertEqual(method_for("https://www.uob.com.sg/x", s), "static")
 
+    def test_fetch_urls_concurrent_isolates_failures(self):
+        from unittest import mock
+        import sgcards_lib
+
+        def fake_fetch(url, method="static", delay=3.0, cache_dir=None):
+            if "fail" in url:
+                raise sgcards_lib.FetchError("HTTP 503")
+            return f"ok:{url}"
+
+        with mock.patch.object(sgcards_lib, "fetch_text", side_effect=fake_fetch):
+            texts, failures = sgcards_lib.fetch_urls_concurrent({
+                "https://a.example.invalid/1": "static",
+                "https://b.example.invalid/fail": "static",
+                "https://c.example.invalid/2": "static",
+            }, max_workers=3)
+        self.assertEqual(texts, {
+            "https://a.example.invalid/1": "ok:https://a.example.invalid/1",
+            "https://c.example.invalid/2": "ok:https://c.example.invalid/2",
+        })
+        self.assertEqual(failures, {"https://b.example.invalid/fail": "HTTP 503"})
+
 
 class TestIndex(unittest.TestCase):
     """data/index.json lists every card and is regenerated whenever a card changes."""
