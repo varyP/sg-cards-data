@@ -5,7 +5,30 @@
 - Citi Prestige earn is recorded in ThankYou Points (3.25 local, 5 overseas), quoted from the product page, with conversion 25,000 points = 10,000 KrisFlyer miles. The annual fee is S$651.82 inclusive of GST; the Prestige Program T&C still says S$598 plus GST. First-year fee is not a standing waiver; the page offers a one-time waiver only as a Citigold Private Client Accredited Investor alternative.
 - OCBC VOYAGE is the base card only. Premier, Premier Private Client and Bank of Singapore VOYAGE stay out: OCBC says those applications are by invitation only. Annual fee S$498; listing pages still show S$492.50.
 - SC Beyond rates depend on Priority Banking or Priority Private relationship and AUM. Base rates are 1.5 mpd local and 3 mpd foreign. Annual fee S$1,500 excluding GST, not waivable.
-- `#290` (`min_income_foreigner_sgd`) is still open, so that field is not added. Foreigner notes sit in `applies_to` where the issuer page states them.
+- Residency qualifiers are in `applies_to` where the issuer page states them.
+
+## 2026-12-29: which purchases a rate pays for (schema, data)
+- New optional `counts_for` on earn rows: the shops, kinds of spend, MCCs, currencies and way of paying that a row pays for.
+  Until now this was only in notes, so the site needed its own code for each card. `validate.py` checks it against the quotes.
+- Where the issuer doesn't say it outright, the entry is marked `basis: our_reading`, with the reason.
+- New optional `statement_names` on exclusion rows, for payments an issuer leaves out by name.
+- POSB Everyday: filled in for every row. Added the 21 names in Table 2 of the T&C (Amaze, AXS, SAM, EZ-Link, ShopeePay,
+  YouTrip and others), which earn nothing.
+- No other card changes. No rate, cap, minimum spend, quote or date changes.
+
+## 2026-12-29: who the SC Smart minimum income is for (data)
+- `min_income_sgd` (S$30,000) now has `applies_to: Singapore Citizens/PR`, as SC Journey already does. The bank lists it under
+  "Singaporean Citizens & PR", which the quote alone doesn't show. The value and quote are unchanged.
+
+## 2026-12-29: minimum income for foreigners (data)
+- New optional fact `min_income_foreigner_sgd` on every card, with its own quote. Before, the figure was only in the text of
+  `min_income_sgd` on 13 cards, so apps had to pick it out of the wording.
+- 20 cards have a figure. New to the data: HSBC Live+, Revolution and TravelOne (S$65,000), Standard Chartered Journey and
+  Smart (S$90,000, Employment Pass required), Trust Freedom and Link (S$60,000, valid work pass).
+- 10 are null, with the reason: DBS Vantage and Woman's World give one figure without saying who it is for, American Express
+  gives none, and the OCBC and Maybank pages could not be read by an agent.
+- Filled in `min_income_sgd` (S$30,000) for SC Journey, Trust Freedom and Trust Link, which were null.
+- No existing value, quote or date changed.
 
 ## 2026-12-29: add POSB Everyday (data)
 - New card `posb-everyday`, from the Cash Rebates Programme T&C (updated 4 March 2026), the product page and the DBS Credit Card Agreement.

@@ -11,6 +11,10 @@ facts:
   min_income_sgd:
     value: null
     null_reason: Shown on the page per a reviewer's manual read (2026-10-07), but no verbatim quote recorded yet.
+  min_income_foreigner_sgd:
+    value: null
+    null_reason: 'Not re-read: Maybank''s page did not answer agents on 2026-12-29. A quote that covers only Singaporeans and PRs does not show that foreigners are refused. Manual queue.'
+    source_url_to_check: https://www.maybank2u.com.sg/en/personal/cards/credit/maybank-family-and-friends-mastercard.page
   fees:
     annual_fee_sgd:
       value: 196.2

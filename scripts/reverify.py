@@ -27,10 +27,14 @@ from sgcards_lib import (ROOT, FetchError, card_files, dump_card, fetch_text, it
 
 
 def provenance_targets(doc):
-    """Yield (key, obj) where obj has source_url+quote+last_verified (facts, pending changes, announced sources)."""
+    """Yield (key, obj) where obj has source_url+quote+last_verified (facts, counts_for entries, pending changes, announced sources)."""
     for path, fact in iter_facts(doc):
         if fact.get("value") is not None and fact.get("quote"):
             yield path, fact
+    for row in doc["facts"].get("earn") or []:
+        for i, entry in enumerate(row.get("counts_for") or []):
+            if entry.get("quote"):
+                yield f"facts.earn[{row['category']}].counts_for[{i}]", entry
     for i, pc in enumerate(doc.get("pending_changes", [])):
         yield f"pending_changes[{i}]", pc
         if isinstance(pc.get("announced_date_source"), dict):
