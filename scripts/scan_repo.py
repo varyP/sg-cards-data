@@ -31,8 +31,10 @@ PATTERNS = {
     "tracking_param": r"(?i)https?://[^\s\"')]*[?&](utm_[a-z]+|ref|referral|refcode|aff|aff_id|affiliate|clickid|irclickid|gclid|fbclid|s_cid|cid|pid|promo_code)=",
     "referral_path": r"(?i)https?://[^\s\"')]*/(refer|referral|go|out)/[^\s\"')]+",
 }
+COMPILED_PATTERNS = [(name, re.compile(pat)) for name, pat in PATTERNS.items()]
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 ALLOWED_EMAIL = re.compile(r"(@users\.noreply\.github\.com|@example\.(com|invalid))$")
+TOKEN_RE = re.compile(r"[A-Za-z]+")
 SKIP_SUFFIX = {".png", ".jpg", ".pdf", ".ico"}
 SELF = {"scripts/scan_repo.py"}  # contains the patterns themselves
 
@@ -49,31 +51,40 @@ def files() -> list[Path]:
 
 def main() -> int:
     findings = []
-    for path in files():
+    deny_cache: dict[str, bool] = {}
+    scanned = files()
+    for path in scanned:
         rel = str(path.relative_to(ROOT))
         try:
             text = path.read_text(errors="ignore")
         except (IsADirectoryError, FileNotFoundError):
             continue
+        is_self = rel in SELF
         for n, line in enumerate(text.splitlines(), 1):
-            if rel not in SELF:
-                for name, pat in PATTERNS.items():
-                    m = re.search(pat, line)
+            if not is_self:
+                for name, pat in COMPILED_PATTERNS:
+                    m = pat.search(line)
                     if not m:
                         continue
                     if name == "card_number" and ("MCC" in line or not luhn(m.group(0))):
                         continue  # MCC code lists look like card numbers; real PANs pass Luhn
                     findings.append(f"{rel}:{n}: {name}")
-                for m in EMAIL.finditer(line):
-                    if not ALLOWED_EMAIL.search(m.group(0)):
-                        findings.append(f"{rel}:{n}: email {m.group(0)}")
-            for tok in re.findall(r"[A-Za-z]+", line):
-                if hashlib.sha256(tok.lower().encode()).hexdigest()[:16] in DENY_SHA256_16:
+                if "@" in line:
+                    for m in EMAIL.finditer(line):
+                        if not ALLOWED_EMAIL.search(m.group(0)):
+                            findings.append(f"{rel}:{n}: email {m.group(0)}")
+            for tok in TOKEN_RE.findall(line):
+                low = tok.lower()
+                hit = deny_cache.get(low)
+                if hit is None:
+                    hit = hashlib.sha256(low.encode()).hexdigest()[:16] in DENY_SHA256_16
+                    deny_cache[low] = hit
+                if hit:
                     findings.append(f"{rel}:{n}: deny-listed name")
     if findings:
         print("SCAN FAILED:\n" + "\n".join(findings))
         return 1
-    print(f"scan ok: {len(files())} files, no secrets / personal data / tracking links")
+    print(f"scan ok: {len(scanned)} files, no secrets / personal data / tracking links")
     return 0
 
 

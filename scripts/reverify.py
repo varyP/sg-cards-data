@@ -21,8 +21,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from sgcards_lib import (ROOT, FetchError, card_files, dump_card, fetch_text, iter_facts,  # noqa: E402
-                         load_snapshots, load_sources, load_yaml, method_for, norm, save_snapshots,
+from sgcards_lib import (ROOT, FetchError, card_files, dump_card, fetch_text, fetch_urls_concurrent,  # noqa: E402
+                         iter_facts, load_snapshots, load_sources, load_yaml, method_for, norm, save_snapshots,
                          section_fingerprint, today)
 
 
@@ -67,13 +67,24 @@ def main() -> int:
     sources = load_sources()
     snaps = load_snapshots()
     new_snaps = dict(snaps)
-    text_by_url, failures = {}, {}
+    loaded = [
+        (path, load_yaml(path))
+        for path in card_files()
+        if not args.card or path.stem == args.card
+    ]
+    url_methods: dict[str, str] = {}
+    for _, doc in loaded:
+        for _, obj in provenance_targets(doc):
+            url = obj["source_url"]
+            if url not in url_methods:
+                method = method_for(url, sources)
+                if method != "manual":
+                    url_methods[url] = method
+    text_by_url, failures = fetch_urls_concurrent(url_methods, cache_dir=args.cache_dir)
+
     results = {"date": str(today()), "checked": 0, "bumped": 0, "manual_skipped": 0,
                "fetch_failed": [], "quote_missing": [], "section_changed": [], "ok": 0}
-    for path in card_files():
-        if args.card and path.stem != args.card:
-            continue
-        doc = load_yaml(path)
+    for path, doc in loaded:
         changed = False
         for key, obj in provenance_targets(doc):
             method = method_for(obj["source_url"], sources)

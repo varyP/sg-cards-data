@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-30: OCBC foreign currency fee re-quoted (data)
+- OCBC 365, OCBC 90°N and OCBC Rewards: the FX fee quote no longer appeared in OCBC's Fees & Charges for Credit Cards PDF, which was reworded (version date 22 December 2026). Re-quoted from the new wording, which states the 3.25% fee directly, so `derived` is dropped. The fee is still 3.25%. `last_verified` 2026-12-30. Fixes #274, #275 and #276.
+
 ## 2026-12-29: add Citi Prestige and OCBC VOYAGE (data)
 - New cards `citi-prestige` and `ocbc-voyage`, from each issuer's product page and T&Cs, checked 2026-12-29 (SGT).
 - Citi Prestige earn is recorded in ThankYou Points (3.25 local, 5 overseas), quoted from the product page, with conversion 25,000 points = 10,000 KrisFlyer miles. The annual fee is S$651.82 inclusive of GST; the Prestige Program T&C still says S$598 plus GST. The first-year fee is not waived. A Citigold Private Client waiver promotion runs to 31 December 2026 and is noted, not recorded as the standing value. Spend-based waiver is null: none is stated.
@@ -35,6 +38,12 @@
 - Issuer is recorded as DBS, because POSB is a DBS brand and the schema has no separate POSB issuer.
 - Merchant-only rates (Sheng Siong, SPC, POPULAR, Pet Lovers Centre, six online shops) have their own rows, so a site rule must not apply them to a whole category.
 - Dining and online food delivery share one Daily$20 cap, and their cap notes say so in the wording the site reads as one shared cap.
+
+## 2026-12-29: POSB Everyday exclusion MCCs, quote and cap note (data)
+- Table 1 MCCs 5047, 5199, 6051, 6211 and 7995 now sit in exclusion `mccs` rows, with quotes from the Cash Rebates Programme T&C. They were only in a note.
+- The online food delivery rate quote now reads `9.7% bonus cash rebates`, matching the T&C.
+- The online shopping cap note now says it is unclear from the T&C whether the online shops and POPULAR share one cap.
+- No rate, cap, minimum spend or date changed.
 
 ## 2026-12-28: HSBC Revolution bonus MCC list (data)
 - Recorded the 51 MCCs and MCC ranges that earn the contactless and online bonus, quoted from the FAQ on HSBC's product page.
