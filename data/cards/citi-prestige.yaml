@@ -16,6 +16,10 @@ facts:
     last_verified: '2026-12-29'
     unit: sgd_per_year
     applies_to: The product page states one figure and does not give a separate foreigner amount. Documents for Foreigner are listed.
+  min_income_foreigner_sgd:
+    value: null
+    null_reason: Page gives one figure, S$120,000, without saying who it applies to. Documents for Foreigner are listed, but no separate foreigner income is stated.
+    source_url_to_check: https://www.citibank.com.sg/credit-cards/rewards/prestige-credit-card/
   fees:
     annual_fee_sgd:
       value: 651.82
@@ -65,6 +69,13 @@ facts:
       value: null
       null_reason: No minimum-spend condition extracted with a quote; check T&C.
       source_url_to_check: https://www.citibank.com.sg/credit-cards/rewards/prestige-credit-card/
+    counts_for:
+    - everything_else: true
+      note: Foreign-currency purchases are paid by the overseas_fcy row. The Program T&C defines a local retail purchase as one denominated in S$.
+      source_url: https://www.citibank.com.sg/credit-cards/rewards/prestige-credit-card/pdf/card-members-agreement.pdf
+      quote: '"local retail purchase" means a retail purchase denominated in S$'
+      source_type: issuer
+      last_verified: '2026-12-30'
   - category: overseas_fcy
     rate:
       value: 5
@@ -82,6 +93,12 @@ facts:
       value: null
       null_reason: No minimum-spend condition extracted with a quote; check T&C.
       source_url_to_check: https://www.citibank.com.sg/credit-cards/rewards/prestige-credit-card/
+    counts_for:
+    - currencies: foreign
+      source_url: https://www.citibank.com.sg/credit-cards/rewards/prestige-credit-card/pdf/card-members-agreement.pdf
+      quote: '"overseas retail purchase" means a retail purchase denominated in a currency other than S$'
+      source_type: issuer
+      last_verified: '2026-12-30'
   exclusions:
   - value: no_rewards
     source_url: https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf

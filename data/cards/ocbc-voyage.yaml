@@ -16,6 +16,10 @@ facts:
     last_verified: '2026-12-29'
     unit: sgd_per_year
     applies_to: The product page states one figure and does not give a separate foreigner amount.
+  min_income_foreigner_sgd:
+    value: null
+    null_reason: Page gives one figure, at least S$120,000, without saying who it applies to.
+    source_url_to_check: https://www.ocbc.com/personal-banking/cards/voyage-credit-card.page
   fees:
     annual_fee_sgd:
       value: 498.0
@@ -68,6 +72,9 @@ facts:
       quote: Earn as many VOYAGE Miles as you like without worrying about meeting any minimum spending requirements or having them expire.
       source_type: issuer
       last_verified: '2026-12-29'
+    counts_for:
+    - everything_else: true
+      note: Foreign-currency purchases are paid by overseas_fcy. AXS Pay + Earn is paid by its own row. Overseas spend charged in Singapore dollars earns this local rate.
   - category: overseas_fcy
     rate:
       value: 2.2
@@ -89,6 +96,8 @@ facts:
       quote: Earn as many VOYAGE Miles as you like without worrying about meeting any minimum spending requirements or having them expire.
       source_type: issuer
       last_verified: '2026-12-29'
+    counts_for:
+    - currencies: foreign
   - category: axs_pay_earn
     description: AXS Pay + Earn transactions
     rate:
@@ -111,6 +120,9 @@ facts:
       quote: Earn as many VOYAGE Miles as you like without worrying about meeting any minimum spending requirements or having them expire.
       source_type: issuer
       last_verified: '2026-12-29'
+    counts_for:
+    - shops:
+      - AXS Pay + Earn
   exclusions:
   - value: no_rewards
     source_url: https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/ocbc-cards-rewards-transaction-exclusion-list.pdf

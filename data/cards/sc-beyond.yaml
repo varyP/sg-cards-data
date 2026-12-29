@@ -15,7 +15,15 @@ facts:
     source_type: issuer
     last_verified: '2026-12-29'
     unit: sgd_per_year
-    applies_to: The same page repeats S$200,000 for foreigners and says they must hold a Singapore Employment Pass.
+    applies_to: Singapore Citizens/PR
+  min_income_foreigner_sgd:
+    value: 200000
+    unit: sgd_per_year
+    applies_to: Foreigners holding a Singapore Employment Pass
+    source_url: https://www.sc.com/sg/credit-cards/beyond-credit-card/
+    quote: 'Minimum annual income: S$200,000 Must hold a Singapore Employment Pass'
+    source_type: issuer
+    last_verified: '2026-12-30'
   fees:
     annual_fee_sgd:
       value: 1500
