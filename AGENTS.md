@@ -49,6 +49,11 @@ So a wrong value reaches users quickly and in three places. Accuracy rules below
   - A purchase must match one row only: the site picks a row and never adds rows up. When the issuer pays from two, as POSB
     does for dining in ringgit, use `except` on one of them and say in `note` what is left out.
   - If no category fits, propose one in the PR; the site needs to learn it too.
+  - When the same purchases earn different rates only because of the cardholder's banking relationship, set optional
+    `relationship` on each earn row that applies to one named relationship, using the issuer's wording (for example
+    `Priority Banking`). Leave it out on the base row. Put the AUM or eligibility condition in the rate `note`. Rows with
+    different `relationship` values do not clash in the `counts_for` check; rows with the same value, or with none, still
+    clash. The site, iOS app and bot must read this field before they pick a rate.
 - **Payments the issuer leaves out by their name on the statement** (Amaze, AXS) go in an exclusion row's
   `statement_names`, spelled as the issuer does.
 - **Dates move forward only.** Re-verify bumps `last_verified` only where the exact quote is still on the

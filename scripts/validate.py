@@ -8,7 +8,8 @@ FAILS (exit 1) on:
   * last_verified in the future
   * a bonus MCC list with a code that is not in its own quote
   * a counts_for entry with a shop or MCC that is not in the quote it rests on, two entries for the same
-    purchase, or a card where only some earn rows have counts_for
+    purchase, or a card where only some earn rows have counts_for. Rows whose `relationship` values
+    differ may claim the same purchases; rows with the same or no relationship still clash
   * a statement name that is not in its own quote
   * data/index.json missing or out of date (regenerate with scripts/build_index.py)
 WARNS on:
@@ -107,9 +108,11 @@ def counts_for_problems(earn: list) -> list[str]:
             if not entry.get("quote") and rate.get("value") is None:
                 out.append(f"{where}: needs its own quote, because the rate has none")
             # The same purchase must not have two rows to choose from. Rows that differ in how the card is paid,
-            # in currency or in dates don't clash.
+            # in currency, in dates, or in banking relationship don't clash. A missing relationship is its own
+            # value, so a base row and a relationship row may cover the same purchases.
             how = (json.dumps(entry.get("currencies"), sort_keys=True), entry.get("paid_by"),
-                   str(rate.get("effective_date")), str(rate.get("effective_to")))
+                   str(rate.get("effective_date")), str(rate.get("effective_to")),
+                   row.get("relationship"))
             names = [("shop", norm(s).lower()) for s in entry.get("shops") or []]
             if entry.get("everything_else"):
                 names = [("everything_else", "")]

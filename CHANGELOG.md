@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-29: banking relationship on an earn row (schema, tooling)
+- New optional `relationship` on earn rows: the banking relationship a rate applies to, in the issuer's wording.
+  Leave it out when the row applies regardless of relationship. Rows with different values may claim the same
+  purchases in `counts_for`; rows with the same value, or with none, still clash.
+- `validate.py` uses `relationship` in that clash check. Existing cards have no `relationship` and validate unchanged.
+- No card data changed. The site, iOS app and bot need to read the new field before they pick a rate.
+
 ## 2026-12-29: which purchases a rate pays for (schema, data)
 - New optional `counts_for` on earn rows: the shops, kinds of spend, MCCs, currencies and way of paying that a row pays for.
   Until now this was only in notes, so the site needed its own code for each card. `validate.py` checks it against the quotes.

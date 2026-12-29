@@ -41,6 +41,11 @@
             "properties": {
               "category": {"type": "string"},
               "description": {"type": "string"},
+              "relationship": {
+                "description": "Left out: the row applies regardless of banking relationship. Set when the issuer pays this rate only for a named relationship, using the issuer's wording.",
+                "type": "string",
+                "minLength": 2
+              },
               "rate": {"$ref": "#/$defs/fact"},
               "cap": {"$ref": "#/$defs/fact"},
               "min_spend": {"$ref": "#/$defs/fact"},
