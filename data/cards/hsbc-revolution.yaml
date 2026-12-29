@@ -27,14 +27,20 @@ facts:
     last_verified: 2026-12-29
   fees:
     annual_fee_sgd:
-      value: null
-      null_reason: Fee amount not stated on page; page only says it is waived.
-    first_year_waiver:
-      value: waived
-      source_url: https://www.hsbc.com.sg/credit-cards/products/revolution/
-      quote: We're waiving your HSBC Revolution Credit Card annual fee.
+      value: 0
+      unit: sgd
+      source_url: https://www.hsbc.com.sg/credit-cards/compare.revolution-credit-card/
+      quote: No annual fee
+      derived: true
+      note: "No annual fee means S$0. HSBC's March 2026 fee tariff also lists the Revolution main-card annual fee as Nil. An older HSBC waiver document describes a two-year waiver."
       source_type: issuer
-      last_verified: 2026-12-28
+      last_verified: 2026-12-29
+    first_year_waiver:
+      value: not_applicable
+      source_url: https://www.hsbc.com.sg/credit-cards/compare.revolution-credit-card/
+      quote: No annual fee
+      source_type: issuer
+      last_verified: 2026-12-29
     spend_based_waiver:
       value: null
       null_reason: Not applicable.
