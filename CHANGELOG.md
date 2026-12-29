@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29: add POSB Everyday (data)
+- New card `posb-everyday`, from the Cash Rebates Programme T&C (updated 4 March 2026), the product page and the DBS Credit Card Agreement.
+- Issuer is recorded as DBS, because POSB is a DBS brand and the schema has no separate POSB issuer.
+- Merchant-only rates (Sheng Siong, SPC, POPULAR, Pet Lovers Centre, six online shops) have their own rows, so a site rule must not apply them to a whole category.
+
 ## 2026-12-28: HSBC Revolution bonus MCC list (data)
 - Recorded the 51 MCCs and MCC ranges that earn the contactless and online bonus, quoted from the FAQ on HSBC's product page.
   The earlier null said the list was only in a PDF scripts may not fetch; the same list is on the page itself.
