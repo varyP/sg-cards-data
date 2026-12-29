@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-29: which purchases a rate pays for (schema, data)
+- New optional `counts_for` on earn rows: the shops, kinds of spend, MCCs, currencies and way of paying that a row pays for.
+  Until now this was only in notes, so the site needed its own code for each card. `validate.py` checks it against the quotes.
+- Where the issuer doesn't say it outright, the entry is marked `basis: our_reading`, with the reason.
+- New optional `statement_names` on exclusion rows, for payments an issuer leaves out by name.
+- POSB Everyday: filled in for every row. Added the 21 names in Table 2 of the T&C (Amaze, AXS, SAM, EZ-Link, ShopeePay,
+  YouTrip and others), which earn nothing, and the five MCCs of Table 1 that were only in a note (5047, 5199, 6051, 6211, 7995).
+- No other card changes. No rate, cap, minimum spend, quote or date changes.
+
 ## 2026-12-29: add POSB Everyday (data)
 - New card `posb-everyday`, from the Cash Rebates Programme T&C (updated 4 March 2026), the product page and the DBS Credit Card Agreement.
 - Issuer is recorded as DBS, because POSB is a DBS brand and the schema has no separate POSB issuer.
