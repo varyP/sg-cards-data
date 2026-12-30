@@ -59,8 +59,14 @@ So a wrong value reaches users quickly and in three places. Accuracy rules below
 - **Dates move forward only.** Re-verify bumps `last_verified` only where the exact quote is still on the
   page (`scripts/check_bump_diff.py`). A future change goes in `pending_changes` with `announced_date` and
   `effective_date`, never as the current value.
-- Don't edit generated files by hand: `data/index.json` (`scripts/build_index.py`) and the skill snapshots
-  under `bot/skills/*/references/` (`scripts/sync_skill_refs.py`).
+- Don't edit generated files by hand: `data/index.json` and `data/network_perks.json`
+  (`scripts/build_index.py`) and the skill snapshots under `bot/skills/*/references/`
+  (`scripts/sync_skill_refs.py`).
+- **Network-tier hotel status** lives in `data/network_perks.yaml`, not on a card. Each perk needs an
+  end date and is hidden after that date in Singapore time. These rows never affect earn rates or
+  ranking. Do not attach a perk to a card, and do not guess a Mastercard tier from the card name or
+  the free-text `network` field. World Select stays unmapped unless a later issuer quote names it.
+  Card welcome offers and sign-up gifts stay outside this dataset.
 
 ## Keep downstream working
 
@@ -74,6 +80,9 @@ So a wrong value reaches users quickly and in three places. Accuracy rules below
 - **Schema changes** (`schema/card.schema.json`) break the site's compiler and the iOS export unless they are
   additive. Prefer optional fields. For anything else, open the matching change in the site repo first and
   note it in the PR.
+- **Network perks** (`data/network_perks.json`) are a new export. Existing readers of `data/index.json`
+  and the card files keep working if they ignore the new file. The site and iOS app need their own
+  change before they show these perks. Hide each perk after `effective_to` in Singapore time.
 - **Card-level `notes` and fact-level `note` text are read by the engine**, so
   a wording change there counts as `material` downstream. Keep those notes factual and short.
 

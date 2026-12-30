@@ -1,0 +1,218 @@
+# Information only, not financial advice. Network-tier hotel status perks.
+# These belong to a Mastercard tier, not to one card. They never affect earn rates or ranking.
+schema_version: 1
+consumer:
+  timezone: Asia/Singapore
+  hide_after_effective_to: true
+  hide_rule: Hide a perk when today's date in Asia/Singapore is after that perk's effective_to value. The end date itself is inclusive.
+  card_tier: unknown
+  card_tier_prompt: check your card's tier
+  affects_earn_rates: false
+  affects_card_ranking: false
+  unmapped_mastercard_tiers:
+  - World Select
+  notes:
+  - No card in this dataset is linked to a Mastercard tier in this file. Show the perk's tier table and ask the reader to check the card's tier.
+  - World Select is not named on the GHA DISCOVERY page and is not mapped.
+  - Do not infer a tier from a card name or from the free-text network field.
+  - These perks are not card welcome offers or sign-up gifts.
+perks:
+- id: mastercard-gha-discovery
+  network: Mastercard
+  programme: GHA DISCOVERY
+  kind: hotel_loyalty_status
+  source_url: https://specials.priceless.com/en-sg/offers/GHA_DISCOVERY?Oid=202111090004
+  last_verified: 2026-12-30
+  effective_to:
+    value: 2026-12-31
+    source_url: https://specials.priceless.com/en-sg/offers/GHA_DISCOVERY?Oid=202111090004
+    quote: This offer is valid until 31 December 2026.
+    source_type: network
+    last_verified: 2026-12-30
+  status_duration:
+    value: one year, plus the remaining months of the calendar year
+    source_url: https://specials.priceless.com/en-sg/offers/GHA_DISCOVERY?Oid=202111090004
+    quote: Complimentary fast-track elite status is valid for one year, plus the remaining months of the calendar year.
+    source_type: network
+    last_verified: 2026-12-30
+  eligible_cards:
+    value: World Legend, World Elite, World, Platinum and Titanium Mastercard cards
+    source_url: https://specials.priceless.com/en-sg/offers/GHA_DISCOVERY?Oid=202111090004
+    quote: Exclusively for Mastercard World Legend, World Elite, World, Platinum and Titanium cards issued in selected Asia Pacific markets.
+    source_type: network
+    last_verified: 2026-12-30
+  eligible_markets:
+    value: includes Singapore
+    source_url: https://specials.priceless.com/en-sg/offers/GHA_DISCOVERY?Oid=202111090004
+    quote: 'This offer is available to holders of World Legend, World Elite, World, Platinum and Titanium Mastercard cards whose cards were issued in the following markets: China, Hong Kong, Japan, Korea, Macau, Taiwan, India, Indonesia, Malaysia, Myanmar, Philippines, Singapore, Sri Lanka, Thailand, Vietnam, Australia, New Zealand.'
+    source_type: network
+    last_verified: 2026-12-30
+  tier_table:
+  - mastercard_tiers:
+    - Platinum
+    - Titanium
+    loyalty_status:
+      value: GHA DISCOVERY Gold
+      source_url: https://specials.priceless.com/en-sg/offers/GHA_DISCOVERY?Oid=202111090004
+      quote: 'Mastercard Platinum & Titanium cardholders enjoy exclusive fast-track to GHA DISCOVERY Gold:'
+      source_type: network
+      last_verified: 2026-12-30
+  - mastercard_tiers:
+    - World
+    loyalty_status:
+      value: GHA DISCOVERY Platinum
+      source_url: https://specials.priceless.com/en-sg/offers/GHA_DISCOVERY?Oid=202111090004
+      quote: 'Mastercard World cardholders enjoy exclusive fast-track to GHA DISCOVERY Platinum:'
+      source_type: network
+      last_verified: 2026-12-30
+  - mastercard_tiers:
+    - World Elite
+    - World Legend
+    loyalty_status:
+      value: GHA DISCOVERY Titanium
+      source_url: https://specials.priceless.com/en-sg/offers/GHA_DISCOVERY?Oid=202111090004
+      quote: Mastercard World Legend and World Elite cardholders enjoy exclusive fast-track to GHA DISCOVERY Titanium
+      source_type: network
+      last_verified: 2026-12-30
+  steps:
+  - value: Visit Mastercard redemption, then open Experience GHA DISCOVERY
+    source_url: https://specials.priceless.com/en-sg/offers/GHA_DISCOVERY?Oid=202111090004
+    quote: Visit https://redemption.mastercard.com
+    source_type: network
+    last_verified: 2026-12-30
+  - value: Choose Experience GHA DISCOVERY and Use Now
+    source_url: https://specials.priceless.com/en-sg/offers/GHA_DISCOVERY?Oid=202111090004
+    quote: Click on 'Experience GHA DISCOVERY'
+    source_type: network
+    last_verified: 2026-12-30
+  limits:
+  - value: present the eligible Mastercard at check-in and check-out
+    source_url: https://specials.priceless.com/en-sg/offers/GHA_DISCOVERY?Oid=202111090004
+    quote: must present their eligible Mastercard card at check-in to avail of member benefits and check-out when settling the accommodation payment
+    source_type: network
+    last_verified: 2026-12-30
+  - value: card name must match the GHA DISCOVERY profile
+    source_url: https://specials.priceless.com/en-sg/offers/GHA_DISCOVERY?Oid=202111090004
+    quote: Name(s) on the eligible Mastercard card must match the name on the GHA DISCOVERY member profile utilising the product or services at the hotel.
+    source_type: network
+    last_verified: 2026-12-30
+  - value: status sharing does not apply
+    source_url: https://specials.priceless.com/en-sg/offers/GHA_DISCOVERY?Oid=202111090004
+    quote: Status sharing does not apply.
+    source_type: network
+    last_verified: 2026-12-30
+  - value: a higher existing GHA DISCOVERY level is not downgraded
+    source_url: https://specials.priceless.com/en-sg/offers/GHA_DISCOVERY?Oid=202111090004
+    quote: If the cardholder's existing membership level is higher than the membership level offered through the partnership campaign, the member's membership will not be downgraded.
+    source_type: network
+    last_verified: 2026-12-30
+  notes:
+  - World Select is not named on this page.
+  - No dollar value is recorded for the status.
+- id: mastercard-wyndham-rewards
+  network: Mastercard
+  programme: Wyndham Rewards
+  kind: hotel_loyalty_status
+  source_url: https://specials.priceless.com/en-sg/offers/Wyndham_Hotels_&_Resorts?Oid=201912180093
+  last_verified: 2026-12-30
+  effective_to:
+    value: 2026-12-31
+    source_url: https://specials.priceless.com/en-sg/offers/Wyndham_Hotels_&_Resorts?Oid=201912180093
+    quote: The Promotion is valid till 31 December 2026 (this date inclusive).
+    source_type: network
+    last_verified: 2026-12-30
+  status_duration:
+    value: 12 consecutive months from the date of upgrade
+    source_url: https://specials.priceless.com/en-sg/offers/Wyndham_Hotels_&_Resorts?Oid=201912180093
+    quote: the upgraded Wyndham Rewards membership tier will be valid for a period of 12 consecutive months from the date of upgrade.
+    source_type: network
+    last_verified: 2026-12-30
+  eligible_cards:
+    value: World Legend, World Elite, World, Platinum, Titanium, Standard and Gold Mastercard cards
+    source_url: https://specials.priceless.com/en-sg/offers/Wyndham_Hotels_&_Resorts?Oid=201912180093
+    quote: Mastercard World Legend, World Elite, World, Platinum, Titanium, Standard and Gold cardholders enjoy complimentary fast-track membership status without the need to accumulate nights.
+    source_type: network
+    last_verified: 2026-12-30
+  registration_deadline:
+    value: 2026-12-31
+    source_url: https://specials.priceless.com/en-sg/offers/Wyndham_Hotels_&_Resorts?Oid=201912180093
+    quote: Eligible Mastercard Cardholders must complete their registration submission by 31 December 2026 (this date inclusive).
+    source_type: network
+    last_verified: 2026-12-30
+  fulfilment:
+    value: within 6 weeks from the date of submission
+    source_url: https://specials.priceless.com/en-sg/offers/Wyndham_Hotels_&_Resorts?Oid=201912180093
+    quote: Cardholders will enjoy the Mastercard complimentary/fast track offer within 6 weeks from the date of Mastercard cardholders' submission.
+    source_type: network
+    last_verified: 2026-12-30
+  tier_table:
+  - mastercard_tiers:
+    - Standard
+    - Gold
+    - Platinum
+    - Titanium
+    loyalty_status:
+      value: Wyndham Rewards Gold
+      source_url: https://specials.priceless.com/en-sg/offers/Wyndham_Hotels_&_Resorts?Oid=201912180093
+      quote: 'Platinum, Titanium, Standard and Gold Mastercard cardholders: Complimentary Gold level membership'
+      source_type: network
+      last_verified: 2026-12-30
+  - mastercard_tiers:
+    - World
+    loyalty_status:
+      value: Wyndham Rewards Platinum
+      source_url: https://specials.priceless.com/en-sg/offers/Wyndham_Hotels_&_Resorts?Oid=201912180093
+      quote: 'World Mastercard cardholders: Complimentary Platinum level membership'
+      source_type: network
+      last_verified: 2026-12-30
+  - mastercard_tiers:
+    - World Elite
+    - World Legend
+    loyalty_status:
+      value: Wyndham Rewards Diamond
+      source_url: https://specials.priceless.com/en-sg/offers/Wyndham_Hotels_&_Resorts?Oid=201912180093
+      quote: 'World Legend and World Elite Mastercard cardholders: Complimentary Diamond level membership'
+      source_type: network
+      last_verified: 2026-12-30
+  steps:
+  - value: Join Wyndham Rewards first
+    source_url: https://specials.priceless.com/en-sg/offers/Wyndham_Hotels_&_Resorts?Oid=201912180093
+    quote: Sign up for Wyndham Rewards Member before proceeding.
+    source_type: network
+    last_verified: 2026-12-30
+  - value: Get a one-time code from Mastercard redemption
+    source_url: https://specials.priceless.com/en-sg/offers/Wyndham_Hotels_&_Resorts?Oid=201912180093
+    quote: Click on "Get code" to obtain your one-time unique security code.
+    source_type: network
+    last_verified: 2026-12-30
+  - value: Email the code, Wyndham Rewards Member ID and cardmember name to Wyndham
+    source_url: https://specials.priceless.com/en-sg/offers/Wyndham_Hotels_&_Resorts?Oid=201912180093
+    quote: Once you retrieve your unique security code, using the email address registered on Wyndham Rewards Membership, contact Wyndham Concierge
+    source_type: network
+    last_verified: 2026-12-30
+  limits:
+  - value: primary account holder only
+    source_url: https://specials.priceless.com/en-sg/offers/Wyndham_Hotels_&_Resorts?Oid=201912180093
+    quote: An "Eligible Mastercard Cardholder" is defined as an individual who is eligible for this offer and the primary account holder of a valid, currently issued Mastercard payment card.
+    source_type: network
+    last_verified: 2026-12-30
+  - value: one upgrade request per person
+    source_url: https://specials.priceless.com/en-sg/offers/Wyndham_Hotels_&_Resorts?Oid=201912180093
+    quote: Each Eligible Mastercard Cardholder is entitled to submit only ONE upgrade request under this promotion, regardless of the Wyndham Rewards membership tier (e.g., Gold, Platinum, Diamond) being requested.
+    source_type: network
+    last_verified: 2026-12-30
+  - value: one request however many cards or Wyndham accounts the person holds
+    source_url: https://specials.priceless.com/en-sg/offers/Wyndham_Hotels_&_Resorts?Oid=201912180093
+    quote: This limit of one request applies per individual, irrespective of the number of Mastercard cards they may hold, or the number of Wyndham Rewards accounts they may have.
+    source_type: network
+    last_verified: 2026-12-30
+  - value: Wyndham Rewards membership required before registering
+    source_url: https://specials.priceless.com/en-sg/offers/Wyndham_Hotels_&_Resorts?Oid=201912180093
+    quote: Mastercard cardholder is required to be a Wyndham Rewards' member prior to registering for the Mastercard complimentary / fast track program.
+    source_type: network
+    last_verified: 2026-12-30
+  notes:
+  - The Singapore-locale page labels this offer Global. The terms on that page do not list issuing markets.
+  - World Select is not named on this page.
+  - No dollar value is recorded for the status.
+  - The page's Wyndham contact email is omitted here.

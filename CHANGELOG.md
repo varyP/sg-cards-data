@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-30: Mastercard hotel status perks (schema, data, tooling)
+- New standalone file `data/network_perks.yaml` and generated `data/network_perks.json` for two time-limited Mastercard hotel status offers: GHA DISCOVERY and Wyndham Rewards. Checked 2026-12-30 on Mastercard Priceless Specials.
+- Each perk has a tier table, steps, limits, source, quote, last-verified date and end date `2026-12-31`. After that date in Asia/Singapore, consumers hide the perk.
+- No card is linked to a Mastercard tier. Readers are told to check the card's tier. World Select stays unmapped. These rows never affect earn rates or ranking.
+- Card welcome offers and sign-up gifts stay outside this dataset.
+- `data/index.json` is unchanged, so existing card-list readers keep working.
+
 ## 2026-12-30: DBS Woman's World first-year waiver no longer stated (data)
 - `dbs-womans-world` `facts.fees.first_year_waiver`: `waived` → `null`. The World card's Eligibility & Fees section on the product page no longer states an annual fee waiver (checked 2026-12-30). The S$15,000 waiver on the same page is for DBS Woman's Card only. Fixes #279.
 

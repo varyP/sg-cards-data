@@ -79,6 +79,7 @@ fetch_rules:
   - {prefix: "https://www.americanexpress.com/", method: manual}
   - {prefix: "https://www.hsbc.com.sg/content/dam/", method: manual}   # robots: Disallow /*.pdf$
   - {prefix: "https://av.sc.com/", method: manual}                     # robots: Disallow *.pdf$
+  - {prefix: "https://specials.priceless.com/", method: headless}      # static fetch returns 403
 
 # Keywords for the daily change-signal matcher (case-insensitive).
 change_keywords: ["devalu", "earn rate", "mpd", "miles per", "cashback", "cap", "min spend", "minimum spend",

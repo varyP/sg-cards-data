@@ -24,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sgcards_lib import (ROOT, FetchError, card_files, dump_card, fetch_text, fetch_urls_concurrent,  # noqa: E402
                          iter_facts, load_snapshots, load_sources, load_yaml, method_for, norm, save_snapshots,
                          section_fingerprint, today)
+from network_perks import PERKS_YAML, dump_perks, iter_perk_facts, load_perks, write_export  # noqa: E402
 
 
 def provenance_targets(doc):
@@ -72,9 +73,17 @@ def main() -> int:
         for path in card_files()
         if not args.card or path.stem == args.card
     ]
+    perk_doc = None if args.card else (load_perks() if PERKS_YAML.exists() else None)
     url_methods: dict[str, str] = {}
     for _, doc in loaded:
         for _, obj in provenance_targets(doc):
+            url = obj["source_url"]
+            if url not in url_methods:
+                method = method_for(url, sources)
+                if method != "manual":
+                    url_methods[url] = method
+    if perk_doc:
+        for _, obj in iter_perk_facts(perk_doc):
             url = obj["source_url"]
             if url not in url_methods:
                 method = method_for(url, sources)
@@ -110,6 +119,43 @@ def main() -> int:
                 changed = True
         if changed and not args.no_bump:
             path.write_text(dump_card(doc))  # canonical: no anchors, stable quoting
+            results["bumped"] += 1
+    if perk_doc:
+        perk_changed = False
+        perk_ok = True
+        for key, obj in iter_perk_facts(perk_doc):
+            method = method_for(obj["source_url"], sources)
+            fid = f"network_perks:{key}"
+            if method == "manual":
+                results["manual_skipped"] += 1
+                perk_ok = False
+                continue
+            results["checked"] += 1
+            status, fp = check_one(obj, text_by_url, failures, method, args.cache_dir)
+            if status == "fetch_failed":
+                results["fetch_failed"].append({"fact": fid, "url": obj["source_url"], "error": failures[obj["source_url"]]})
+                perk_ok = False
+                continue  # NEVER bump on failure
+            if status == "quote_missing":
+                results["quote_missing"].append({"fact": fid, "url": obj["source_url"], "quote": obj["quote"]})
+                perk_ok = False
+                continue
+            results["ok"] += 1
+            old = snaps.get(fid, {}).get("sha256")
+            if old and old != fp:
+                results["section_changed"].append({"fact": fid, "url": obj["source_url"]})
+            new_snaps[fid] = {"url": obj["source_url"], "sha256": fp}
+            if str(obj.get("last_verified")) != str(today()):
+                obj["last_verified"] = today()
+                perk_changed = True
+        if perk_ok:
+            for perk in perk_doc.get("perks") or []:
+                if str(perk.get("last_verified")) != str(today()):
+                    perk["last_verified"] = today()
+                    perk_changed = True
+        if perk_changed and not args.no_bump:
+            PERKS_YAML.write_text(dump_perks(perk_doc))
+            write_export(perk_doc)
             results["bumped"] += 1
     save_snapshots(new_snaps)
     out = ROOT / "reports" / "reverify-latest.json"

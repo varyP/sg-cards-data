@@ -12,10 +12,13 @@ FAILS (exit 1) on:
     differ may claim the same purchases; rows with the same or no relationship still clash
   * a statement name that is not in its own quote
   * data/index.json missing or out of date (regenerate with scripts/build_index.py)
+  * network-perk schema errors, a missing end date, World Select mapped to a status,
+    a perk that affects earn rates or ranking, or a stale data/network_perks.json
 WARNS on:
   * facts older than 30 days (warn) / 60 days (stale: bot must not state as current)
   * numeric value not visible in its own quote (unless derived: true)
   * third_party-only numeric facts, expired promos (effective_to passed)
+  * a network perk whose end date is today or has passed (Asia/Singapore); hide it after that date
 Usage: python scripts/validate.py [--json] [--today YYYY-MM-DD]
 """
 from __future__ import annotations
@@ -30,6 +33,14 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sgcards_lib import ROOT, as_date, card_files, iter_facts, load_yaml, norm, today  # noqa: E402
 from build_index import index_is_current  # noqa: E402
+from network_perks import (  # noqa: E402
+    PERKS_SCHEMA,
+    PERKS_YAML,
+    export_is_current,
+    iter_perk_facts,
+    load_perks,
+    perk_problems,
+)
 
 import jsonschema  # noqa: E402
 
@@ -224,6 +235,25 @@ def main() -> int:
     # 5) generated card index (data/index.json) must match the card files (repo run only)
     if not args.cards_dir and not index_is_current(docs=loaded_docs):
         errors.append("data/index.json is missing or out of date: run python scripts/build_index.py and commit it")
+
+    # 6) standalone network-tier perks (repo run only; never used for earn rates)
+    if not args.cards_dir:
+        if not PERKS_YAML.exists():
+            errors.append("data/network_perks.yaml is missing")
+        else:
+            perk_doc = load_perks()
+            perk_schema = json.loads(PERKS_SCHEMA.read_text())
+            perk_validator = jsonschema.Draft202012Validator(perk_schema)
+            for err in perk_validator.iter_errors(jsonable(perk_doc)):
+                loc = "/".join(str(p) for p in err.absolute_path)
+                errors.append(f"network_perks: schema: {loc}: {err.message[:200]}")
+            perk_errors, perk_warnings = perk_problems(perk_doc, now)
+            errors += [f"network_perks: {e}" for e in perk_errors]
+            warnings += [f"network_perks: {w}" for w in perk_warnings]
+            stats["network_perks"] = len(perk_doc.get("perks") or [])
+            stats["network_perk_facts"] = sum(1 for _ in iter_perk_facts(perk_doc))
+            if not export_is_current(perk_doc):
+                errors.append("data/network_perks.json is missing or out of date: run python scripts/build_index.py and commit it")
 
     verified = stats["verified"] or 1
     stats["pct_issuer_verified_fresh"] = round(100 * min(stats["fresh"], stats["issuer"]) / max(stats["facts"], 1), 1)

@@ -83,6 +83,30 @@ def main() -> int:
                     break
         bumped_files += 1
         bumped_facts += n
+    perk_rel = "data/network_perks.yaml"
+    old_perk = _git_show(args.base, perk_rel)
+    new_perk_path = ROOT / perk_rel
+    if old_perk is not None and new_perk_path.exists():
+        new_perk = new_perk_path.read_text()
+        if old_perk != new_perk:
+            old_d, new_d = {}, {}
+            if _strip(yaml.safe_load(old_perk), old_d) != _strip(yaml.safe_load(new_perk), new_d):
+                problems.append(f"{perk_rel}: content other than last_verified changed")
+            else:
+                n = 0
+                for k, nv in new_d.items():
+                    ov = old_d.get(k)
+                    if ov == nv:
+                        continue
+                    n += 1
+                    if ov is None or nv is None or nv < ov:
+                        problems.append(f"{perk_rel}{k}: last_verified {ov} -> {nv} (must move forward)")
+                    elif nv > today():
+                        problems.append(f"{perk_rel}{k}: last_verified {nv} is in the future")
+                if set(old_d) != set(new_d):
+                    problems.append(f"{perk_rel}: set of last_verified fields changed")
+                bumped_files += 1
+                bumped_facts += n
     for p in problems:
         print("ERROR", p)
     print(f"bump diff vs {args.base}: {bumped_files} card files, {bumped_facts} last_verified dates moved; "
