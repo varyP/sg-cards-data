@@ -103,5 +103,21 @@ facts:
     fee_sgd:
       value: null
       null_reason: 'Not applicable or not extracted: cashback card / no points conversion step identified.'
-pending_changes: []
+pending_changes:
+- field: facts.exclusions
+  old_value: null
+  new_value:
+    value: no_rewards
+    category: other services, parking, hospitals
+    mccs:
+    - '7299'
+    - '7523'
+    - '8062'
+    - '8999'
+  announced_date: null
+  effective_date: 2027-02-01
+  source_url: https://trustbank.sg/faqs/linkpoints/
+  quote: 'From 1 February 2027, transactions under the following MCCs will be classified as ineligible: 7299, 7523, 8062 and 8999.'
+  source_type: issuer
+  last_verified: 2026-12-30
 notes: []

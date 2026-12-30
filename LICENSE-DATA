@@ -3,7 +3,7 @@ sg-cards-data: data licence (CC BY 4.0)
 Copyright (c) 2026 sg-cards-data contributors
 
 Licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0):
-  data/ (card files and data/index.json), sources.yaml, tests/eval_set.yaml,
+  data/ (card files, data/index.json, network perk files), sources.yaml, tests/eval_set.yaml,
   snapshots/, reports/ and the documentation (README.md, REVIEW.md, CHANGELOG.md, bot/).
 Code (scripts/, .github/workflows/, schema/, test code) is under the MIT licence in LICENSE.
 
