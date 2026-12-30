@@ -75,14 +75,19 @@ perks:
       source_type: network
       last_verified: 2026-12-30
   steps:
-  - value: Visit Mastercard redemption, then open Experience GHA DISCOVERY
+  - value: Visit https://redemption.mastercard.com
     source_url: https://specials.priceless.com/en-sg/offers/GHA_DISCOVERY?Oid=202111090004
     quote: Visit https://redemption.mastercard.com
     source_type: network
     last_verified: 2026-12-30
-  - value: Choose Experience GHA DISCOVERY and Use Now
+  - value: Click on Experience GHA DISCOVERY
     source_url: https://specials.priceless.com/en-sg/offers/GHA_DISCOVERY?Oid=202111090004
     quote: Click on 'Experience GHA DISCOVERY'
+    source_type: network
+    last_verified: 2026-12-30
+  - value: Click Use Now
+    source_url: https://specials.priceless.com/en-sg/offers/GHA_DISCOVERY?Oid=202111090004
+    quote: Click 'Use Now'
     source_type: network
     last_verified: 2026-12-30
   limits:
@@ -180,12 +185,12 @@ perks:
     quote: Sign up for Wyndham Rewards Member before proceeding.
     source_type: network
     last_verified: 2026-12-30
-  - value: Get a one-time code from Mastercard redemption
+  - value: Click on Get code to obtain a one-time unique security code
     source_url: https://specials.priceless.com/en-sg/offers/Wyndham_Hotels_&_Resorts?Oid=201912180093
     quote: Click on "Get code" to obtain your one-time unique security code.
     source_type: network
     last_verified: 2026-12-30
-  - value: Email the code, Wyndham Rewards Member ID and cardmember name to Wyndham
+  - value: Contact Wyndham Concierge with the one-time unique security code
     source_url: https://specials.priceless.com/en-sg/offers/Wyndham_Hotels_&_Resorts?Oid=201912180093
     quote: Once you retrieve your unique security code, using the email address registered on Wyndham Rewards Membership, contact Wyndham Concierge
     source_type: network
