@@ -8,10 +8,13 @@ Information only, not financial advice. Card terms change: always confirm on the
 |---|---|
 | `data/cards/*.yaml` | One file per card; the current count is the `count` field in `data/index.json`. Every fact has `value`, `source_url`, a verbatim `quote` and `last_verified`, or `value: null` with a `null_reason`. An earn row's `counts_for` says which purchases it pays for, and optional `relationship` says which banking relationship a rate applies to (see `AGENTS.md`). |
 | `data/index.json` | Generated card list (`id`, `issuer`, `name`, `path`). **Use this to find cards** instead of listing files through the GitHub API (unauthenticated calls are rate-limited). |
+| `data/network_perks.yaml` | Standalone Mastercard-tier hotel status perks (GHA DISCOVERY, Wyndham Rewards). Not attached to card files. Each perk has a tier table, steps, limits, source, quote, `last_verified` and `effective_to`. |
+| `data/network_perks.json` | Generated export of `data/network_perks.yaml` for the site and iOS app. Hide a perk after `effective_to` in Asia/Singapore. Show `check your card's tier`; do not infer a tier from the card name. These rows never affect earn rates or ranking. |
 | `schema/card.schema.json` | JSON Schema for card files |
+| `schema/network_perks.schema.json` | JSON Schema for network-tier perks |
 | `sources.yaml` | Source tiers, allowlist, blacklist, fetch rules, change keywords, card aliases |
 | `scripts/validate.py` | Fails on schema errors, numbers without provenance, expired pending changes, future dates, and a missing or stale `data/index.json`. Warns on facts older than 30/60 days. |
-| `scripts/build_index.py` | Regenerates `data/index.json` from the card files (`--check` to verify only) |
+| `scripts/build_index.py` | Regenerates `data/index.json` from the card files and `data/network_perks.json` from `data/network_perks.yaml` (`--check` to verify only) |
 | `scripts/check_bump_diff.py` | Guard for the weekly re-verify PR: card files may differ from `HEAD` only in `last_verified` (dates move forward only); `--strict-text` also flags re-dump noise |
 | `scripts/scan_feeds.py` | Daily: Tier 2 RSS + issuer page diffs, sends signals to issues (issuer/Tier 2) or a digest (everything else) |
 | `scripts/reverify.py` | Weekly: re-fetches sources, bumps `last_verified` only when the exact quote is still present, section-fingerprint diff |
@@ -90,7 +93,7 @@ create and approve pull requests"*; without it the job pushes the branch and ope
 ## Run locally
 ```bash
 python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
-python scripts/build_index.py   # after adding, renaming or editing a card's id/issuer/name
+python scripts/build_index.py   # after adding, renaming or editing a card's id/issuer/name, or editing network perks
 python scripts/validate.py
 python scripts/sync_skill_refs.py --check
 python -m unittest discover -s tests -v
@@ -107,6 +110,15 @@ Reuse the data freely, including commercially, with attribution: "sg-cards-data 
 CC BY 4.0" plus a link to this repository and a note of any changes. The short `quote` excerpts are
 from issuer and regulator documents and stay with their owners; they are here only so each fact can
 be checked, and are not relicensed. Card names and trademarks belong to their owners.
+
+## Network-tier hotel status
+`data/network_perks.json` is the file the web and iOS apps should read for Mastercard hotel status.
+It is separate from `data/index.json` and from each card file.
+
+- Hide a perk when today in Asia/Singapore is after `effective_to.value`. The end date itself still counts.
+- Card Mastercard tiers are unknown here. Show the tier table and `check your card's tier`.
+- Do not use these perks to pick an earn rate or to rank cards.
+- Card welcome offers and sign-up gifts are still not recorded as dataset facts.
 
 ## Notes on content
 Quotes are short excerpts from issuer documents, kept only so each fact can be checked. Card names
