@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-30: DBS Woman's World first-year waiver no longer stated (data)
+- `dbs-womans-world` `facts.fees.first_year_waiver`: `waived` → `null`. The World card's Eligibility & Fees section on the product page no longer states an annual fee waiver (checked 2026-12-30). The S$15,000 waiver on the same page is for DBS Woman's Card only. Fixes #279.
+
 ## 2026-12-30: OCBC foreign currency fee re-quoted (data)
 - OCBC 365, OCBC 90°N and OCBC Rewards: the FX fee quote no longer appeared in OCBC's Fees & Charges for Credit Cards PDF, which was reworded (version date 22 December 2026). Re-quoted from the new wording, which states the 3.25% fee directly, so `derived` is dropped. The fee is still 3.25%. `last_verified` 2026-12-30. Fixes #274, #275 and #276.
 

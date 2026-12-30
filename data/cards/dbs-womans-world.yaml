@@ -30,12 +30,9 @@ facts:
       source_type: issuer
       last_verified: 2026-12-28
     first_year_waiver:
-      value: waived
-      note: First year waived.
-      source_url: https://www.dbs.com.sg/i-bank/cards/credit-cards/dbs-woman-mastercard-card
-      quote: 1 year Charge at least S$25,000 to your card each year to waive the annual fee for the following year.
-      source_type: issuer
-      last_verified: 2026-10-03
+      value: null
+      null_reason: The World card's Eligibility & Fees section on the product page no longer states an annual fee waiver (checked 2026-12-30).
+      source_url_to_check: https://www.dbs.com.sg/i-bank/cards/credit-cards/dbs-woman-mastercard-card
     spend_based_waiver:
       value: ceased
       effective_date: 2026-08-01
