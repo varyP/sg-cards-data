@@ -71,9 +71,6 @@ facts:
     min_spend:
       value: null
       null_reason: No minimum-spend condition extracted with a quote; check T&C.
-    counts_for:
-    - everything_else: true
-      note: Foreign-currency purchases are paid by foreign_base.
   - category: foreign_base
     rate:
       value: 0.05
@@ -91,8 +88,6 @@ facts:
     min_spend:
       value: null
       null_reason: No minimum-spend condition extracted with a quote; check T&C.
-    counts_for:
-    - currencies: foreign
   exclusions:
   - value: null
     null_reason: Not extracted.
