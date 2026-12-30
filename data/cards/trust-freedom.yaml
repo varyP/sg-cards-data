@@ -182,8 +182,18 @@ facts:
     source_type: issuer
     last_verified: 2026-12-28
   exclusions:
+  - category: other services
+    value: no_rewards
+    mccs:
+    - '7299'
+    - '7399'
+    - '8999'
+    source_url: https://trustbank.sg/legal/trust-freedom-credit-card-product-terms/
+    quote: Other services – 7299, 7399, 8999.
+    source_type: issuer
+    last_verified: 2026-12-30
   - value: null
-    null_reason: Ineligible transactions listed in Trust FAQs/Product Terms; not extracted.
+    null_reason: Other ineligible transactions are listed in Trust FAQs/Product Terms; not fully extracted.
   conversion:
     ratio:
       value: 1 Trust Mile = 1 KrisFlyer mile (or 1 Max mile)
@@ -212,6 +222,21 @@ pending_changes:
   quote: will change to 2% stockback on Local Eligible Spend and 0.5% stockback on Foreign Eligible Spend from 1 Jan 2027.
   source_type: issuer
   last_verified: 2026-12-28
+- field: facts.exclusions
+  old_value: null
+  new_value:
+    value: no_rewards
+    category: parking, hospitals
+    mccs:
+    - '7523'
+    - '8062'
+    note: MCC 7523 will also be removed from the Bonus cashback Transport category; no base or bonus cashback.
+  announced_date: null
+  effective_date: 2027-02-01
+  source_url: https://trustbank.sg/faqs/credit-card/
+  quote: From 1 February 2027, spend under MCCs 7523 and 8062 will be excluded from earning rewards on your Freedom card. MCC 7523 will also be removed from the Bonus cashback Transport category. This means that spends under MCC 7523 will no longer earn any rewards, including base and bonus cashback.
+  source_type: issuer
+  last_verified: 2026-12-30
 notes:
 - 'Trust''s canonical domain is trustbank.sg. Product page is JS-rendered (fetch: headless).'
 - 'Issue #8: the Miles, Unlimited cashback and Bonus cashback mode rates are published only as images in the Key Facts Sheet (Version 3, last updated 21 September 2026), so they stay null until a text source is found. The 2027 Stockback change in pending_changes applies to the Stockback mode only.'
