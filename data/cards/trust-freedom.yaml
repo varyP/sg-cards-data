@@ -186,6 +186,7 @@ facts:
     value: no_rewards
     mccs:
     - '7299'
+    - '7399'
     - '8999'
     source_url: https://trustbank.sg/legal/trust-freedom-credit-card-product-terms/
     quote: Other services – 7299, 7399, 8999.
