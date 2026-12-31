@@ -89,6 +89,51 @@ facts:
       quote: Cardmember needs to spend at least S$500 in a calendar month (including Bonus and non-Bonus Categories) to be eligible for the 5% cashback or the 10X TREATS Points for the respective cards.
       source_type: issuer
       last_verified: 2026-12-01
+    counts_for:
+    - categories:
+      - dining
+      - food_delivery
+      note: Dine is MCC 5811, 5812, 5814 and 5462 (T&C clause 1.1). Bars (5813) aren't on the list.
+      source_url: https://www.maybank2u.com.sg/iwov-resources/sg/pdf/cards/xl-privileges-tp-tnc.pdf
+      quote: 'Caterers, Restaurant Dining, Fast Food Eateries, Bakeries, Food Deliveries locally'
+      source_type: issuer
+      last_verified: 2026-12-31
+    - categories:
+      - shopping
+      mccs:
+      - '5262'
+      - '5310'
+      - '5311'
+      - '5331'
+      - '5399'
+      - '5621'
+      - '5631'
+      - '5651'
+      - '5655'
+      - '5661'
+      - '5691'
+      - '5699'
+      - '5941'
+      note: T&C clause 1.1 describes these as 'Apparels, Departmental Store, Sports/Riding Apparels Stores, Sporting Goods Stores locally'. Electronics, furniture, pharmacies and other shops earn the base rate.
+      source_url: https://www.maybank2u.com.sg/iwov-resources/sg/pdf/cards/xl-privileges-tp-tnc.pdf
+      quote: '5262, 5310, 5311, 5331, 5399, 5621, 5631, 5651, 5655, 5661, 5691, 5699 and 5941'
+      source_type: issuer
+      last_verified: 2026-12-31
+    - categories:
+      - travel
+      - airlines
+      mccs:
+      - '3000-3299'
+      - '3300-3308'
+      - '4511'
+      - '4722'
+      - '7011'
+      note: T&C clause 1.1 describes these as 'Airlines, Travel Agencies locally'. 7011 is hotels.
+      source_url: https://www.maybank2u.com.sg/iwov-resources/sg/pdf/cards/xl-privileges-tp-tnc.pdf
+      quote: '3000 - 3299, 3300 - 3308, 4511, 4722, 7011'
+      source_type: issuer
+      last_verified: 2026-12-31
+    - currencies: foreign
   - category: other
     rate:
       value: 5
@@ -104,6 +149,9 @@ facts:
     min_spend:
       value: null
       null_reason: No minimum-spend condition extracted with a quote; check T&C.
+    counts_for:
+    - everything_else: true
+      note: Play, Maybank's fourth bonus category, has no category here yet, so it isn't matched.
   overseas_processed_sgd_fee_pct:
     value: 1
     unit: pct_up_to

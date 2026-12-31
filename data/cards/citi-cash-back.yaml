@@ -72,6 +72,25 @@ facts:
       quote: Receive bonus cash back in selected categories when you spend a minimum of S$800 in a statement month.
       source_type: issuer
       last_verified: 2026-12-28
+    counts_for:
+    - categories:
+      - petrol
+      currencies: any
+      except:
+      - dining
+      - groceries
+      note: Service stations and fuel dispensers (MCC 5541 and 5542, FAQ 2), worldwide. Food or groceries bought at a station are left to dining_and_groceries, the lower rate, because the MCC decides and can't be told from the words.
+    - categories:
+      - ride_hailing
+      - taxi
+      except:
+      - dining
+      - groceries
+      note: Food and groceries from the same companies are left to dining_and_groceries. MCC 4121, and only when the transaction description starts with a name on Citi's list (FAQ 2), so an operator that isn't listed earns the base rate. Bus and train fares aren't private commute, and transit doesn't count towards the S$800 minimum (FAQ 3 xi). Singapore dollars only here; the product page's footnote also says Private Commute transactions worldwide, which isn't recorded yet.
+      source_url: https://www.citibank.com.sg/credit-cards/cashback/citi-cash-back-card/pdf/frequently-asked-questions.pdf
+      quote: Transaction descriptions starting with abovementioned merchant names and with MCC 4121 are deemed as private commute transactions.
+      source_type: issuer
+      last_verified: 2026-12-31
   - category: dining_and_groceries
     rate:
       value: 6
@@ -99,6 +118,12 @@ facts:
       quote: Receive bonus cash back in selected categories when you spend a minimum of S$800 in a statement month.
       source_type: issuer
       last_verified: 2026-12-28
+    counts_for:
+    - categories:
+      - dining
+      - groceries
+      currencies: any
+      note: Dining is caterers, restaurants and fast food (MCC 5811, 5812 and 5814) and groceries is MCC 5411 (FAQ 2). Bars (5813) aren't on Citi's list. Citi goes by MCC and doesn't name food delivery apps.
   - category: other
     rate:
       value: 0.2
@@ -122,6 +147,9 @@ facts:
       quote: If you spend less than the minimum required spend, you will still earn 0.2% cash back on your qualifying retail spend.
       source_type: issuer
       last_verified: 2026-12-28
+    counts_for:
+    - everything_else: true
+      note: Petrol, private commute, dining and groceries are paid by their own rows.
   overseas_processed_sgd_fee_pct:
     value: 1
     unit: pct

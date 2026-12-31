@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-31: which purchases three more cards' rates pay for (data)
+- Citi PremierMiles, Citi Cash Back and Maybank XL Rewards earn rows now have `counts_for`. No rate, cap, minimum spend or
+  existing quote changes. The site's rankings stay the same on its sample purchases. A few other searches change: fast food
+  by name earns the dining rate (Citi, Maybank); on Maybank, "air ticket" earns 4 mpd, and Shopee coins, and food orders
+  that also mention groceries or a mart, show the base rate.
+- Maybank's Dine, Shop and Travel entries quote the MCCs in its T&C.
+- Citi Cash Back: dining, groceries and petrol count worldwide, private commute in Singapore dollars only for now. Citi's
+  footnote says private commute counts worldwide too, which is left for its own PR.
+- `tests/test_network_perks.py` only looks at perk errors, so facts checked after its pinned date don't fail it.
+
 ## 2026-12-31: banking-relationship rates (rules 2026-12-31.1)
 - Rule 5: a rate on an earn row with a `relationship` is only for customers with that relationship. The bot answers and
   compares with the row that has none, and gives a relationship rate only when the user says they have it or asks,
