@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "network_perks.schema.json",
+  "title": "Network-tier hotel loyalty status perks",
+  "description": "Standalone Mastercard-tier perks. Not attached to card files. Every fact carries value, source_url, quote, source_type and last_verified.",
+  "type": "object",
+  "required": ["schema_version", "consumer", "perks"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": 1},
+    "consumer": {
+      "type": "object",
+      "required": [
+        "timezone",
+        "hide_after_effective_to",
+        "hide_rule",
+        "card_tier",
+        "card_tier_prompt",
+        "affects_earn_rates",
+        "affects_card_ranking",
+        "unmapped_mastercard_tiers",
+        "notes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "timezone": {"const": "Asia/Singapore"},
+        "hide_after_effective_to": {"const": true},
+        "hide_rule": {"type": "string", "minLength": 20},
+        "card_tier": {"const": "unknown"},
+        "card_tier_prompt": {"const": "check your card's tier"},
+        "affects_earn_rates": {"const": false},
+        "affects_card_ranking": {"const": false},
+        "unmapped_mastercard_tiers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 2}
+        },
+        "notes": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "perks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/perk"}
+    }
+  },
+  "$defs": {
+    "url": {"type": "string", "pattern": "^https://"},
+    "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "quote": {"type": "string", "minLength": 8, "maxLength": 600},
+    "fact": {
+      "type": "object",
+      "required": ["value", "source_url", "quote", "source_type", "last_verified"],
+      "additionalProperties": false,
+      "properties": {
+        "value": {"not": {"type": "null"}},
+        "note": {"type": "string"},
+        "source_url": {"$ref": "#/$defs/url"},
+        "quote": {"$ref": "#/$defs/quote"},
+        "source_type": {"const": "network"},
+        "last_verified": {"$ref": "#/$defs/date"}
+      }
+    },
+    "perk": {
+      "type": "object",
+      "required": [
+        "id",
+        "network",
+        "programme",
+        "kind",
+        "source_url",
+        "last_verified",
+        "effective_to",
+        "status_duration",
+        "eligible_cards",
+        "tier_table",
+        "steps",
+        "limits"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+        "network": {"const": "Mastercard"},
+        "programme": {"type": "string", "minLength": 3},
+        "kind": {"const": "hotel_loyalty_status"},
+        "source_url": {"$ref": "#/$defs/url"},
+        "last_verified": {"$ref": "#/$defs/date"},
+        "effective_to": {"$ref": "#/$defs/fact"},
+        "status_duration": {"$ref": "#/$defs/fact"},
+        "eligible_cards": {"$ref": "#/$defs/fact"},
+        "eligible_markets": {"$ref": "#/$defs/fact"},
+        "registration_deadline": {"$ref": "#/$defs/fact"},
+        "fulfilment": {"$ref": "#/$defs/fact"},
+        "tier_table": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["mastercard_tiers", "loyalty_status"],
+            "additionalProperties": false,
+            "properties": {
+              "mastercard_tiers": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {"enum": ["Standard", "Gold", "Platinum", "Titanium", "World", "World Elite", "World Legend"]}
+              },
+              "loyalty_status": {"$ref": "#/$defs/fact"}
+            }
+          }
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/fact"}
+        },
+        "limits": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/fact"}
+        },
+        "notes": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

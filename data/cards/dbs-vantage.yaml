@@ -64,6 +64,9 @@ facts:
     min_spend:
       value: null
       null_reason: No minimum-spend condition extracted with a quote; check T&C.
+    counts_for:
+    - everything_else: true
+      note: Foreign-currency purchases are paid by overseas_fcy.
   - category: overseas_fcy
     rate:
       value: 2.2
@@ -78,6 +81,8 @@ facts:
     min_spend:
       value: null
       null_reason: No minimum-spend condition extracted with a quote; check T&C.
+    counts_for:
+    - currencies: foreign
   overseas_processed_sgd_fee_pct:
     value: 1
     unit: pct

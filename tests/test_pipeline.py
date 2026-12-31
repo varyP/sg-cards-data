@@ -254,6 +254,8 @@ class TestBotRules(unittest.TestCase):
             "never say \"no card beats x\"",
             "read live from that card's issuer page",        # cards outside the dataset
             "\"not in my checked list\"",
+            "if an earn row has a `relationship`, that rate is only for customers with that relationship",
+            "use the row without one by default",
             "in follow-up answers too",                      # citations in follow-ups
             "every shortlist",                               # disclaimer on every shortlist
             "on these numbers, x comes out ahead",           # outcomes, not orders

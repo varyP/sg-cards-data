@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Build data/index.json: one entry per card (id, issuer, name, path to the raw card file).
 
+Also regenerates data/network_perks.json from data/network_perks.yaml. That export is a separate
+file so existing readers of data/index.json keep the same card-list shape.
+
 Clients (including the chat bot) read this single file instead of listing data/cards/ through the
 GitHub API, which rate-limits unauthenticated callers. The output is deterministic (sorted by id, no
 timestamps) so scripts/validate.py can fail when it is out of date.
@@ -23,6 +26,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sgcards_lib import ROOT, card_files, load_yaml  # noqa: E402
+from network_perks import export_is_current, write_export  # noqa: E402
 
 INDEX_FILE = ROOT / "data" / "index.json"
 
@@ -57,13 +61,20 @@ def main() -> int:
     ap.add_argument("--check", action="store_true", help="only check that data/index.json is up to date")
     args = ap.parse_args()
     if args.check:
-        if index_is_current():
-            print("data/index.json is up to date")
+        stale = []
+        if not index_is_current():
+            stale.append("data/index.json")
+        if not export_is_current():
+            stale.append("data/network_perks.json")
+        if not stale:
+            print("data/index.json and data/network_perks.json are up to date")
             return 0
-        print("data/index.json is missing or out of date: run python scripts/build_index.py")
+        print(f"{' and '.join(stale)} missing or out of date: run python scripts/build_index.py")
         return 1
     INDEX_FILE.write_text(build_index())
+    write_export()
     print(f"wrote {INDEX_FILE.relative_to(ROOT)}")
+    print("wrote data/network_perks.json")
     return 0
 
 

@@ -69,6 +69,8 @@ facts:
     min_spend:
       value: null
       null_reason: No minimum-spend condition extracted with a quote; check T&C.
+    counts_for:
+    - currencies: foreign
   - category: local
     rate:
       value: 1.2
@@ -83,6 +85,9 @@ facts:
     min_spend:
       value: null
       null_reason: No minimum-spend condition extracted with a quote; check T&C.
+    counts_for:
+    - everything_else: true
+      note: Foreign-currency purchases are paid by overseas_fcy.
   exclusions:
   - value: null
     null_reason: Exclusions are in the TravelOne T&C PDF (robots-disallowed). Manual queue.
