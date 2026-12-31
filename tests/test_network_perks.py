@@ -59,7 +59,7 @@ class TestNetworkPerks(unittest.TestCase):
 
     def test_repo_validate_sees_perks(self):
         out = subprocess.run(
-            [sys.executable, str(ROOT / "scripts" / "validate.py"), "--json"],
+            [sys.executable, str(ROOT / "scripts" / "validate.py"), "--json", "--today", "2026-12-31"],
             capture_output=True, text=True,
         )
         res = json.loads(out.stdout)
