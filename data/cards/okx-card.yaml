@@ -50,7 +50,7 @@ facts:
       last_verified: 2026-12-31
     cap:
       value: 50
-      unit: usd
+      unit: usd_cashback
       period: calendar_month
       note: Total cashback cap for the applicable VIP tier. Settlement determines which calendar month a purchase counts toward.
       source_url: https://www.okx.com/en-sg/help/okx-card-cashback-program-sg
@@ -80,7 +80,7 @@ facts:
       last_verified: 2026-12-31
     cap:
       value: 400
-      unit: usd
+      unit: usd_cashback
       period: calendar_month
       note: Total cashback cap for the applicable VIP tier. Settlement determines which calendar month a purchase counts toward.
       source_url: https://www.okx.com/en-sg/help/okx-card-cashback-program-sg
@@ -110,7 +110,7 @@ facts:
       last_verified: 2026-12-31
     cap:
       value: 600
-      unit: usd
+      unit: usd_cashback
       period: calendar_month
       note: Total cashback cap for the applicable VIP tier. Settlement determines which calendar month a purchase counts toward.
       source_url: https://www.okx.com/en-sg/help/okx-card-cashback-program-sg
@@ -140,7 +140,7 @@ facts:
       last_verified: 2026-12-31
     cap:
       value: 800
-      unit: usd
+      unit: usd_cashback
       period: calendar_month
       note: Total cashback cap for the applicable VIP tier. Settlement determines which calendar month a purchase counts toward.
       source_url: https://www.okx.com/en-sg/help/okx-card-cashback-program-sg
@@ -170,7 +170,7 @@ facts:
       last_verified: 2026-12-31
     cap:
       value: 1000
-      unit: usd
+      unit: usd_cashback
       period: calendar_month
       note: Total cashback cap for the applicable VIP tier. Settlement determines which calendar month a purchase counts toward.
       source_url: https://www.okx.com/en-sg/help/okx-card-cashback-program-sg
@@ -185,35 +185,6 @@ facts:
       note: Qualifying retail purchases funded with USDG. The purchase currency can differ from the funding asset.
       source_url: https://www.okx.com/en-sg/help/singapore-regional-addendum-to-the-pay-wallet-terms
       quote: 'qualifying retail purchase transactions funded by USDG'
-      source_type: issuer
-      last_verified: 2026-12-31
-  - category: direct_usdg_subscription_payments
-    relationship: verified Accredited Investor
-    rate:
-      value: Subscription rebate in the first 12 calendar months
-      note: The activation month counts as month one. The rebate is additional to cashback and is capped across all eligible subscriptions combined.
-      source_url: https://www.okx.com/en-sg/help/okx-card-lifestyle-subscription-rebates-sg
-      quote: '20 USDG per month (for the first 12 months)'
-      source_type: issuer
-      last_verified: 2026-12-31
-    cap:
-      value: 20
-      unit: usdg
-      period: calendar_month
-      source_url: https://www.okx.com/en-sg/help/okx-card-lifestyle-subscription-rebates-sg
-      quote: '20 USDG per month (for the first 12 months)'
-      source_type: issuer
-      last_verified: 2026-12-31
-    min_spend:
-      value: null
-      null_reason: No minimum spend threshold verified for the subscription rebate.
-    counts_for:
-    - currencies: any
-      paid_by: online
-      shops: [TradingView, Nansen, ChatGPT, Spotify, Apple Music, Netflix, YouTube Premium, Claude]
-      note: Pay the provider directly with the OKX Card funded with USDG. An annual or nonmonthly plan can use the cap only in the month of payment.
-      source_url: https://www.okx.com/en-sg/help/okx-card-lifestyle-subscription-rebates-sg
-      quote: 'TradingView, Nansen, ChatGPT, Spotify, Apple Music, Netflix, YouTube Premium, and Claude'
       source_type: issuer
       last_verified: 2026-12-31
   exclusions:
@@ -248,6 +219,25 @@ facts:
     quote: 'AXS*, EZ-LINK*'
     source_type: issuer
     last_verified: 2026-12-31
+  - category: payment intermediaries listed by statement descriptor
+    value: no_rewards
+    statement_names:
+    - 'AXS*'
+    - 'EZ-LINK*'
+    - 'NETSFLASHPAY*'
+    - 'PAYPAL*'
+    - 'OANDA*'
+    - 'PLUS500*'
+    - 'SKRILL*'
+    - 'TRANSIT*'
+    - 'IPAYMY*'
+    - 'CardUp*'
+    - 'RazerPay*'
+    note: PAYPAL* is excluded only where linked to financial trading or funding services. The addendum also excludes similar payment intermediaries.
+    source_url: https://www.okx.com/en-sg/help/singapore-regional-addendum-to-the-pay-wallet-terms
+    quote: 'Transactions with descriptors including but not limited to AXS*, EZ-LINK*, NETSFLASHPAY*, PAYPAL* (where linked to financial trading or funding services), OANDA*, PLUS500*, SKRILL*, TRANSIT*, IPAYMY*, CardUp*, RazerPay*, or similar payment intermediaries;'
+    source_type: issuer
+    last_verified: 2026-12-31
   - category: ATM and quasi-cash
     value: no_rewards
     source_url: https://www.okx.com/en-sg/help/singapore-regional-addendum-to-the-pay-wallet-terms
@@ -263,9 +253,9 @@ facts:
       null_reason: No SGD redemption fee verified.
 pending_changes: []
 notes:
-- StraitsX issues this prepaid Visa. Ongoing cashback and subscription rebates require verified Accredited Investor status and eligible USDG-funded purchases.
+- StraitsX issues this prepaid Visa. Ongoing cashback requires verified Accredited Investor status and eligible USDG-funded purchases.
 - Cashback uses the VIP tier at settlement. The total cap resets each calendar month and unused cap does not carry over.
-- The subscription rebate is additional to cashback, with one 20 USDG cap across all eligible providers per calendar month for 12 calendar months including activation month. Pay the provider directly.
+- The 12-month subscription rebate is a time-limited promotion and is not recorded.
 - The Singapore Cashback Program schedule applies under the Singapore Pay Wallet Addendum. An older OKX campaign page advertises up to 5%, while the Singapore schedule lists up to 10% for VIP 4+.
 - The separate December 2026 opt-in cashback promotion has ended. The cashback FAQ gives conflicting descriptions of promotional stacking, so the expired offer is outside the current rates.
 - Rewards exclusions include restricted MCCs and payment intermediaries listed in the Singapore Pay Wallet Addendum. Refunded, reversed, disputed and unposted purchases are also ineligible.
