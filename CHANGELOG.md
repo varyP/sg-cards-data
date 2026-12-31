@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-31: OCBC 365 minimum income for foreigners (data)
+- `ocbc-365`: `min_income_foreigner_sgd` is now S$45,000 a year, quoted from the product page's "Who can apply" list
+  (checked 31 Dec 2026). It was null because the page couldn't be read on 29 Dec. Triaged from #138.
+
 ## 2026-12-31: banking-relationship rates (rules 2026-12-31.1)
 - Rule 5: a rate on an earn row with a `relationship` is only for customers with that relationship. The bot answers and
   compares with the row that has none, and gives a relationship rate only when the user says they have it or asks,
