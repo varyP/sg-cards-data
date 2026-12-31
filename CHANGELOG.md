@@ -19,6 +19,12 @@
 ## 2026-12-30: OCBC foreign currency fee re-quoted (data)
 - OCBC 365, OCBC 90°N and OCBC Rewards: the FX fee quote no longer appeared in OCBC's Fees & Charges for Credit Cards PDF, which was reworded (version date 22 December 2026). Re-quoted from the new wording, which states the 3.25% fee directly, so `derived` is dropped. The fee is still 3.25%. `last_verified` 2026-12-30. Fixes #274, #275 and #276.
 
+## 2026-12-29: add Standard Chartered Beyond (data)
+- New card `sc-beyond`, from the Beyond product page and T&C, checked 2026-12-29 (SGT). Depends on the optional earn-row `relationship` field.
+- Base rates are 1.5 mpd local and 3 mpd foreign. Priority Banking rows use `relationship: Priority Banking` (2 / 3.5 mpd). Priority Private rows use `relationship: Priority Private` (2 local, 4 foreign, 8 overseas dining). Annual fee S$1,500 excluding GST, not waivable.
+- Every earn row has `counts_for`. Local rows are `everything_else`; foreign rows are `currencies: foreign`. Priority Private overseas dining is dining in foreign currency under MCCs 5811 to 5814, and the 4 mpd foreign row leaves dining out.
+- Foreigner minimum income is S$200,000 with an Employment Pass. Quotes, rates, caps, fees and income figures are the same as in the earlier #293 card file.
+
 ## 2026-12-29: banking relationship on an earn row (schema, tooling)
 - New optional `relationship` on earn rows: the banking relationship a rate applies to, in the issuer's wording.
   Leave it out when the row applies regardless of relationship. Rows with different values may claim the same
