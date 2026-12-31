@@ -76,11 +76,17 @@ facts:
     - categories:
       - petrol
       currencies: any
-      note: Service stations and fuel dispensers (MCC 5541 and 5542, FAQ 2), worldwide.
+      except:
+      - dining
+      - groceries
+      note: Service stations and fuel dispensers (MCC 5541 and 5542, FAQ 2), worldwide. Food or groceries bought at a station are left to dining_and_groceries, the lower rate, because the MCC decides and can't be told from the words.
     - categories:
       - ride_hailing
       - taxi
-      note: MCC 4121, when the transaction description starts with a name on Citi's list (FAQ 2). Bus and train fares earn nothing. Singapore dollars only here; the product page's footnote also says Private Commute transactions worldwide, which isn't recorded yet.
+      except:
+      - dining
+      - groceries
+      note: Food and groceries from the same companies are left to dining_and_groceries. MCC 4121, and only when the transaction description starts with a name on Citi's list (FAQ 2), so an operator that isn't listed earns the base rate. Bus and train fares aren't private commute, and transit doesn't count towards the S$800 minimum (FAQ 3 xi). Singapore dollars only here; the product page's footnote also says Private Commute transactions worldwide, which isn't recorded yet.
       source_url: https://www.citibank.com.sg/credit-cards/cashback/citi-cash-back-card/pdf/frequently-asked-questions.pdf
       quote: Transaction descriptions starting with abovementioned merchant names and with MCC 4121 are deemed as private commute transactions.
       source_type: issuer
@@ -117,12 +123,7 @@ facts:
       - dining
       - groceries
       currencies: any
-      note: Dining is caterers, restaurants and fast food (MCC 5811, 5812 and 5814) and groceries is MCC 5411 (FAQ 2). Bars (5813) aren't on Citi's list.
-    - categories:
-      - food_delivery
-      currencies: any
-      basis: our_reading
-      note: Citi's list (FAQ 2) goes by MCC and doesn't name delivery apps. A food order counts when it posts as 5811, 5812 or 5814.
+      note: Dining is caterers, restaurants and fast food (MCC 5811, 5812 and 5814) and groceries is MCC 5411 (FAQ 2). Bars (5813) aren't on Citi's list. Citi goes by MCC and doesn't name food delivery apps.
   - category: other
     rate:
       value: 0.2
