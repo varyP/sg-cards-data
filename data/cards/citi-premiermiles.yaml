@@ -129,11 +129,8 @@ facts:
     - shops:
       - agoda.com/bonusmiles
       currencies: foreign
-      note: The dedicated link, not agoda.com itself, for participating prepaid accommodation outside Japan. 7.2 is the foreign-currency total (2.2 base + 5 bonus). A booking charged in Singapore dollars earns 6.2 (1.2 + 5), which has no row.
-      source_url: https://www.citibank.com.sg/pdf/1224/2025-premiermiles-agoda-tncs.pdf
-      quote: must make booking via the dedicated landing page at www.agoda.com/bonusmiles and must settle payment with their Citi PremierMiles Card to be entitled to bonus 5 Citi Miles per SGD$1 spent on eligible accommodation bookings.
-      source_type: issuer
-      last_verified: 2026-12-31
+      basis: our_reading
+      note: The dedicated link, not agoda.com itself. 'Up to' 7.2 is read as the foreign-currency total, 2.2 base + 5 bonus; Singapore dollars would then earn 6.2 (1.2 + 5), which has no row. Citi's 2027 terms for the same link spell out this split.
   exclusions:
   - category: Citi rewards exclusion list (insurance, education, quasi-cash, utilities etc.)
     value: no_rewards

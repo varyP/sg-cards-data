@@ -93,9 +93,9 @@ facts:
     - categories:
       - dining
       - food_delivery
-      note: Dine is defined by MCC (T&C clause 1.1). Bars (5813) aren't on the list.
+      note: Dine is MCC 5811, 5812, 5814 and 5462 (T&C clause 1.1). Bars (5813) aren't on the list.
       source_url: https://www.maybank2u.com.sg/iwov-resources/sg/pdf/cards/xl-privileges-tp-tnc.pdf
-      quote: '5811, 5812, 5814 and 5462 | Caterers, Restaurant Dining, Fast Food Eateries, Bakeries, Food Deliveries locally'
+      quote: 'Caterers, Restaurant Dining, Fast Food Eateries, Bakeries, Food Deliveries locally'
       source_type: issuer
       last_verified: 2026-12-31
     - categories:
@@ -114,9 +114,9 @@ facts:
       - '5691'
       - '5699'
       - '5941'
-      note: Shop is only clothes, shoes, department stores and sporting goods (T&C clause 1.1). Electronics, furniture, pharmacies and other shops earn the base rate.
+      note: T&C clause 1.1 describes these as 'Apparels, Departmental Store, Sports/Riding Apparels Stores, Sporting Goods Stores locally'. Electronics, furniture, pharmacies and other shops earn the base rate.
       source_url: https://www.maybank2u.com.sg/iwov-resources/sg/pdf/cards/xl-privileges-tp-tnc.pdf
-      quote: '5262, 5310, 5311, 5331, 5399, 5621, 5631, 5651, 5655, 5661, 5691, 5699 and 5941 | Apparels, Departmental Store, Sports/Riding Apparels Stores, Sporting Goods Stores locally'
+      quote: '5262, 5310, 5311, 5331, 5399, 5621, 5631, 5651, 5655, 5661, 5691, 5699 and 5941'
       source_type: issuer
       last_verified: 2026-12-31
     - categories:
@@ -128,9 +128,9 @@ facts:
       - '4511'
       - '4722'
       - '7011'
-      note: Travel is airlines, travel agencies and hotels (T&C clause 1.1).
+      note: T&C clause 1.1 describes these as 'Airlines, Travel Agencies locally'. 7011 is hotels.
       source_url: https://www.maybank2u.com.sg/iwov-resources/sg/pdf/cards/xl-privileges-tp-tnc.pdf
-      quote: '3000 - 3299, 3300 - 3308, 4511, 4722, 7011 | Airlines, Travel Agencies locally'
+      quote: '3000 - 3299, 3300 - 3308, 4511, 4722, 7011'
       source_type: issuer
       last_verified: 2026-12-31
     - currencies: foreign
