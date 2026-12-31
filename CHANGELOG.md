@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31: banking-relationship rates (rules 2026-12-31.1)
+- Rule 5: a rate on an earn row with a `relationship` is only for customers with that relationship. The bot answers and
+  compares with the row that has none, and gives a relationship rate only when the user says they have it or asks,
+  with who it is for and any asset requirement.
+- No card on `main` has such a row yet. SC Beyond (#300) will be the first.
+
 ## 2026-12-30: Mastercard hotel status perks (schema, data, tooling)
 - New standalone file `data/network_perks.yaml` and generated `data/network_perks.json` for two time-limited Mastercard hotel status offers: GHA DISCOVERY and Wyndham Rewards. Checked 2026-12-30 on Mastercard Priceless Specials.
 - Each perk has a tier table, steps, limits, source, quote, last-verified date and end date `2026-12-31`. After that date in Asia/Singapore, consumers hide the perk.
