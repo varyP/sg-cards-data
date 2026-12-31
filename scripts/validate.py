@@ -217,6 +217,14 @@ def main() -> int:
         # 3) which purchases each earn row pays for
         earn = (doc.get("facts") or {}).get("earn") or []
         errors += [f"{cid}: {problem}" for problem in counts_for_problems(earn)]
+        options = [row["reward_option"] for row in earn if isinstance(row.get("reward_option"), dict)]
+        if bool(options) != bool(doc.get("reward_selection")):
+            errors.append(f"{cid}: reward_selection and earn reward_option rows must appear together")
+        labels = {}
+        for option in options:
+            key, label = option.get("id"), option.get("label")
+            if isinstance(key, str) and labels.setdefault(key, label) != label:
+                errors.append(f"{cid}: reward option {key} has conflicting labels")
         for row in earn:
             for entry in row.get("counts_for") or []:
                 lv = as_date(entry.get("last_verified"))

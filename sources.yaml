@@ -37,6 +37,7 @@ sources:
   - {id: trust-cards, tier: tier1_issuer, issuer: Trust, url: "https://trustbank.sg/credit-card/", kind: listing, fetch: headless}
   - {id: maybank-cards, tier: tier1_issuer, issuer: Maybank, url: "https://www.maybank2u.com.sg/en/personal/cards/credit/index.page", kind: listing, fetch: manual, note: "Akamai 403 for scripted fetch; agent/WebFetch only."}
   - {id: amex-sia-cards, tier: tier1_issuer, issuer: American Express, url: "https://www.americanexpress.com/en-sg/credit-cards/singapore-airlines-credit-cards/", kind: listing, fetch: manual, note: "Akamai 403 for scripted fetch."}
+  - {id: okx-sg-cashback, tier: tier1_issuer, issuer: OKX, url: "https://www.okx.com/en-sg/help/okx-card-cashback-program-sg", kind: product_with_notices, fetch: static}
   # ---------------- Tier 1: regulators -------------------------------------------------------
   - {id: mas-issuing-cards, tier: tier1_regulator, url: "https://www.mas.gov.sg/regulation/explainers/Issuing-Credit-Cards", kind: reference, fetch: static, crawl_delay: 2}
   - {id: moneysense-cards, tier: tier1_regulator, url: "https://www.moneysense.gov.sg/understanding-credit-cards/", kind: reference, fetch: static}
@@ -124,6 +125,7 @@ card_aliases:
   sc-smart: ["StanChart Smart", "SC Smart", "Smart Credit Card"]
   sc-journey: ["StanChart Journey", "SC Journey", "Journey Credit Card"]
   sc-beyond: ["Beyond Credit Card", "SC Beyond", "StanChart Beyond"]
+  okx-card: ["OKX Card", "OKX SG Card"]
   trust-freedom: ["Trust Freedom", "Trust Cashback"]
   trust-link: ["Trust Link", "Trust card", "Trust Bank"]
   maybank-horizon-visa-signature: ["Maybank Horizon", "Horizon Visa Signature"]

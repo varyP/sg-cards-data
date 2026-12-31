@@ -9,12 +9,21 @@
   "properties": {
     "schema_version": {"const": 1},
     "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
-    "issuer": {"enum": ["DBS", "OCBC", "UOB", "Citi", "HSBC", "Standard Chartered", "Maybank", "American Express", "Trust"]},
+    "issuer": {"enum": ["DBS", "OCBC", "UOB", "Citi", "HSBC", "Standard Chartered", "Maybank", "American Express", "Trust", "OKX"]},
     "name": {"type": "string", "minLength": 3},
     "type": {"enum": ["miles", "cashback", "rewards", "hybrid"]},
     "network": {"type": "string"},
     "status": {"enum": ["active", "closed_to_new_applicants", "discontinued"]},
     "product_url": {"$ref": "#/$defs/url"},
+    "reward_selection": {
+      "type": "object",
+      "required": ["label", "requirement"],
+      "additionalProperties": false,
+      "properties": {
+        "label": {"type": "string", "minLength": 1},
+        "requirement": {"type": "string", "minLength": 1}
+      }
+    },
     "facts": {
       "type": "object",
       "required": ["min_income_sgd", "fees", "earn", "exclusions", "conversion"],
@@ -38,6 +47,7 @@
             "type": "object",
             "required": ["category", "rate", "cap", "min_spend"],
             "additionalProperties": false,
+            "dependentRequired": {"reward_option": ["relationship", "counts_for"]},
             "properties": {
               "category": {"type": "string"},
               "description": {"type": "string"},
@@ -45,6 +55,15 @@
                 "description": "Left out: the row applies regardless of banking relationship. Set when the issuer pays this rate only for a named relationship, using the issuer's wording.",
                 "type": "string",
                 "minLength": 2
+              },
+              "reward_option": {
+                "type": "object",
+                "required": ["id", "label"],
+                "additionalProperties": false,
+                "properties": {
+                  "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 48},
+                  "label": {"type": "string", "minLength": 1}
+                }
               },
               "rate": {"$ref": "#/$defs/fact"},
               "cap": {"$ref": "#/$defs/fact"},

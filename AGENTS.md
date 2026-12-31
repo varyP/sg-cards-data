@@ -54,6 +54,10 @@ So a wrong value reaches users quickly and in three places. Accuracy rules below
     `Priority Banking`). Leave it out on the base row. Put the AUM or eligibility condition in the rate `note`. Rows with
     different `relationship` values do not clash in the `counts_for` check; rows with the same value, or with none, still
     clash. The site, iOS app and bot must read this field before they pick a rate.
+- Use one card ID for mutually exclusive reward tiers on the same product. Set `reward_selection` on the card
+  for the wallet label and eligibility wording. Give selectable earn rows a stable `reward_option.id` and label,
+  and keep `relationship` so standard comparisons and older clients exclude those rates unless configured.
+  Keep rate, cap and exclusions on their cited facts. Use the issuer's cap currency.
 - **Payments the issuer leaves out by their name on the statement** (Amaze, AXS) go in an exclusion row's
   `statement_names`, spelled as the issuer does.
 - **Dates move forward only.** Re-verify bumps `last_verified` only where the exact quote is still on the
