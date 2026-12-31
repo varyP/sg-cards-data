@@ -212,16 +212,6 @@ facts:
       source_type: issuer
       last_verified: 2026-12-28
 pending_changes:
-- field: facts.earn[stockback_mode_local_and_foreign].rate
-  old_value: 3
-  new_value: 2 (local) / 0.5 (foreign)
-  unit: pct_stockback
-  announced_date: null
-  effective_date: 2027-01-01
-  source_url: https://trustbank.sg/freedom-credit-card/
-  quote: will change to 2% stockback on Local Eligible Spend and 0.5% stockback on Foreign Eligible Spend from 1 Jan 2027.
-  source_type: issuer
-  last_verified: 2026-12-28
 - field: facts.exclusions
   old_value: null
   new_value:
@@ -239,4 +229,4 @@ pending_changes:
   last_verified: 2026-12-30
 notes:
 - 'Trust''s canonical domain is trustbank.sg. Product page is JS-rendered (fetch: headless).'
-- 'Issue #8: the Miles, Unlimited cashback and Bonus cashback mode rates are published only as images in the Key Facts Sheet (Version 3, last updated 21 September 2026), so they stay null until a text source is found. The 2027 Stockback change in pending_changes applies to the Stockback mode only.'
+- 'Issue #8: the Miles, Unlimited cashback and Bonus cashback mode rates are published only as images in the Key Facts Sheet (Version 3, last updated 21 September 2026), so they stay null until a text source is found. The Stockback change from 1 Jan 2027 applies to the Stockback mode only.'
