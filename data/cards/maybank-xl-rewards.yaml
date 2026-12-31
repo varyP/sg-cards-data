@@ -89,6 +89,17 @@ facts:
       quote: Cardmember needs to spend at least S$500 in a calendar month (including Bonus and non-Bonus Categories) to be eligible for the 5% cashback or the 10X TREATS Points for the respective cards.
       source_type: issuer
       last_verified: 2026-12-01
+    counts_for:
+    - categories:
+      - dining
+      - shopping
+      - travel
+    - categories:
+      - food_delivery
+      - airlines
+      basis: our_reading
+      note: The page names Dine and Travel without listing what they cover. Food delivery is read as Dine, and air tickets as Travel.
+    - currencies: foreign
   - category: other
     rate:
       value: 5
@@ -104,6 +115,9 @@ facts:
     min_spend:
       value: null
       null_reason: No minimum-spend condition extracted with a quote; check T&C.
+    counts_for:
+    - everything_else: true
+      note: Play, Maybank's fourth bonus category, has no category here yet, so it isn't matched.
   overseas_processed_sgd_fee_pct:
     value: 1
     unit: pct_up_to

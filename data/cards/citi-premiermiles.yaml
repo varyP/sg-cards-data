@@ -67,6 +67,9 @@ facts:
     min_spend:
       value: null
       null_reason: No minimum-spend condition extracted with a quote; check T&C.
+    counts_for:
+    - everything_else: true
+      note: Foreign-currency purchases are paid by overseas_fcy. Bookings through the dedicated Kaligo and Agoda links are paid by their own rows.
   - category: overseas_fcy
     rate:
       value: 2.2
@@ -81,6 +84,8 @@ facts:
     min_spend:
       value: null
       null_reason: No minimum-spend condition extracted with a quote; check T&C.
+    counts_for:
+    - currencies: foreign
   - category: kaligo_portal_hotels
     description: Hotel bookings via the dedicated Kaligo link (promotion)
     rate:
@@ -98,6 +103,12 @@ facts:
     min_spend:
       value: null
       null_reason: No minimum-spend condition stated for this promotion; check the promotion T&C.
+    counts_for:
+    - shops:
+      - kaligo.com/bonus-miles
+      currencies: any
+      basis: our_reading
+      note: The dedicated link, not kaligo.com itself. The offer says every S$1 spent and names no currency limit.
   - category: agoda_portal_hotels
     description: Hotel bookings via the dedicated Agoda link (promotion)
     rate:
@@ -115,6 +126,12 @@ facts:
     min_spend:
       value: null
       null_reason: No minimum-spend condition stated for this promotion; check the promotion T&C.
+    counts_for:
+    - shops:
+      - agoda.com/bonusmiles
+      currencies: any
+      basis: our_reading
+      note: The dedicated link, not agoda.com itself. The offer covers hotel bookings worldwide and names no currency limit.
   exclusions:
   - category: Citi rewards exclusion list (insurance, education, quasi-cash, utilities etc.)
     value: no_rewards
