@@ -7,6 +7,9 @@ type: cashback
 network: Visa
 status: active
 product_url: https://www.okx.com/en-sg/pay
+reward_selection:
+  label: VIP tier
+  requirement: Select your tier if you are a verified Accredited Investor and will pay with USDG.
 facts:
   min_income_sgd:
     value: null
@@ -36,6 +39,7 @@ facts:
   earn:
   - category: eligible_usdg_spend_non_vip
     relationship: verified Accredited Investor (non-VIP)
+    reward_option: {id: non-vip, label: Non-VIP}
     rate:
       value: 2
       unit: pct_cashback
@@ -65,6 +69,7 @@ facts:
       last_verified: 2026-12-31
   - category: eligible_usdg_spend_vip_1
     relationship: verified Accredited Investor (VIP 1)
+    reward_option: {id: vip-1, label: VIP 1}
     rate:
       value: 4
       unit: pct_cashback
@@ -94,6 +99,7 @@ facts:
       last_verified: 2026-12-31
   - category: eligible_usdg_spend_vip_2
     relationship: verified Accredited Investor (VIP 2)
+    reward_option: {id: vip-2, label: VIP 2}
     rate:
       value: 4.5
       unit: pct_cashback
@@ -123,6 +129,7 @@ facts:
       last_verified: 2026-12-31
   - category: eligible_usdg_spend_vip_3
     relationship: verified Accredited Investor (VIP 3)
+    reward_option: {id: vip-3, label: VIP 3}
     rate:
       value: 5
       unit: pct_cashback
@@ -152,6 +159,7 @@ facts:
       last_verified: 2026-12-31
   - category: eligible_usdg_spend_vip_4+
     relationship: verified Accredited Investor (VIP 4+)
+    reward_option: {id: vip-4-plus, label: VIP 4+}
     rate:
       value: 10
       unit: pct_cashback
