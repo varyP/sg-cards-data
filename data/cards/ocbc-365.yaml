@@ -16,9 +16,13 @@ facts:
     source_type: issuer
     last_verified: 2026-12-28
   min_income_foreigner_sgd:
-    value: null
-    null_reason: 'Not re-read: OCBC refused the page to agents on 2026-12-29. The recorded quote covers only Singaporeans and PRs, so it does not show that foreigners are refused. Manual queue.'
-    source_url_to_check: https://www.ocbc.com/personal-banking/cards/365-cashback-credit-card
+    value: 45000
+    unit: sgd_per_year
+    applies_to: Foreigners aged 21 and above
+    source_url: https://www.ocbc.com/personal-banking/cards/365-cashback-credit-card
+    quote: Foreigners aged 21 and above, with an annual income of at least S$45,000
+    source_type: issuer
+    last_verified: 2026-12-31
   fees:
     annual_fee_sgd:
       value: 196.2
