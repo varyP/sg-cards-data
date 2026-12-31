@@ -1,0 +1,263 @@
+# Information only, not financial advice. Every fact cites its source; check the issuer T&C.
+schema_version: 1
+id: okx-card
+issuer: OKX
+name: OKX Card
+type: cashback
+network: Visa
+status: active
+product_url: https://www.okx.com/en-sg/pay
+facts:
+  min_income_sgd:
+    value: null
+    null_reason: No card application income threshold verified. Accredited Investor status is a separate requirement for rewards.
+  fees:
+    annual_fee_sgd:
+      value: 0
+      unit: sgd
+      source_url: https://www.okx.com/en-sg/help/what-fees-apply-when-i-am-using-my-okx-card-sg
+      quote: 'Monthly / Annual Fee S$0'
+      source_type: issuer
+      last_verified: 2026-12-31
+    first_year_waiver:
+      value: null
+      null_reason: No waiver is needed because the card has no annual fee.
+    spend_based_waiver:
+      value: null
+      null_reason: No waiver is needed because the card has no annual fee.
+    fx_fee_pct:
+      value: 0
+      unit: pct
+      note: OKX charges no FX fee. The Visa exchange rate and, depending on funding token and settlement currency, an OKX token conversion spread can apply.
+      source_url: https://www.okx.com/en-sg/help/what-fees-apply-when-i-am-using-my-okx-card-sg
+      quote: 'FX Fee (non-SGD & non-USD) 0%'
+      source_type: issuer
+      last_verified: 2026-12-31
+  earn:
+  - category: eligible_usdg_spend_non_vip
+    relationship: verified Accredited Investor (non-VIP)
+    rate:
+      value: 2
+      unit: pct_cashback
+      note: Applies to qualifying retail purchases funded with USDG. Cashback is paid in USDG, using the VIP tier at settlement.
+      source_url: https://www.okx.com/en-sg/help/okx-card-cashback-program-sg
+      quote: 'Regular user 2% 50 USD'
+      source_type: issuer
+      last_verified: 2026-12-31
+    cap:
+      value: 50
+      unit: usd
+      period: calendar_month
+      note: Total cashback cap for the applicable VIP tier. Settlement determines which calendar month a purchase counts toward.
+      source_url: https://www.okx.com/en-sg/help/okx-card-cashback-program-sg
+      quote: 'Regular user 2% 50 USD'
+      source_type: issuer
+      last_verified: 2026-12-31
+    min_spend:
+      value: null
+      null_reason: No minimum spend threshold verified. A minimum cashback payout applies per transaction.
+    counts_for:
+    - currencies: any
+      note: Qualifying retail purchases funded with USDG. The purchase currency can differ from the funding asset.
+      source_url: https://www.okx.com/en-sg/help/singapore-regional-addendum-to-the-pay-wallet-terms
+      quote: 'qualifying retail purchase transactions funded by USDG'
+      source_type: issuer
+      last_verified: 2026-12-31
+  - category: eligible_usdg_spend_vip_1
+    relationship: verified Accredited Investor (VIP 1)
+    rate:
+      value: 4
+      unit: pct_cashback
+      note: Applies to qualifying retail purchases funded with USDG. Cashback is paid in USDG, using the VIP tier at settlement.
+      source_url: https://www.okx.com/en-sg/help/okx-card-cashback-program-sg
+      quote: '1 4% 400 USD'
+      source_type: issuer
+      last_verified: 2026-12-31
+    cap:
+      value: 400
+      unit: usd
+      period: calendar_month
+      note: Total cashback cap for the applicable VIP tier. Settlement determines which calendar month a purchase counts toward.
+      source_url: https://www.okx.com/en-sg/help/okx-card-cashback-program-sg
+      quote: '1 4% 400 USD'
+      source_type: issuer
+      last_verified: 2026-12-31
+    min_spend:
+      value: null
+      null_reason: No minimum spend threshold verified. A minimum cashback payout applies per transaction.
+    counts_for:
+    - currencies: any
+      note: Qualifying retail purchases funded with USDG. The purchase currency can differ from the funding asset.
+      source_url: https://www.okx.com/en-sg/help/singapore-regional-addendum-to-the-pay-wallet-terms
+      quote: 'qualifying retail purchase transactions funded by USDG'
+      source_type: issuer
+      last_verified: 2026-12-31
+  - category: eligible_usdg_spend_vip_2
+    relationship: verified Accredited Investor (VIP 2)
+    rate:
+      value: 4.5
+      unit: pct_cashback
+      note: Applies to qualifying retail purchases funded with USDG. Cashback is paid in USDG, using the VIP tier at settlement.
+      source_url: https://www.okx.com/en-sg/help/okx-card-cashback-program-sg
+      quote: '2 4.5% 600 USD'
+      source_type: issuer
+      last_verified: 2026-12-31
+    cap:
+      value: 600
+      unit: usd
+      period: calendar_month
+      note: Total cashback cap for the applicable VIP tier. Settlement determines which calendar month a purchase counts toward.
+      source_url: https://www.okx.com/en-sg/help/okx-card-cashback-program-sg
+      quote: '2 4.5% 600 USD'
+      source_type: issuer
+      last_verified: 2026-12-31
+    min_spend:
+      value: null
+      null_reason: No minimum spend threshold verified. A minimum cashback payout applies per transaction.
+    counts_for:
+    - currencies: any
+      note: Qualifying retail purchases funded with USDG. The purchase currency can differ from the funding asset.
+      source_url: https://www.okx.com/en-sg/help/singapore-regional-addendum-to-the-pay-wallet-terms
+      quote: 'qualifying retail purchase transactions funded by USDG'
+      source_type: issuer
+      last_verified: 2026-12-31
+  - category: eligible_usdg_spend_vip_3
+    relationship: verified Accredited Investor (VIP 3)
+    rate:
+      value: 5
+      unit: pct_cashback
+      note: Applies to qualifying retail purchases funded with USDG. Cashback is paid in USDG, using the VIP tier at settlement.
+      source_url: https://www.okx.com/en-sg/help/okx-card-cashback-program-sg
+      quote: '3 5% 800 USD'
+      source_type: issuer
+      last_verified: 2026-12-31
+    cap:
+      value: 800
+      unit: usd
+      period: calendar_month
+      note: Total cashback cap for the applicable VIP tier. Settlement determines which calendar month a purchase counts toward.
+      source_url: https://www.okx.com/en-sg/help/okx-card-cashback-program-sg
+      quote: '3 5% 800 USD'
+      source_type: issuer
+      last_verified: 2026-12-31
+    min_spend:
+      value: null
+      null_reason: No minimum spend threshold verified. A minimum cashback payout applies per transaction.
+    counts_for:
+    - currencies: any
+      note: Qualifying retail purchases funded with USDG. The purchase currency can differ from the funding asset.
+      source_url: https://www.okx.com/en-sg/help/singapore-regional-addendum-to-the-pay-wallet-terms
+      quote: 'qualifying retail purchase transactions funded by USDG'
+      source_type: issuer
+      last_verified: 2026-12-31
+  - category: eligible_usdg_spend_vip_4+
+    relationship: verified Accredited Investor (VIP 4+)
+    rate:
+      value: 10
+      unit: pct_cashback
+      note: Applies to qualifying retail purchases funded with USDG. Cashback is paid in USDG, using the VIP tier at settlement.
+      source_url: https://www.okx.com/en-sg/help/okx-card-cashback-program-sg
+      quote: '4+ 10% 1000 USD'
+      source_type: issuer
+      last_verified: 2026-12-31
+    cap:
+      value: 1000
+      unit: usd
+      period: calendar_month
+      note: Total cashback cap for the applicable VIP tier. Settlement determines which calendar month a purchase counts toward.
+      source_url: https://www.okx.com/en-sg/help/okx-card-cashback-program-sg
+      quote: '4+ 10% 1000 USD'
+      source_type: issuer
+      last_verified: 2026-12-31
+    min_spend:
+      value: null
+      null_reason: No minimum spend threshold verified. A minimum cashback payout applies per transaction.
+    counts_for:
+    - currencies: any
+      note: Qualifying retail purchases funded with USDG. The purchase currency can differ from the funding asset.
+      source_url: https://www.okx.com/en-sg/help/singapore-regional-addendum-to-the-pay-wallet-terms
+      quote: 'qualifying retail purchase transactions funded by USDG'
+      source_type: issuer
+      last_verified: 2026-12-31
+  - category: direct_usdg_subscription_payments
+    relationship: verified Accredited Investor
+    rate:
+      value: Subscription rebate in the first 12 calendar months
+      note: The activation month counts as month one. The rebate is additional to cashback and is capped across all eligible subscriptions combined.
+      source_url: https://www.okx.com/en-sg/help/okx-card-lifestyle-subscription-rebates-sg
+      quote: '20 USDG per month (for the first 12 months)'
+      source_type: issuer
+      last_verified: 2026-12-31
+    cap:
+      value: 20
+      unit: usdg
+      period: calendar_month
+      source_url: https://www.okx.com/en-sg/help/okx-card-lifestyle-subscription-rebates-sg
+      quote: '20 USDG per month (for the first 12 months)'
+      source_type: issuer
+      last_verified: 2026-12-31
+    min_spend:
+      value: null
+      null_reason: No minimum spend threshold verified for the subscription rebate.
+    counts_for:
+    - currencies: any
+      paid_by: online
+      shops: [TradingView, Nansen, ChatGPT, Spotify, Apple Music, Netflix, YouTube Premium, Claude]
+      note: Pay the provider directly with the OKX Card funded with USDG. An annual or nonmonthly plan can use the cap only in the month of payment.
+      source_url: https://www.okx.com/en-sg/help/okx-card-lifestyle-subscription-rebates-sg
+      quote: 'TradingView, Nansen, ChatGPT, Spotify, Apple Music, Netflix, YouTube Premium, and Claude'
+      source_type: issuer
+      last_verified: 2026-12-31
+  exclusions:
+  - category: Wallet top-ups and money transfers
+    value: no_rewards
+    source_url: https://www.okx.com/en-sg/help/singapore-regional-addendum-to-the-pay-wallet-terms
+    quote: 'money transfers'
+    source_type: issuer
+    last_verified: 2026-12-31
+  - category: Government payments
+    value: no_rewards
+    source_url: https://www.okx.com/en-sg/help/singapore-regional-addendum-to-the-pay-wallet-terms
+    quote: 'government institutions or services'
+    source_type: issuer
+    last_verified: 2026-12-31
+  - category: Insurance
+    value: no_rewards
+    source_url: https://www.okx.com/en-sg/help/singapore-regional-addendum-to-the-pay-wallet-terms
+    quote: 'Insurance premiums'
+    source_type: issuer
+    last_verified: 2026-12-31
+  - category: Education
+    value: no_rewards
+    source_url: https://www.okx.com/en-sg/help/singapore-regional-addendum-to-the-pay-wallet-terms
+    quote: 'educational institutions'
+    source_type: issuer
+    last_verified: 2026-12-31
+  - category: AXS
+    value: no_rewards
+    statement_names: [AXS*]
+    source_url: https://www.okx.com/en-sg/help/singapore-regional-addendum-to-the-pay-wallet-terms
+    quote: 'AXS*, EZ-LINK*'
+    source_type: issuer
+    last_verified: 2026-12-31
+  - category: ATM and quasi-cash
+    value: no_rewards
+    source_url: https://www.okx.com/en-sg/help/singapore-regional-addendum-to-the-pay-wallet-terms
+    quote: 'ATM transactions or quasi-cash transactions'
+    source_type: issuer
+    last_verified: 2026-12-31
+  conversion:
+    ratio:
+      value: null
+      null_reason: Rewards are paid to the OKX Pay account in USDG. No fixed SGD redemption rate is verified.
+    fee_sgd:
+      value: null
+      null_reason: No SGD redemption fee verified.
+pending_changes: []
+notes:
+- StraitsX issues this prepaid Visa. Ongoing cashback and subscription rebates require verified Accredited Investor status and eligible USDG-funded purchases.
+- Cashback uses the VIP tier at settlement. The total cap resets each calendar month and unused cap does not carry over.
+- The subscription rebate is additional to cashback, with one 20 USDG cap across all eligible providers per calendar month for 12 calendar months including activation month. Pay the provider directly.
+- The Singapore Cashback Program schedule applies under the Singapore Pay Wallet Addendum. An older OKX campaign page advertises up to 5%, while the Singapore schedule lists up to 10% for VIP 4+.
+- The separate December 2026 opt-in cashback promotion has ended. The cashback FAQ gives conflicting descriptions of promotional stacking, so the expired offer is outside the current rates.
+- Rewards exclusions include restricted MCCs and payment intermediaries listed in the Singapore Pay Wallet Addendum. Refunded, reversed, disputed and unposted purchases are also ineligible.

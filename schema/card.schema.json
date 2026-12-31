@@ -9,7 +9,7 @@
   "properties": {
     "schema_version": {"const": 1},
     "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
-    "issuer": {"enum": ["DBS", "OCBC", "UOB", "Citi", "HSBC", "Standard Chartered", "Maybank", "American Express", "Trust"]},
+    "issuer": {"enum": ["DBS", "OCBC", "UOB", "Citi", "HSBC", "Standard Chartered", "Maybank", "American Express", "Trust", "OKX"]},
     "name": {"type": "string", "minLength": 3},
     "type": {"enum": ["miles", "cashback", "rewards", "hybrid"]},
     "network": {"type": "string"},

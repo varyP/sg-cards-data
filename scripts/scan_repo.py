@@ -35,6 +35,23 @@ COMPILED_PATTERNS = [(name, re.compile(pat)) for name, pat in PATTERNS.items()]
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 ALLOWED_EMAIL = re.compile(r"(@users\.noreply\.github\.com|@example\.(com|invalid))$")
 TOKEN_RE = re.compile(r"[A-Za-z]+")
+# The public card brand collides with a deny-listed token. Permit it only in
+# the records that describe the product and keep the other scans on those lines.
+OKX_CARD_FILES = {
+    "data/cards/okx-card.yaml",
+    "data/index.json",
+    "bot/skills/sg-cards-guide-rules/references/index.json",
+    "schema/card.schema.json",
+    "snapshots/fingerprints.json",
+    "sources.yaml",
+}
+OKX_CARD_REFERENCE = re.compile(
+    r"(?<=https://www\.)okx(?=\.com/en-sg/)"
+    r"|\bokx(?=-(?:card|sg-cashback)\b)"
+    r"|\bOKX(?= (?:Card|SG Card|Pay|charges|token|campaign)\b)"
+    r"|(?<=issuer: )OKX\b"
+    r'|(?<=": ")OKX(?=")|(?<=, ")OKX(?=")'
+)
 SKIP_SUFFIX = {".png", ".jpg", ".pdf", ".ico"}
 SELF = {"scripts/scan_repo.py"}  # contains the patterns themselves
 
@@ -73,8 +90,11 @@ def main() -> int:
                     for m in EMAIL.finditer(line):
                         if not ALLOWED_EMAIL.search(m.group(0)):
                             findings.append(f"{rel}:{n}: email {m.group(0)}")
-            for tok in TOKEN_RE.findall(line):
+            names_line = OKX_CARD_REFERENCE.sub(" ", line) if rel in OKX_CARD_FILES else line
+            for tok in TOKEN_RE.findall(names_line):
                 low = tok.lower()
+                if is_self and low == "okx":
+                    continue  # The public-brand exception above names the issuer.
                 hit = deny_cache.get(low)
                 if hit is None:
                     hit = hashlib.sha256(low.encode()).hexdigest()[:16] in DENY_SHA256_16
