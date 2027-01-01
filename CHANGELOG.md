@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01: Trust Freedom Stockback after the 2026 promotion (data)
+- `trust-freedom`: removed the 3% Stockback promotion that ended 31 Dec 2026.
+- Re-quoted the current 2% local and 0.5% foreign Stockback rates and their S$500 quarterly cap from the current product page. Values unchanged. Triaged from #319.
+
 ## 2027-01-01: DBS Woman's World spend-based waiver re-sourced (data)
 - `dbs-womans-world`: `spend_based_waiver` remains `ceased` from 1 Aug 2026. The product page no longer carries its quote, so it is now quoted from DBS's Credit Card Annual Fee page.
 

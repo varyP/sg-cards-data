@@ -53,26 +53,6 @@ facts:
       source_type: issuer
       last_verified: 2026-12-28
   earn:
-  - category: stockback_mode_local_and_foreign
-    rate:
-      value: 3
-      unit: pct_stockback
-      effective_to: 2026-12-31
-      source_url: https://trustbank.sg/freedom-credit-card/
-      quote: 3% stockback on both Local and Foreign Eligible Spend promo is until 31 Dec 2026
-      source_type: issuer
-      last_verified: 2026-12-28
-    cap:
-      value: 500
-      unit: sgd_stockback
-      period: quarter
-      source_url: https://trustbank.sg/freedom-credit-card/
-      quote: '*Stockback value is capped at S$500 per quarter.'
-      source_type: issuer
-      last_verified: 2026-12-28
-    min_spend:
-      value: null
-      null_reason: No minimum-spend condition extracted with a quote; check T&C.
   - category: stockback_mode_local
     description: Stockback mode on Local Eligible Spend from 1 Jan 2027
     rate:
@@ -80,18 +60,18 @@ facts:
       unit: pct_stockback
       effective_date: 2027-01-01
       source_url: https://trustbank.sg/freedom-credit-card/
-      quote: will change to 2% stockback on Local Eligible Spend and 0.5% stockback on Foreign Eligible Spend from 1 Jan 2027.
+      quote: 2% stockback on Local Eligible Spend and 0.5% stockback on Foreign Eligible Spend.
       source_type: issuer
-      last_verified: 2026-12-28
+      last_verified: 2027-01-01
     cap:
       value: 500
       unit: sgd_stockback
       period: quarter
       note: Shared quarterly cap across Local and Foreign Eligible Spend in Stockback mode.
       source_url: https://trustbank.sg/freedom-credit-card/
-      quote: '*Stockback value is capped at S$500 per quarter.'
+      quote: Stockback value is capped at S$500 per quarter.
       source_type: issuer
-      last_verified: 2026-12-28
+      last_verified: 2027-01-01
     min_spend:
       value: null
       null_reason: No minimum-spend condition extracted with a quote; check T&C.
@@ -102,18 +82,18 @@ facts:
       unit: pct_stockback
       effective_date: 2027-01-01
       source_url: https://trustbank.sg/freedom-credit-card/
-      quote: will change to 2% stockback on Local Eligible Spend and 0.5% stockback on Foreign Eligible Spend from 1 Jan 2027.
+      quote: 2% stockback on Local Eligible Spend and 0.5% stockback on Foreign Eligible Spend.
       source_type: issuer
-      last_verified: 2026-12-28
+      last_verified: 2027-01-01
     cap:
       value: 500
       unit: sgd_stockback
       period: quarter
       note: Shared quarterly cap across Local and Foreign Eligible Spend in Stockback mode.
       source_url: https://trustbank.sg/freedom-credit-card/
-      quote: '*Stockback value is capped at S$500 per quarter.'
+      quote: Stockback value is capped at S$500 per quarter.
       source_type: issuer
-      last_verified: 2026-12-28
+      last_verified: 2027-01-01
     min_spend:
       value: null
       null_reason: No minimum-spend condition extracted with a quote; check T&C.
