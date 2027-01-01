@@ -44,6 +44,7 @@ OKX_CARD_FILES = {
     "schema/card.schema.json",
     "snapshots/fingerprints.json",
     "sources.yaml",
+    "CHANGELOG.md",
 }
 OKX_CARD_REFERENCE = re.compile(
     r"(?<=https://www\.)okx(?=\.com/en-sg/)"

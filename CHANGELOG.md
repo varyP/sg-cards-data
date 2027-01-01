@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01: OKX Card 12-month subscription rebate removed (data)
+- Removed the `direct_usdg_subscription_payments` earn row (20 USDG per month for the first 12 months; TradingView, Nansen, ChatGPT, Spotify, Apple Music, Netflix, YouTube Premium, Claude). The repo owner decided on 1 Jan 2027 that this time-limited promo is out of scope.
+- Restored the card notes that say the rebate is a time-limited promotion and is not recorded. The narrowed PayPal exclusion from #315 stays: `PAYPAL*` is still off the statement-name list.
+
 ## 2027-01-01: DBS Woman's World spend-based waiver re-sourced (data)
 - `dbs-womans-world`: `spend_based_waiver` remains `ceased` from 1 Aug 2026. The product page no longer carries its quote, so it is now quoted from DBS's Credit Card Annual Fee page.
 
