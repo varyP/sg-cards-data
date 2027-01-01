@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01: Trust Freedom Stockback after the 2026 promotion (data)
+- `trust-freedom`: removed the 3% Stockback promotion that ended 31 Dec 2026.
+- Re-quoted the current 2% local and 0.5% foreign Stockback rates and their S$500 quarterly cap from the current product page. Values unchanged. Triaged from #319.
+
 ## 2027-01-01: manual-source re-verify (data)
 - Re-checked the Maybank, American Express, HSBC application-form and Maybank XL T&C sources (the ones scripts cannot fetch) by hand.
   80 facts across 8 card files had their exact quote confirmed on the source and last_verified moved to 2027-01-01.
