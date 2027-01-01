@@ -1,5 +1,13 @@
 # Changelog
 
+## 2027-01-01: manual-source re-verify (data)
+- Re-checked the Maybank, American Express, HSBC application-form and Maybank XL T&C sources (the ones scripts cannot fetch) by hand.
+  80 facts across 8 card files had their exact quote confirmed on the source and last_verified moved to 2027-01-01.
+  No values, quotes or source URLs changed.
+- No fact currently cites an av.sc.com PDF.
+- Issue #5: the Citi Rewards product page still links the information sheet printed November 2023 (with effect from 1 January 2024), and the FX quote is unchanged. The MCC 6300 exclusion row added in November is still on the exclusion list. No data change.
+
+
 ## 2026-12-31: which purchases three more cards' rates pay for (data)
 - Citi PremierMiles, Citi Cash Back and Maybank XL Rewards earn rows now have `counts_for`. No rate, cap, minimum spend or
   existing quote changes. The site's rankings stay the same on its sample purchases. A few other searches change: fast food
