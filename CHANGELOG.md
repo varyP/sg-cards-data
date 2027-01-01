@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-01: UOB PRVI Miles expired overseas promotion (data)
+- `uob-prvi-miles`: removed `overseas_dining_shopping_promo`, whose Promotion Period ended 31 Dec 2026, and removed references to it from the base-rate notes. Base rates and other promotions unchanged.
+
 ## 2027-01-01: manual-source re-verify (data)
 - Re-checked the Maybank, American Express, HSBC application-form and Maybank XL T&C sources (the ones scripts cannot fetch) by hand.
   80 facts across 8 card files had their exact quote confirmed on the source and last_verified moved to 2027-01-01.
