@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01: Citi PremierMiles Kaligo and Agoda promotions (data)
+- `citi-premiermiles`: removed `kaligo_portal_hotels`, which ended 31 Dec 2026 and is no longer on the Citi page.
+- Agoda extended to bookings until 31 Dec 2027 and stays until 30 Apr 2028, still up to 7.2 mpd. Related to #128 and #129. Base rates unchanged.
+
 ## 2027-01-01: manual-source re-verify (data)
 - Re-checked the Maybank, American Express, HSBC application-form and Maybank XL T&C sources (the ones scripts cannot fetch) by hand.
   80 facts across 8 card files had their exact quote confirmed on the source and last_verified moved to 2027-01-01.
