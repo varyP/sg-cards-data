@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-01: DBS Woman's World spend-based waiver re-sourced (data)
+- `dbs-womans-world`: `spend_based_waiver` remains `ceased` from 1 Aug 2026. The product page no longer carries its quote, so it is now quoted from DBS's Credit Card Annual Fee page.
+
 ## 2027-01-01: manual-source re-verify (data)
 - Re-checked the Maybank, American Express, HSBC application-form and Maybank XL T&C sources (the ones scripts cannot fetch) by hand.
   80 facts across 8 card files had their exact quote confirmed on the source and last_verified moved to 2027-01-01.

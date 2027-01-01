@@ -36,10 +36,11 @@ facts:
     spend_based_waiver:
       value: ceased
       effective_date: 2026-08-01
-      source_url: https://www.dbs.com.sg/i-bank/cards/credit-cards/dbs-woman-mastercard-card
-      quote: With effect from 1 Aug 2026, the annual fee waiver eligibility upon meeting the retail spend of S$25,000 in the previous card year will be ceased.
+      note: From the DBS Woman's World MasterCard row of DBS's annual fee table.
+      source_url: https://www.dbs.com.sg/personal/support/card-charges-and-fees-annual-fee.html
+      quote: With effect from 1 August 2026, the Annual Fee waiver eligibility upon meeting the retail spend of S$25,000 in the previous card year will be ceased.
       source_type: issuer
-      last_verified: 2026-10-03
+      last_verified: 2027-01-01
     fx_fee_pct:
       value: 3.25
       unit: pct_of_converted_amount
