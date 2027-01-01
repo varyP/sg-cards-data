@@ -69,7 +69,7 @@ facts:
       null_reason: No minimum-spend condition extracted with a quote; check T&C.
     counts_for:
     - everything_else: true
-      note: Foreign-currency purchases are paid by overseas_fcy. Bookings through the dedicated Kaligo and Agoda links are paid by their own rows.
+      note: Foreign-currency purchases are paid by overseas_fcy. Bookings through the dedicated Agoda link are paid by their own row.
   - category: overseas_fcy
     rate:
       value: 2.2
@@ -86,39 +86,17 @@ facts:
       null_reason: No minimum-spend condition extracted with a quote; check T&C.
     counts_for:
     - currencies: foreign
-  - category: kaligo_portal_hotels
-    description: Hotel bookings via the dedicated Kaligo link (promotion)
-    rate:
-      value: 10
-      unit: mpd
-      effective_to: 2026-12-31
-      note: Must book through the dedicated link on the Citi page.
-      source_url: https://www.citibank.com.sg/credit-cards/travel/premiermiles-card
-      quote: Kaligo Earn 10 Citi Miles for every S$1 spent on kaligo.com/bonus-miles Valid till 31 December 2026.
-      source_type: issuer
-      last_verified: 2026-12-28
-    cap:
-      value: null
-      null_reason: No promotion cap stated on the product page; check the promotion T&C.
-    min_spend:
-      value: null
-      null_reason: No minimum-spend condition stated for this promotion; check the promotion T&C.
-    counts_for:
-    - shops:
-      - kaligo.com/bonus-miles
-      currencies: any
-      note: The dedicated link, not kaligo.com itself. The promotion terms (updated November 2025, clause 5) give 10 in total for both local and foreign-currency charges.
   - category: agoda_portal_hotels
     description: Hotel bookings via the dedicated Agoda link (promotion)
     rate:
       value: 7.2
       unit: mpd
-      effective_to: 2026-12-31
-      note: '''Up to'' rate. Bookings to 31 Dec 2026, stays to 30 Apr 2027; must book through the dedicated link.'
+      effective_to: 2027-12-31
+      note: '''Up to'' rate. Bookings to 31 Dec 2027, stays to 30 Apr 2028; must book through the dedicated link. 2027 T&C: enter card details manually (no mobile wallets); pre-paid participating accommodations only; Japan excluded; excludes local taxes, service fees and additional charges; cannot be combined with other discounts or promotions.'
       source_url: https://www.citibank.com.sg/credit-cards/travel/premiermiles-card
-      quote: Agoda Earn up to 7.2 Citi Miles for every S$1 spent on hotel bookings worldwide on agoda.com/bonusmiles Valid for bookings made now till 31 December 2026 and for stays until 30 April 2027.
+      quote: Agoda Earn up to 7.2 Citi Miles for every S$1 spent on hotel bookings worldwide on agoda.com/bonusmiles Valid for bookings made now till 31 December 2027 and for stays until 30 April 2028
       source_type: issuer
-      last_verified: 2026-12-28
+      last_verified: 2027-01-01
     cap:
       value: null
       null_reason: No promotion cap stated on the product page; check the promotion T&C.
