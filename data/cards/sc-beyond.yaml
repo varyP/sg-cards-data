@@ -317,7 +317,7 @@ facts:
     note: 'Not an exclusion: MCC whitelist for overseas dining at the Priority Private / Private Banking 8 mpd rate. Includes fast food (5814).'
   - value: no_rewards
     source_url: https://www.sc.com/sg/terms-and-conditions/cc-retail-transaction-exclusions/
-    quote: any top-ups or payment of funds to any prepaid cards and any prepaid accounts including without limitation, any top-ups or payment of funds to he following accounts EZ LINK EZ-LINK PTE LTD SINGAPORE FLASHPAY ATU TRANSIT EZ LINK PTE LTD EZ-LINK TOP-UP KIOSK PAYPAL * BIZCONSULTA TRANSIT LINK PL EZ LINK PTE LTD (FEVO) EZLINK* PAYPAL * CAPITALROYA TRANSIT LINK* EZ-LINK (IMAGINE CARD) EZLINKS.COM SIMPLYGO TRANSITLINK*
+    quote: 'any top-ups or payment of funds to any prepaid cards and any prepaid accounts including without limitation, any top-ups or payment of funds to he following accounts or any other accounts as we may specify from time to time: EZ LINK EZ-LINK PTE LTD SINGAPORE FLASHPAY ATU TRANSIT EZ LINK PTE LTD EZ-LINK TOP-UP KIOSK PAYPAL * BIZCONSULTA TRANSIT LINK PL EZ LINK PTE LTD (FEVO) EZLINK* PAYPAL * CAPITALROYA TRANSIT LINK* EZ-LINK (IMAGINE CARD) EZLINKS.COM SIMPLYGO TRANSITLINK*'
     source_type: issuer
     last_verified: '2027-01-02'
     category: prepaid card and transit top-ups, AXS/SAM, insurance, betting
