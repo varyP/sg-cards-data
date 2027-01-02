@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027-01-02: SC Beyond AUM notes, overseas-dining location, prepaid names (data)
+- `sc-beyond`: the five relationship earn rows now state the T&C AUM band in the rate `note`. Priority Banking is S$200,000 – S$1,500,000. Priority Private is Above S$1,500,000 on the T&C table; the T&C header and product page say at least S$1.5 million. At exactly S$1.5 million those disagree; the T&C table is used.
+- The 8 mpd overseas-dining row keeps `counts_for` as dining in foreign currency under MCCs 5811 to 5814. The note now says the restaurant must be outside Singapore and that the match cannot check location.
+- The prepaid exclusion row keeps the same exclusion and issuer typo. Its quote now also includes the prepaid-account descriptors from the cited exclusions page, and those names are recorded in `statement_names`.
+- No rate, cap, fee, MCC or income figure changed.
+
 ## 2027-01-01: DBS Woman's World spend-based waiver re-sourced (data)
 - `dbs-womans-world`: `spend_based_waiver` remains `ceased` from 1 Aug 2026. The product page no longer carries its quote, so it is now quoted from DBS's Credit Card Annual Fee page.
 
